@@ -177,7 +177,7 @@ function AppLayout({ title, subtitle, children }) {
             className="fixed inset-0 bg-ink/45 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-68 max-w-[82vw] bg-surface h-full flex flex-col shadow-popover border-r border-line">
+          <aside className="relative z-10 w-72 max-w-[82vw] bg-surface h-full flex flex-col shadow-popover border-r border-line">
             <div className="h-16 px-5 flex items-center justify-between border-b border-line">
               <Link
                 to="/dashboard"

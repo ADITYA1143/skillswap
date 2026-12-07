@@ -125,7 +125,7 @@ function Home() {
             className="absolute inset-0 bg-grid-subtle bg-[length:36px_36px] opacity-45 pointer-events-none"
           />
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22 lg:py-24">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
               {/* Left Editorial Copy */}
               <div className="lg:col-span-6 space-y-6">
@@ -200,7 +200,7 @@ function Home() {
         </section>
 
         {/* Redesigned Match Card Preview & Directional Exchange Showcase */}
-        <section className="py-16 sm:py-22 bg-surface border-b border-line">
+        <section className="py-16 sm:py-20 bg-surface border-b border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               {/* Left Explanation */}
@@ -278,32 +278,32 @@ function Home() {
 
                       {/* Circular SVG Ring */}
                       <div className="flex items-center gap-2 shrink-0">
-                        <svg viewBox="0 0 56 56" className="w-13 h-13" aria-hidden="true">
+                        <svg viewBox="0 0 60 60" className="w-14 h-14" role="img" aria-label="96% compatibility score">
                           <circle
-                            cx="28"
-                            cy="28"
+                            cx="30"
+                            cy="30"
                             r="23"
-                            fill="none"
+                            fill="#FFFFFF"
                             stroke="#F4F4F5"
                             strokeWidth="5"
                           />
                           <circle
-                            cx="28"
-                            cy="28"
+                            cx="30"
+                            cy="30"
                             r="23"
                             fill="none"
                             stroke="#0F766E"
                             strokeWidth="5"
                             strokeLinecap="round"
-                            strokeDasharray="144.5"
-                            strokeDashoffset="5.8"
-                            transform="rotate(-90 28 28)"
+                            strokeDasharray="144.51"
+                            strokeDashoffset="5.78"
+                            transform="rotate(-90 30 30)"
                           />
                           <text
-                            x="28"
-                            y="31"
+                            x="30"
+                            y="34"
                             textAnchor="middle"
-                            className="fill-ink font-mono text-[12px] font-bold"
+                            className="fill-ink font-mono text-[13px] font-bold"
                           >
                             96%
                           </text>
@@ -372,7 +372,7 @@ function Home() {
         </section>
 
         {/* How SkillSwap Works — 4 Step Editorial Grid */}
-        <section className="py-16 sm:py-22 bg-canvas">
+        <section className="py-16 sm:py-20 bg-canvas">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt-700">
@@ -463,7 +463,7 @@ function Home() {
         </section>
 
         {/* Platform Capabilities */}
-        <section className="py-16 sm:py-22 bg-canvas">
+        <section className="py-16 sm:py-20 bg-canvas">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt-700">
