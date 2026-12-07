@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { ArrowLeft, Check, CheckCircle2 } from "lucide-react";
 import API from "../services/api";
 import { useAuth } from "../hooks/useAuth";
+import BrandLogo from "../components/BrandLogo";
+import Button from "../components/Button";
+import Input from "../components/Input";
+import { AuthBrandIllustration } from "../components/landing/SkillSwapIllustrations";
 
 const PASSWORD_RULES = [
   { label: "At least 8 characters", test: (pw) => pw.length >= 8 },
@@ -78,135 +83,181 @@ function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-2xl font-bold text-indigo-600"
-        >
-          SkillSwap
-        </Link>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
-          Create your account
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Learn by teaching. Connect with peers across disciplines.
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-canvas">
+      {/* Left Split Editorial Brand Panel */}
+      <aside className="hidden lg:flex lg:col-span-5 bg-cobalt-950 text-white p-10 xl:p-14 flex-col justify-between relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-20 bg-grid-subtle bg-[length:28px_28px] pointer-events-none"
+        />
+
+        <div className="relative z-10">
+          <Link to="/" aria-label="Return to SkillSwap Home">
+            <BrandLogo variant="light" size="md" />
+          </Link>
+        </div>
+
+        <div className="relative z-10 space-y-6 my-auto py-8">
+          <AuthBrandIllustration />
+          <div className="space-y-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-teal-300">
+              Start Exchanging Skills
+            </p>
+            <h2 className="font-display text-3xl font-bold leading-tight text-white">
+              Bring what you know. Learn what inspires you.
+            </h2>
+            <p className="text-sm text-indigo-200 leading-relaxed max-w-md">
+              Create your profile in under a minute, add offered and wanted
+              skills, and let SkillSwap match you with compatible peers.
+            </p>
+          </div>
+
+          <ul className="space-y-2.5 text-xs text-indigo-100">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-teal-300 shrink-0" />
+              <span>Free peer-to-peer mentorship with zero paywalls</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-teal-300 shrink-0" />
+              <span>Verified sessions and authentic peer feedback</span>
+            </li>
+          </ul>
+        </div>
+
+        <p className="relative z-10 text-xs text-indigo-300 font-mono">
+          Students Teaching Students
         </p>
-      </div>
+      </aside>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-10">
-          {error && (
-            <div
-              role="alert"
-              className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      {/* Right Split Form Panel */}
+      <main className="lg:col-span-7 flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full max-w-md space-y-6">
+          <div className="flex items-center justify-between">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary hover:text-ink transition"
             >
-              {error}
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to home
+            </Link>
+            <div className="lg:hidden">
+              <Link to="/" aria-label="SkillSwap Home">
+                <BrandLogo size="sm" />
+              </Link>
             </div>
-          )}
+          </div>
 
-          <form onSubmit={handleRegister} className="space-y-5" noValidate>
-            <div>
-              <label
-                htmlFor="register-name"
-                className="block text-sm font-medium text-slate-700 mb-1.5"
+          <div>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
+              Create your account
+            </h1>
+            <p className="mt-1.5 text-sm text-ink-secondary">
+              Join SkillSwap to teach your strengths and learn across
+              disciplines.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-card">
+            {error && (
+              <div
+                role="alert"
+                className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-semantic-error"
               >
-                Full name
-              </label>
-              <input
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleRegister} className="space-y-5" noValidate>
+              <Input
                 id="register-name"
+                label="Full name"
                 type="text"
                 autoComplete="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Aarav Sharma"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+                error={fieldErrors.name}
               />
-              {fieldErrors.name && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.name}</p>
-              )}
-            </div>
 
-            <div>
-              <label
-                htmlFor="register-email"
-                className="block text-sm font-medium text-slate-700 mb-1.5"
-              >
-                Email address
-              </label>
-              <input
+              <Input
                 id="register-email"
+                label="Email address"
                 type="email"
                 autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+                error={fieldErrors.email}
               />
-              {fieldErrors.email && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>
-              )}
-            </div>
 
-            <div>
-              <label
-                htmlFor="register-password"
-                className="block text-sm font-medium text-slate-700 mb-1.5"
+              <div>
+                <Input
+                  id="register-password"
+                  label="Password"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Create a strong password"
+                  error={fieldErrors.password}
+                />
+
+                <ul className="mt-3 grid grid-cols-2 gap-1.5 text-xs">
+                  {PASSWORD_RULES.map((rule) => {
+                    const passed = rule.test(password);
+                    return (
+                      <li
+                        key={rule.label}
+                        className={`inline-flex items-center gap-1.5 font-medium ${
+                          passed ? "text-semantic-success" : "text-ink-muted"
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-3.5 w-3.5 rounded-full inline-flex items-center justify-center ${
+                            passed
+                              ? "bg-emerald-100 text-semantic-success"
+                              : "bg-surface-muted text-ink-muted"
+                          }`}
+                        >
+                          {passed ? (
+                            <Check className="h-2.5 w-2.5" />
+                          ) : (
+                            <span className="h-1 w-1 rounded-full bg-current" />
+                          )}
+                        </span>
+                        <span>{rule.label}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <Button
+                type="submit"
+                loading={isSubmitting}
+                className="w-full"
+                size="lg"
               >
-                Password
-              </label>
-              <input
-                id="register-password"
-                type="password"
-                autoComplete="new-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Create a strong password"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
-              />
-              {fieldErrors.password && (
-                <p className="mt-1 text-xs text-red-600">
-                  {fieldErrors.password}
-                </p>
-              )}
-              <ul className="mt-2.5 grid grid-cols-2 gap-1.5 text-xs">
-                {PASSWORD_RULES.map((rule) => {
-                  const passed = rule.test(password);
-                  return (
-                    <li
-                      key={rule.label}
-                      className={passed ? "text-green-600" : "text-slate-500"}
-                    >
-                      {passed ? "✓" : "•"} {rule.label}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+                {isSubmitting ? "Creating account..." : "Create free account"}
+              </Button>
+            </form>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full flex justify-center items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition"
-            >
-              {isSubmitting ? "Creating account..." : "Create account"}
-            </button>
-          </form>
-
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Already have an account?{" "}
-            <Link
-              to="/login"
-              className="font-semibold text-indigo-600 hover:text-indigo-700"
-            >
-              Sign in
-            </Link>
-          </p>
+            <p className="mt-6 text-center text-sm text-ink-secondary">
+              Already have an account?{" "}
+              <Link
+                to="/login"
+                className="font-semibold text-cobalt-700 hover:text-cobalt-800 hover:underline"
+              >
+                Sign in
+              </Link>
+            </p>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

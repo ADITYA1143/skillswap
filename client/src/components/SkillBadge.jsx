@@ -2,12 +2,12 @@ import { Pencil, Trash2 } from "lucide-react";
 
 const TONE_STYLES = {
   offered: {
-    container: "border-indigo-100 bg-indigo-50/40",
-    levelBadge: "bg-indigo-100 text-indigo-700",
+    container: "border-cobalt-200/80 bg-cobalt-50/40",
+    levelBadge: "bg-cobalt-100 text-cobalt-800",
   },
   wanted: {
-    container: "border-teal-100 bg-teal-50/40",
-    levelBadge: "bg-teal-100 text-teal-800",
+    container: "border-botanical-200/80 bg-botanical-50/40",
+    levelBadge: "bg-botanical-100 text-botanical-800",
   },
 };
 
@@ -26,12 +26,12 @@ function SkillBadge({
 
   return (
     <div
-      className={`rounded-xl border p-4 transition hover:shadow-sm ${style.container}`}
+      className={`rounded-xl border p-4 transition-all duration-150 hover:shadow-card ${style.container}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="font-semibold text-slate-900 truncate">
+            <h4 className="font-display font-semibold text-ink truncate">
               {skill.name}
             </h4>
             {level && (
@@ -42,7 +42,7 @@ function SkillBadge({
               </span>
             )}
           </div>
-          <p className="mt-1 text-xs font-medium text-slate-500">
+          <p className="mt-1 text-xs font-medium text-ink-secondary">
             {skill.category || "Other"}
           </p>
         </div>
@@ -55,7 +55,7 @@ function SkillBadge({
                 disabled={disabled}
                 onClick={() => onEdit(skill)}
                 aria-label={`Edit ${skill.name}`}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-white hover:text-indigo-600 disabled:opacity-50 transition"
+                className="rounded-lg p-1.5 text-ink-secondary hover:bg-surface hover:text-cobalt-700 disabled:opacity-50 transition"
               >
                 <Pencil className="h-4 w-4" />
               </button>
@@ -66,7 +66,7 @@ function SkillBadge({
                 disabled={disabled}
                 onClick={() => onDelete(skill)}
                 aria-label={`Remove ${skill.name}`}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-white hover:text-red-600 disabled:opacity-50 transition"
+                className="rounded-lg p-1.5 text-ink-secondary hover:bg-surface hover:text-semantic-error disabled:opacity-50 transition"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -76,7 +76,9 @@ function SkillBadge({
       </div>
 
       {note && (
-        <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{note}</p>
+        <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+          {note}
+        </p>
       )}
     </div>
   );

@@ -1,19 +1,20 @@
 const VARIANTS = {
   primary:
-    "bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-600 shadow-sm",
+    "bg-cobalt-700 text-white hover:bg-cobalt-800 active:bg-cobalt-900 focus-visible:ring-cobalt-600 shadow-xs",
   secondary:
-    "bg-violet-600 text-white hover:bg-violet-700 focus:ring-violet-600 shadow-sm",
+    "bg-botanical-700 text-white hover:bg-botanical-800 active:bg-botanical-900 focus-visible:ring-botanical-600 shadow-xs",
   outline:
-    "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:ring-indigo-600",
+    "border border-line bg-surface text-ink hover:bg-surface-muted hover:border-line-strong focus-visible:ring-cobalt-600 shadow-xs",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 focus:ring-red-600 shadow-sm",
-  ghost: "text-slate-600 hover:bg-slate-100 focus:ring-slate-400",
+    "bg-semantic-error text-white hover:bg-red-800 focus-visible:ring-semantic-error shadow-xs",
+  ghost:
+    "text-ink-secondary hover:text-ink hover:bg-surface-muted focus-visible:ring-cobalt-600",
 };
 
 const SIZES = {
   sm: "px-3 py-1.5 text-xs rounded-lg",
-  md: "px-4 py-2 text-sm rounded-xl",
-  lg: "px-6 py-3 text-sm rounded-xl",
+  md: "px-4 py-2.5 text-sm rounded-xl",
+  lg: "px-5 py-3 text-sm rounded-xl",
 };
 
 function Button({
@@ -30,12 +31,22 @@ function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed ${
+      className={`inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-55 disabled:cursor-not-allowed ${
         VARIANTS[variant] || VARIANTS.primary
       } ${SIZES[size] || SIZES.md} ${className}`}
       {...rest}
     >
-      {loading ? "Please wait..." : children}
+      {loading ? (
+        <>
+          <span
+            aria-hidden="true"
+            className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+          <span>Please wait...</span>
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }

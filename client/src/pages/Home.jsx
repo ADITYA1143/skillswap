@@ -9,90 +9,104 @@ import {
   Code2,
   Cpu,
   Globe,
+  Layers,
   MessageSquare,
   Mic,
   Music,
   Palette,
-  ShieldCheck,
+  Send,
   Sparkles,
   Star,
+  UserCheck,
   Users,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { HeroSkillExchangeGraphic } from "../components/landing/SkillSwapIllustrations";
 import { useAuth } from "../hooks/useAuth";
 
 const HOW_IT_WORKS_STEPS = [
   {
-    step: "01",
-    title: "List What You Know & Want",
+    number: "01",
+    title: "Define Your Skill Exchange Profile",
     description:
-      "Create your skill profile by adding skills you can teach alongside the skills you want to learn.",
-    icon: Sparkles,
+      "List skills you can mentor others in—with proficiency and teaching context—alongside the skills you want to learn next.",
+    icon: UserCheck,
+    tone: "cobalt",
   },
   {
-    step: "02",
-    title: "Get Matched Automatically",
+    number: "02",
+    title: "Discover Mutual Matches",
     description:
-      "SkillSwap compares offered and wanted skills in both directions to calculate genuine mutual compatibility.",
+      "Smart directional scoring evaluates how well your teaching offers align with another peer's goals, and vice versa.",
     icon: ArrowLeftRight,
+    tone: "botanical",
   },
   {
-    step: "03",
-    title: "Connect, Chat & Learn",
+    number: "03",
+    title: "Connect & Coordinate Live",
     description:
-      "Send a swap request, chat in real time, schedule a learning session, and grow through peer feedback.",
+      "Send tailored skill-swap requests, accept collaborations, and message in real time over Socket.IO chat.",
+    icon: MessageSquare,
+    tone: "cobalt",
+  },
+  {
+    number: "04",
+    title: "Schedule Sessions & Leave Reviews",
+    description:
+      "Book structured 1-on-1 sessions with meeting links, confirm completions, and share authentic peer ratings.",
     icon: Calendar,
+    tone: "amber",
   },
 ];
 
 const CATEGORIES = [
-  { name: "Web Development", icon: Globe },
-  { name: "Programming", icon: Code2 },
-  { name: "Data Science & AI", icon: Cpu },
-  { name: "UI/UX & Graphic Design", icon: Palette },
-  { name: "Languages", icon: BookOpen },
-  { name: "Photography", icon: Camera },
-  { name: "Communication", icon: Mic },
-  { name: "Music", icon: Music },
+  { name: "Programming & Development", icon: Code2 },
+  { name: "AI & Data Science", icon: Cpu },
+  { name: "Design & Creativity", icon: Palette },
+  { name: "Photography & Video", icon: Camera },
+  { name: "Languages & Writing", icon: Globe },
+  { name: "Communication & Speaking", icon: Mic },
+  { name: "Business & Management", icon: Layers },
+  { name: "Music & Performing Arts", icon: Music },
 ];
 
 const FEATURES = [
   {
-    title: "Intelligent Mutual Matching",
+    title: "Bidirectional Compatibility",
     description:
-      "Explainable bidirectional scoring pairs you with peers whose offered skills match your goals—and vice versa.",
-    icon: ArrowLeftRight,
+      "Matches distinguish true two-way swaps from one-sided mentorship, showing exact skills you teach and learn.",
+    icon: Sparkles,
   },
   {
-    title: "Real-Time Private Chat",
+    title: "Structured Request Flow",
     description:
-      "Once a skill exchange request is accepted, collaborate instantly using Socket.IO messaging with typing and presence indicators.",
+      "Specify the exact skill you want to learn and the skill you offer in return before starting a collaboration.",
+    icon: Send,
+  },
+  {
+    title: "Real-Time Peer Messaging",
+    description:
+      "Instant Socket.IO conversations keep lesson outlines, study links, and schedules in one dedicated thread.",
     icon: MessageSquare,
   },
   {
-    title: "Session Scheduling & Reviews",
+    title: "Session Scheduling & Status",
     description:
-      "Propose, confirm, and track 1-on-1 learning sessions across timezones, then leave structured teaching and communication feedback.",
+      "Propose times, share video links, confirm attendance, and mark sessions completed cleanly.",
     icon: Calendar,
   },
   {
-    title: "In-App Alerts & Reminders",
+    title: "Transparent Mentor Ratings",
     description:
-      "Stay on top of incoming requests, messages, upcoming session reminders, and peer reviews in real time.",
+      "Structured ratings on teaching clarity and communication help learners choose trusted peers.",
+    icon: Star,
+  },
+  {
+    title: "Live Activity Notifications",
+    description:
+      "Stay responsive with real-time alerts for new requests, accepted swaps, incoming chats, and reviews.",
     icon: Bell,
-  },
-  {
-    title: "Verified Connections Only",
-    description:
-      "Private chat and session scheduling are strictly gated behind accepted learning connections.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Zero Monetary Barriers",
-    description:
-      "Every learner is also a mentor. Knowledge flows directly between students and peers without fees.",
-    icon: Users,
   },
 ];
 
@@ -100,236 +114,346 @@ function Home() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-indigo-50/80 via-white to-slate-50 pt-16 pb-20 sm:pt-24 sm:pb-28">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs font-semibold text-indigo-700">
-                <Sparkles className="h-3.5 w-3.5" />
-                Peer-to-Peer Learning &amp; Mentorship Platform
-              </span>
+        {/* Asymmetric Editorial Hero */}
+        <section className="relative overflow-hidden border-b border-line bg-canvas">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-grid-subtle bg-[length:36px_36px] opacity-45 pointer-events-none"
+          />
 
-              <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                Learn by Teaching.{" "}
-                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-                  Grow Together.
-                </span>
-              </h1>
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22 lg:py-24">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+              {/* Left Editorial Copy */}
+              <div className="lg:col-span-6 space-y-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-cobalt-200 bg-cobalt-50 px-3.5 py-1.5 text-xs font-semibold text-cobalt-700">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Peer-to-Peer Skill Exchange Platform
+                </div>
 
-              <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                Exchange what you know for what you want to learn. Connect with
-                like-minded peers, discover new skills and grow together.
-              </p>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-ink leading-[1.08]">
+                  Teach what you know.{" "}
+                  <span className="text-cobalt-700">Master what comes next.</span>
+                </h1>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  to={user ? "/dashboard" : "/register"}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition"
-                >
-                  {user ? "Open Dashboard" : "Get Started Free"}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/how-it-works"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
-                >
-                  See How Matching Works
-                </Link>
+                <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
+                  SkillSwap matches learners who can teach each other directly—no
+                  paywalls or one-way courses. Offer your strengths, discover
+                  compatible peers, chat in real time, and run structured
+                  learning sessions together.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                  <Link
+                    to={user ? "/dashboard" : "/register"}
+                    className="inline-flex items-center gap-2 rounded-xl bg-cobalt-700 px-6 py-3.5 text-sm font-semibold text-white shadow-card hover:bg-cobalt-800 transition"
+                  >
+                    {user ? "Open Workspace" : "Start Exchanging Free"}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to="/how-it-works"
+                    className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-6 py-3.5 text-sm font-semibold text-ink hover:bg-surface-muted hover:border-line-strong transition"
+                  >
+                    How Matching Works
+                  </Link>
+                </div>
+
+                {/* Grounded Feature Pillars (no fake stats) */}
+                <div className="pt-4 border-t border-line grid grid-cols-3 gap-4 max-w-lg">
+                  <div>
+                    <p className="font-display text-sm font-bold text-ink">
+                      2-Way Swaps
+                    </p>
+                    <p className="text-xs text-ink-secondary mt-0.5">
+                      Mutual skill matching
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-display text-sm font-bold text-ink">
+                      Live Chat
+                    </p>
+                    <p className="text-xs text-ink-secondary mt-0.5">
+                      Socket.IO messaging
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-display text-sm font-bold text-ink">
+                      1-on-1 Sessions
+                    </p>
+                    <p className="text-xs text-ink-secondary mt-0.5">
+                      Scheduled &amp; reviewed
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {/* Visual Mutual Skill Matching Showcase */}
-            <div className="mt-16 max-w-5xl mx-auto rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-                    Core Concept
-                  </p>
-                  <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-                    How Mutual Skill Matching Works
-                  </h2>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-3.5 py-1 text-xs font-bold text-white self-start sm:self-auto">
-                  <ArrowLeftRight className="h-3.5 w-3.5" />
-                  100% Mutual Compatibility Example
-                </span>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-11 gap-5 items-center">
-                {/* Peer A */}
-                <div className="md:col-span-5 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-5 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-indigo-600 text-white font-bold text-sm flex items-center justify-center">
-                      A
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900">Learner A</h3>
-                      <p className="text-xs text-slate-500">
-                        Frontend Developer
-                      </p>
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase mb-1.5">
-                      Offers to teach
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {["React", "Java", "HTML"].map((s) => (
-                        <span
-                          key={s}
-                          className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-800"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase mb-1.5">
-                      Wants to learn
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {["Python", "Figma", "MongoDB"].map((s) => (
-                        <span
-                          key={s}
-                          className="rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-semibold text-teal-800"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Exchange Center */}
-                <div className="md:col-span-1 flex flex-col items-center justify-center py-2">
-                  <div className="h-11 w-11 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm">
-                    <ArrowLeftRight className="h-5 w-5" />
-                  </div>
-                  <span className="mt-1.5 text-[11px] font-semibold text-slate-500">
-                    Swap
-                  </span>
-                </div>
-
-                {/* Peer B */}
-                <div className="md:col-span-5 rounded-2xl border border-teal-100 bg-teal-50/40 p-5 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center">
-                      B
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900">Learner B</h3>
-                      <p className="text-xs text-slate-500">
-                        Backend &amp; Design Peer
-                      </p>
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase mb-1.5">
-                      Offers to teach
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {["Python", "Figma", "MongoDB"].map((s) => (
-                        <span
-                          key={s}
-                          className="rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-semibold text-teal-800"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase mb-1.5">
-                      Wants to learn
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {["React", "Java", "HTML"].map((s) => (
-                        <span
-                          key={s}
-                          className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-800"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+              {/* Right Custom SVG Product Storytelling Visual */}
+              <div className="lg:col-span-6">
+                <HeroSkillExchangeGraphic />
               </div>
             </div>
           </div>
         </section>
 
-        {/* How It Works */}
-        <section className="py-16 sm:py-20 bg-white border-y border-slate-200">
+        {/* Redesigned Match Card Preview & Directional Exchange Showcase */}
+        <section className="py-16 sm:py-22 bg-surface border-b border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto">
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-                Simple Workflow
-              </p>
-              <h2 className="mt-2 text-3xl font-bold text-slate-900">
-                How SkillSwap Works
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600">
-                Every member acts as both a learner and a mentor. Start swapping
-                knowledge in three steps.
-              </p>
-            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              {/* Left Explanation */}
+              <div className="lg:col-span-5 space-y-5">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-botanical-700">
+                  Smart Matching Showcase
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+                  See exactly how every peer exchange balances out.
+                </h2>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  Instead of browsing endless generic profiles, SkillSwap
+                  computes bidirectional compatibility from real proficiency
+                  levels and learning goals—highlighting mutual swaps at the top.
+                </p>
+                <ul className="space-y-3 text-sm text-ink-secondary">
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-1 h-2 w-2 rounded-full bg-cobalt-700 shrink-0" />
+                    <span>
+                      <strong className="text-ink">You Teach:</strong> Skills
+                      from your profile that directly help your peer learn.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-1 h-2 w-2 rounded-full bg-botanical-700 shrink-0" />
+                    <span>
+                      <strong className="text-ink">They Teach:</strong> Skills
+                      they offer that match what you want to master.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-1 h-2 w-2 rounded-full bg-amberwarm-600 shrink-0" />
+                    <span>
+                      <strong className="text-ink">Compatibility Ring:</strong>{" "}
+                      Transparent weighted score with full direction breakdown.
+                    </span>
+                  </li>
+                </ul>
+              </div>
 
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {HOW_IT_WORKS_STEPS.map(({ step, title, description, icon: Icon }) => (
-                <div
-                  key={step}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 space-y-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="h-11 w-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="text-2xl font-extrabold text-slate-200">
-                      {step}
+              {/* Right Live-Styled Redesigned MatchCard Illustrative Preview */}
+              <div className="lg:col-span-7">
+                <div className="rounded-3xl border border-line bg-canvas p-4 sm:p-6 shadow-card">
+                  <div className="flex items-center justify-between mb-3 px-1">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+                      Redesigned Match Card Preview
+                    </span>
+                    <span className="text-[11px] font-medium text-ink-secondary">
+                      Illustrative Example
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">{title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {description}
-                  </p>
+
+                  {/* Card matching the real MatchCard architecture */}
+                  <article className="rounded-2xl border border-line bg-surface p-5 sm:p-6 shadow-card space-y-5">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-3.5">
+                        <div className="h-12 w-12 rounded-full bg-cobalt-700 text-white font-display font-bold text-base flex items-center justify-center ring-2 ring-surface">
+                          AK
+                        </div>
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-display text-base font-bold text-ink">
+                              Ananya Kulkarni
+                            </h3>
+                            <span className="inline-flex items-center gap-1 rounded-full border border-botanical-200 bg-botanical-50 px-2.5 py-0.5 text-xs font-semibold text-botanical-700">
+                              <ArrowLeftRight className="h-3 w-3" />
+                              Mutual Match
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-ink-secondary">
+                            Full-Stack Student &bull; Prefers structured weekend swaps
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Circular SVG Ring */}
+                      <div className="flex items-center gap-2 shrink-0">
+                        <svg viewBox="0 0 56 56" className="w-13 h-13" aria-hidden="true">
+                          <circle
+                            cx="28"
+                            cy="28"
+                            r="23"
+                            fill="none"
+                            stroke="#F4F4F5"
+                            strokeWidth="5"
+                          />
+                          <circle
+                            cx="28"
+                            cy="28"
+                            r="23"
+                            fill="none"
+                            stroke="#0F766E"
+                            strokeWidth="5"
+                            strokeLinecap="round"
+                            strokeDasharray="144.5"
+                            strokeDashoffset="5.8"
+                            transform="rotate(-90 28 28)"
+                          />
+                          <text
+                            x="28"
+                            y="31"
+                            textAnchor="middle"
+                            className="fill-ink font-mono text-[12px] font-bold"
+                          >
+                            96%
+                          </text>
+                        </svg>
+                      </div>
+                    </div>
+
+                    {/* Directional Skill Exchange Strip */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-line bg-canvas p-3.5">
+                      <div className="rounded-lg bg-surface border border-botanical-200/80 p-3 space-y-2">
+                        <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-botanical-700">
+                          They Can Teach You
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          <span className="rounded-md bg-botanical-50 border border-botanical-200 px-2.5 py-0.5 text-xs font-semibold text-botanical-800">
+                            Python &bull; Advanced
+                          </span>
+                          <span className="rounded-md bg-botanical-50 border border-botanical-200 px-2.5 py-0.5 text-xs font-semibold text-botanical-800">
+                            SQL &bull; Intermediate
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="rounded-lg bg-surface border border-cobalt-200/80 p-3 space-y-2">
+                        <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt-700">
+                          You Can Teach Them
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          <span className="rounded-md bg-cobalt-50 border border-cobalt-200 px-2.5 py-0.5 text-xs font-semibold text-cobalt-800">
+                            React &bull; Advanced
+                          </span>
+                          <span className="rounded-md bg-cobalt-50 border border-cobalt-200 px-2.5 py-0.5 text-xs font-semibold text-cobalt-800">
+                            UI Systems
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Sub-scores + Action Bar */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <div className="flex items-center gap-4 text-xs text-ink-secondary font-mono tabular-nums">
+                        <span>Learning fit: 98%</span>
+                        <span>Teaching fit: 94%</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Link
+                          to={user ? "/matches" : "/register"}
+                          className="rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-surface-muted transition"
+                        >
+                          View Profile
+                        </Link>
+                        <Link
+                          to={user ? "/matches" : "/register"}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt-700 px-4 py-2 text-xs font-semibold text-white hover:bg-cobalt-800 transition"
+                        >
+                          <Send className="h-3.5 w-3.5" />
+                          Request Swap
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Popular Categories */}
-        <section className="py-16 sm:py-20 bg-slate-50">
+        {/* How SkillSwap Works — 4 Step Editorial Grid */}
+        <section className="py-16 sm:py-22 bg-canvas">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto">
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-                Technical &amp; Creative Domains
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt-700">
+                Workflow
               </p>
-              <h2 className="mt-2 text-3xl font-bold text-slate-900">
-                Explore Diverse Skill Categories
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+                From skill profile to verified learning sessions.
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600">
-                From full-stack development and AI to languages, photography,
-                public speaking, and music.
+              <p className="mt-3 text-base text-ink-secondary">
+                Every stage of collaboration is built into one cohesive
+                workspace.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {HOW_IT_WORKS_STEPS.map(({ number, title, description, icon: Icon, tone }) => {
+                const iconStyle =
+                  tone === "botanical"
+                    ? "bg-botanical-50 text-botanical-700 border-botanical-200"
+                    : tone === "amber"
+                    ? "bg-amberwarm-50 text-amberwarm-700 border-amberwarm-200"
+                    : "bg-cobalt-50 text-cobalt-700 border-cobalt-200";
+                return (
+                  <div
+                    key={number}
+                    className="rounded-2xl border border-line bg-surface p-6 shadow-card hover:shadow-card-hover transition-shadow space-y-4"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div
+                        className={`h-10 w-10 rounded-xl border flex items-center justify-center ${iconStyle}`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span className="font-mono text-xs font-semibold text-ink-muted">
+                        STEP {number}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-base font-bold text-ink">
+                      {title}
+                    </h3>
+                    <p className="text-sm text-ink-secondary leading-relaxed">
+                      {description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Cross-Discipline Categories */}
+        <section className="py-16 sm:py-20 bg-surface border-y border-line">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-botanical-700">
+                  Multidisciplinary
+                </p>
+                <h2 className="mt-2 font-display text-3xl font-bold text-ink tracking-tight">
+                  Swap technical, creative, and communication skills.
+                </h2>
+              </div>
+              <Link
+                to={user ? "/explore" : "/register"}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt-700 hover:text-cobalt-800 shrink-0"
+              >
+                Explore supported categories
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {CATEGORIES.map(({ name, icon: Icon }) => (
                 <div
                   key={name}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 flex items-center gap-3.5 shadow-sm hover:border-indigo-200 transition"
+                  className="rounded-2xl border border-line bg-canvas p-5 flex items-center gap-3.5 hover:bg-surface hover:border-cobalt-200 hover:shadow-card transition-all"
                 >
-                  <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                  <div className="h-10 w-10 rounded-xl bg-cobalt-50 border border-cobalt-200/70 text-cobalt-700 flex items-center justify-center shrink-0">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-sm font-semibold text-slate-800">
+                  <span className="font-display text-sm font-semibold text-ink">
                     {name}
                   </span>
                 </div>
@@ -338,29 +462,31 @@ function Home() {
           </div>
         </section>
 
-        {/* Platform Features */}
-        <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
+        {/* Platform Capabilities */}
+        <section className="py-16 sm:py-22 bg-canvas">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto">
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt-700">
                 Built for Real Collaboration
               </p>
-              <h2 className="mt-2 text-3xl font-bold text-slate-900">
-                Everything You Need to Swap Skills
+              <h2 className="mt-2 font-display text-3xl font-bold text-ink tracking-tight">
+                Everything you need to run productive skill swaps.
               </h2>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {FEATURES.map(({ title, description, icon: Icon }) => (
                 <div
                   key={title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3 shadow-sm"
+                  className="rounded-2xl border border-line bg-surface p-6 space-y-3 shadow-card hover:shadow-card-hover transition-shadow"
                 >
-                  <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-xl bg-surface-muted border border-line text-cobalt-700 flex items-center justify-center">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">{title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-display text-base font-bold text-ink">
+                    {title}
+                  </h3>
+                  <p className="text-sm text-ink-secondary leading-relaxed">
                     {description}
                   </p>
                 </div>
@@ -369,33 +495,35 @@ function Home() {
           </div>
         </section>
 
-        {/* Peer Learning Benefits + Final CTA */}
-        <section className="py-16 sm:py-20 bg-gradient-to-r from-indigo-600 to-violet-600 text-white">
+        {/* Editorial Closing CTA */}
+        <section className="py-16 sm:py-20 bg-cobalt-950 text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold">
-              <Star className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold text-indigo-100">
+              <Users className="h-3.5 w-3.5" />
               Students Teaching Students
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
               Ready to teach what you know and learn something new?
             </h2>
-            <p className="text-indigo-100 text-sm sm:text-base max-w-2xl mx-auto">
-              Teaching reinforces your own mastery while helping a peer achieve
-              their learning goals. Create your SkillSwap profile in minutes.
+            <p className="text-indigo-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+              Teaching reinforces your own mastery while helping another learner
+              bridge their next skill gap. Create your SkillSwap profile in a
+              few minutes.
             </p>
-            <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <div className="flex flex-wrap justify-center gap-3.5 pt-2">
               <Link
                 to={user ? "/dashboard" : "/register"}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-cobalt-900 hover:bg-indigo-50 transition"
               >
-                {user ? "Go to Dashboard" : "Create Your Profile"}
+                {user ? "Go to Workspace" : "Create Free Profile"}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/about"
-                className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/15 transition"
               >
-                Learn About SkillSwap
+                <BookOpen className="h-4 w-4" />
+                About SkillSwap
               </Link>
             </div>
           </div>

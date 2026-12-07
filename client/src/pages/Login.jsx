@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import API from "../services/api";
 import { useAuth } from "../hooks/useAuth";
+import BrandLogo from "../components/BrandLogo";
+import Button from "../components/Button";
+import Input from "../components/Input";
+import { AuthBrandIllustration } from "../components/landing/SkillSwapIllustrations";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -52,101 +57,143 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-2xl font-bold text-indigo-600"
-        >
-          SkillSwap
-        </Link>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
-          Welcome back
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Sign in to continue exchanging skills with peers.
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-canvas">
+      {/* Left Split Editorial Brand Panel */}
+      <aside className="hidden lg:flex lg:col-span-5 bg-cobalt-950 text-white p-10 xl:p-14 flex-col justify-between relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-20 bg-grid-subtle bg-[length:28px_28px] pointer-events-none"
+        />
+
+        <div className="relative z-10">
+          <Link to="/" aria-label="Return to SkillSwap Home">
+            <BrandLogo variant="light" size="md" />
+          </Link>
+        </div>
+
+        <div className="relative z-10 space-y-6 my-auto py-8">
+          <AuthBrandIllustration />
+          <div className="space-y-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-teal-300">
+              Peer Learning Workspace
+            </p>
+            <h2 className="font-display text-3xl font-bold leading-tight text-white">
+              Pick up right where your last skill exchange left off.
+            </h2>
+            <p className="text-sm text-indigo-200 leading-relaxed max-w-md">
+              Review new compatible matches, respond to incoming swap requests,
+              and join scheduled 1-on-1 mentoring sessions.
+            </p>
+          </div>
+
+          <ul className="space-y-2.5 text-xs text-indigo-100">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-teal-300 shrink-0" />
+              <span>Bidirectional mutual skill compatibility scoring</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-teal-300 shrink-0" />
+              <span>Private Socket.IO messaging &amp; session scheduling</span>
+            </li>
+          </ul>
+        </div>
+
+        <p className="relative z-10 text-xs text-indigo-300 font-mono">
+          Learn by Teaching &bull; Grow Together
         </p>
-      </div>
+      </aside>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-10">
-          {registrationSuccess && !error && (
-            <div
-              role="status"
-              className="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700"
+      {/* Right Split Form Panel */}
+      <main className="lg:col-span-7 flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full max-w-md space-y-6">
+          <div className="flex items-center justify-between">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary hover:text-ink transition"
             >
-              Account created successfully. Please sign in to continue.
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to home
+            </Link>
+            <div className="lg:hidden">
+              <Link to="/" aria-label="SkillSwap Home">
+                <BrandLogo size="sm" />
+              </Link>
             </div>
-          )}
+          </div>
 
-          {error && (
-            <div
-              role="alert"
-              className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-            >
-              {error}
-            </div>
-          )}
+          <div>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
+              Welcome back
+            </h1>
+            <p className="mt-1.5 text-sm text-ink-secondary">
+              Sign in to access your SkillSwap workspace and active exchanges.
+            </p>
+          </div>
 
-          <form onSubmit={handleLogin} className="space-y-5" noValidate>
-            <div>
-              <label
-                htmlFor="login-email"
-                className="block text-sm font-medium text-slate-700 mb-1.5"
+          <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-card">
+            {registrationSuccess && !error && (
+              <div
+                role="status"
+                className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-semantic-success"
               >
-                Email address
-              </label>
-              <input
+                Account created successfully. Please sign in to continue.
+              </div>
+            )}
+
+            {error && (
+              <div
+                role="alert"
+                className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-semantic-error"
+              >
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleLogin} className="space-y-5" noValidate>
+              <Input
                 id="login-email"
+                label="Email address"
                 type="email"
                 autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
               />
-            </div>
 
-            <div>
-              <label
-                htmlFor="login-password"
-                className="block text-sm font-medium text-slate-700 mb-1.5"
-              >
-                Password
-              </label>
-              <input
+              <Input
                 id="login-password"
+                label="Password"
                 type="password"
                 autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
               />
-            </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full flex justify-center items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition"
-            >
-              {isSubmitting ? "Signing in..." : "Sign in"}
-            </button>
-          </form>
+              <Button
+                type="submit"
+                loading={isSubmitting}
+                className="w-full"
+                size="lg"
+              >
+                {isSubmitting ? "Signing in..." : "Sign in"}
+              </Button>
+            </form>
 
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Don&apos;t have an account?{" "}
-            <Link
-              to="/register"
-              className="font-semibold text-indigo-600 hover:text-indigo-700"
-            >
-              Create one
-            </Link>
-          </p>
+            <p className="mt-6 text-center text-sm text-ink-secondary">
+              Don&apos;t have an account?{" "}
+              <Link
+                to="/register"
+                className="font-semibold text-cobalt-700 hover:text-cobalt-800 hover:underline"
+              >
+                Create one free
+              </Link>
+            </p>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
