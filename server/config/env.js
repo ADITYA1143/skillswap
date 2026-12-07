@@ -19,6 +19,12 @@ export const validateEnv = () => {
       `Missing required environment variable(s): ${missing.join(", ")}`
     );
   }
+
+  if (process.env.NODE_ENV === "production" && !process.env.CLIENT_URL) {
+    console.warn(
+      "Warning: CLIENT_URL is not set in production; CORS will only allow http://localhost:5173."
+    );
+  }
 };
 
 export const config = {

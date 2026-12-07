@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import mongoose from "mongoose";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import matchRoutes from "./routes/matchRoutes.js";
@@ -20,6 +21,7 @@ export const createApp = () => {
   const allowedOrigins = getAllowedOrigins();
 
   app.disable("x-powered-by");
+  app.set("trust proxy", 1);
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "DENY");
@@ -64,6 +66,10 @@ export const createApp = () => {
     res.json({
       success: true,
       status: "ok",
+      database:
+        mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+      uptimeSeconds: Math.round(process.uptime()),
+      timestamp: new Date().toISOString(),
     });
   });
 
