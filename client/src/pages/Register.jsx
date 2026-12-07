@@ -6,6 +6,7 @@ import { useAuth } from "../hooks/useAuth";
 import BrandLogo from "../components/BrandLogo";
 import Button from "../components/Button";
 import Input from "../components/Input";
+import ThemeToggle from "../components/ThemeToggle";
 import { AuthBrandIllustration } from "../components/landing/SkillSwapIllustrations";
 
 const PASSWORD_RULES = [
@@ -132,7 +133,7 @@ function Register() {
       {/* Right Split Form Panel */}
       <main className="lg:col-span-7 flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-md space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <Link
               to="/"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary hover:text-ink transition"
@@ -140,10 +141,13 @@ function Register() {
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to home
             </Link>
-            <div className="lg:hidden">
-              <Link to="/" aria-label="SkillSwap Home">
-                <BrandLogo size="sm" />
-              </Link>
+            <div className="flex items-center gap-2.5">
+              <div className="lg:hidden">
+                <Link to="/" aria-label="SkillSwap Home">
+                  <BrandLogo size="sm" />
+                </Link>
+              </div>
+              <ThemeToggle />
             </div>
           </div>
 
@@ -161,7 +165,7 @@ function Register() {
             {error && (
               <div
                 role="alert"
-                className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-semantic-error"
+                className="mb-5 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/60 px-4 py-3 text-sm font-medium text-semantic-error dark:text-red-300"
               >
                 {error}
               </div>
@@ -212,14 +216,16 @@ function Register() {
                       <li
                         key={rule.label}
                         className={`inline-flex items-center gap-1.5 font-medium ${
-                          passed ? "text-semantic-success" : "text-ink-muted"
+                          passed
+                            ? "text-semantic-success dark:text-emerald-300"
+                            : "text-ink-muted"
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           className={`h-3.5 w-3.5 rounded-full inline-flex items-center justify-center ${
                             passed
-                              ? "bg-emerald-100 text-semantic-success"
+                              ? "bg-emerald-100 dark:bg-emerald-950 text-semantic-success dark:text-emerald-300"
                               : "bg-surface-muted text-ink-muted"
                           }`}
                         >
@@ -250,7 +256,7 @@ function Register() {
               Already have an account?{" "}
               <Link
                 to="/login"
-                className="font-semibold text-cobalt-700 hover:text-cobalt-800 hover:underline"
+                className="font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
               >
                 Sign in
               </Link>

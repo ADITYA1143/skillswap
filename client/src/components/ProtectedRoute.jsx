@@ -8,10 +8,10 @@ function ProtectedRoute({ children }) {
   // Wait for AuthContext initialization before redirecting to preserve refresh persistence.
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="min-h-screen flex items-center justify-center bg-canvas">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
-          <p className="text-sm font-medium text-slate-600">
+          <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-cobalt-100 dark:border-cobalt-900 border-t-cobalt-700 dark:border-t-cobalt-400" />
+          <p className="text-sm font-medium text-ink-secondary">
             Verifying your session...
           </p>
         </div>

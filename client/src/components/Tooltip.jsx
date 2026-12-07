@@ -13,7 +13,7 @@ function Tooltip({ content, position = "top", children, className = "" }) {
       {children}
       <span
         role="tooltip"
-        className={`pointer-events-none absolute z-40 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-xs font-medium text-white shadow-popover opacity-0 scale-95 transition-all duration-150 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 ${
+        className={`pointer-events-none absolute z-50 whitespace-nowrap rounded-lg bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white dark:bg-surface-elevated dark:text-ink dark:border dark:border-line shadow-popover opacity-0 scale-95 transition-all duration-150 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 ${
           positionClasses[position] || positionClasses.top
         }`}
       >

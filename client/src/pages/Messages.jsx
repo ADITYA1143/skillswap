@@ -24,7 +24,6 @@ function Messages() {
   const [error, setError] = useState("");
   const [mobileShowChat, setMobileShowChat] = useState(Boolean(requestedConvId));
 
-  // Load conversation list initially.
   useEffect(() => {
     let isMounted = true;
 
@@ -63,7 +62,6 @@ function Messages() {
     [conversations, activeConvId]
   );
 
-  // Load messages + join Socket.IO room when activeConvId changes.
   useEffect(() => {
     if (!activeConvId) return undefined;
     let isMounted = true;
@@ -101,7 +99,6 @@ function Messages() {
     };
   }, [activeConvId, socket]);
 
-  // Listen to real-time Socket.IO events.
   useEffect(() => {
     if (!socket) return undefined;
 
@@ -237,10 +234,10 @@ function Messages() {
       <div className="space-y-4">
         <div className="flex items-center justify-end text-xs">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium border ${
               connected
-                ? "bg-green-50 text-green-700 border border-green-200"
-                : "bg-slate-100 text-slate-600 border border-slate-200"
+                ? "bg-emerald-50 text-semantic-success border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
+                : "bg-surface-muted text-ink-secondary border-line"
             }`}
           >
             {connected ? (
@@ -257,38 +254,38 @@ function Messages() {
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden h-[calc(100vh-14rem)] min-h-[480px] flex">
+        <div className="rounded-2xl border border-line bg-surface shadow-card overflow-hidden h-[calc(100vh-14rem)] min-h-[480px] flex">
           {/* Conversations Sidebar */}
           <aside
-            className={`w-full md:w-80 border-r border-slate-200 flex flex-col bg-white ${
+            className={`w-full md:w-80 border-r border-line flex flex-col bg-surface ${
               mobileShowChat ? "hidden md:flex" : "flex"
             }`}
           >
-            <div className="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900">
+            <div className="px-4 py-3.5 border-b border-line flex items-center justify-between">
+              <h2 className="font-display text-sm font-bold text-ink">
                 Conversations ({conversations.length})
               </h2>
             </div>
 
-            <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+            <div className="flex-1 overflow-y-auto divide-y divide-line/80">
               {loadingConvs && (
-                <div className="p-6 text-center text-xs text-slate-500">
+                <div className="p-6 text-center text-xs text-ink-secondary">
                   Loading conversations...
                 </div>
               )}
 
               {!loadingConvs && conversations.length === 0 && (
                 <div className="p-6 text-center space-y-2.5">
-                  <MessageSquare className="h-7 w-7 text-slate-400 mx-auto" />
-                  <p className="text-sm font-medium text-slate-700">
+                  <MessageSquare className="h-7 w-7 text-ink-muted mx-auto" />
+                  <p className="font-display text-sm font-semibold text-ink">
                     No conversations yet
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-secondary">
                     Open a connection and click Message to start chatting.
                   </p>
                   <Link
                     to="/connections"
-                    className="inline-block rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                    className="inline-block rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-cobalt-800 dark:hover:bg-cobalt-600 transition"
                   >
                     Go to Connections
                   </Link>
@@ -307,30 +304,32 @@ function Messages() {
                     type="button"
                     onClick={() => handleSelectConversation(conv.id)}
                     className={`w-full px-4 py-3.5 text-left flex items-start gap-3 transition ${
-                      isSelected ? "bg-indigo-50/70" : "hover:bg-slate-50"
+                      isSelected
+                        ? "bg-cobalt-50/75 dark:bg-cobalt-950/60 border-l-2 border-l-cobalt-700 dark:border-l-cobalt-400"
+                        : "hover:bg-surface-muted"
                     }`}
                   >
                     <div className="relative shrink-0">
                       <Avatar name={peer?.name} src={peer?.avatar} size="md" />
                       <span
-                        className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white ${
-                          isOnline ? "bg-green-500" : "bg-slate-300"
+                        className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-surface ${
+                          isOnline ? "bg-emerald-500" : "bg-line-strong"
                         }`}
                       />
                     </div>
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900 truncate">
+                        <span className="font-display text-sm font-semibold text-ink truncate">
                           {peer?.name}
                         </span>
                         {conv.unreadCount > 0 && (
-                          <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white shrink-0">
+                          <span className="rounded-full bg-cobalt-700 dark:bg-cobalt-500 px-2 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums shrink-0">
                             {conv.unreadCount}
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs text-slate-500 truncate">
+                      <p className="mt-0.5 text-xs text-ink-secondary truncate">
                         {typingByConv[conv.id]
                           ? "Typing..."
                           : conv.lastMessage?.text || "Start the conversation"}

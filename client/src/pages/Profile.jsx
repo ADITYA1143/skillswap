@@ -12,6 +12,7 @@ import {
 import API from "../services/api";
 import AppLayout from "../components/AppLayout";
 import Avatar from "../components/Avatar";
+import Badge from "../components/Badge";
 import ReviewList from "../components/ReviewList";
 import SkillBadge from "../components/SkillBadge";
 import { useAuth } from "../hooks/useAuth";
@@ -46,25 +47,25 @@ function Profile() {
     >
       <div className="space-y-6">
         {/* Profile Header Card */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-line bg-surface p-6 shadow-card">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-start gap-5">
               <Avatar name={user?.name} src={user?.avatar} size="xl" />
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="font-display text-2xl font-bold text-ink tracking-tight">
                     {user?.name}
                   </h2>
-                  <span className="rounded-full bg-indigo-50 px-3 py-0.5 text-xs font-semibold text-indigo-700">
+                  <Badge variant="cobalt" size="sm">
                     {user?.experienceLevel || "Beginner"}
-                  </span>
+                  </Badge>
                 </div>
-                <p className="mt-0.5 text-sm text-slate-500">{user?.email}</p>
+                <p className="mt-0.5 text-sm text-ink-secondary">{user?.email}</p>
 
-                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-secondary">
                   {(user?.education || user?.institution) && (
                     <span className="inline-flex items-center gap-1.5">
-                      <GraduationCap className="h-4 w-4 text-slate-400" />
+                      <GraduationCap className="h-4 w-4 text-ink-muted" />
                       {[user?.education, user?.institution]
                         .filter(Boolean)
                         .join(" · ")}
@@ -72,17 +73,17 @@ function Profile() {
                   )}
                   {user?.location && (
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-slate-400" />
+                      <MapPin className="h-4 w-4 text-ink-muted" />
                       {user.location}
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4 text-slate-400" />
+                    <Calendar className="h-4 w-4 text-ink-muted" />
                     {user?.availability || "Flexible"}
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm text-slate-700 leading-relaxed max-w-2xl">
+                <p className="mt-4 text-sm text-ink-secondary leading-relaxed max-w-2xl">
                   {user?.bio ||
                     "No bio added yet. Tell peers about your skills and what you want to learn."}
                 </p>
@@ -90,12 +91,9 @@ function Profile() {
                 {user?.learningPreferences?.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-2">
                     {user.learningPreferences.map((pref) => (
-                      <span
-                        key={pref}
-                        className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700"
-                      >
+                      <Badge key={pref} variant="neutral" size="sm">
                         {pref}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
                 )}
@@ -105,7 +103,7 @@ function Profile() {
             <div className="flex flex-wrap gap-2 shrink-0">
               <Link
                 to="/profile/edit"
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cobalt-800 dark:hover:bg-cobalt-600 shadow-xs transition"
               >
                 <Pencil className="h-4 w-4" />
                 Edit Profile &amp; Skills
@@ -114,29 +112,29 @@ function Profile() {
           </div>
 
           {/* Metrics Row */}
-          <div className="mt-6 pt-6 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="rounded-xl bg-slate-50 p-3.5">
-              <p className="text-xs text-slate-500">Skills Offered</p>
-              <p className="mt-1 text-xl font-bold text-slate-900">
+          <div className="mt-6 pt-6 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="rounded-xl border border-line bg-canvas p-3.5">
+              <p className="text-xs text-ink-secondary">Skills Offered</p>
+              <p className="mt-1 font-mono text-xl font-bold text-ink tabular-nums">
                 {offered.length}
               </p>
             </div>
-            <div className="rounded-xl bg-slate-50 p-3.5">
-              <p className="text-xs text-slate-500">Skills Wanted</p>
-              <p className="mt-1 text-xl font-bold text-slate-900">
+            <div className="rounded-xl border border-line bg-canvas p-3.5">
+              <p className="text-xs text-ink-secondary">Skills Wanted</p>
+              <p className="mt-1 font-mono text-xl font-bold text-ink tabular-nums">
                 {wanted.length}
               </p>
             </div>
-            <div className="rounded-xl bg-slate-50 p-3.5">
-              <p className="text-xs text-slate-500">Completed Sessions</p>
-              <p className="mt-1 text-xl font-bold text-slate-900">
+            <div className="rounded-xl border border-line bg-canvas p-3.5">
+              <p className="text-xs text-ink-secondary">Completed Sessions</p>
+              <p className="mt-1 font-mono text-xl font-bold text-ink tabular-nums">
                 {user?.completedSessions ?? 0}
               </p>
             </div>
-            <div className="rounded-xl bg-slate-50 p-3.5">
-              <p className="text-xs text-slate-500">Average Rating</p>
-              <p className="mt-1 text-xl font-bold text-slate-900 inline-flex items-center gap-1.5">
-                <Star className="h-4 w-4 text-amber-500" />
+            <div className="rounded-xl border border-line bg-canvas p-3.5">
+              <p className="text-xs text-ink-secondary">Average Rating</p>
+              <p className="mt-1 font-mono text-xl font-bold text-ink inline-flex items-center gap-1.5 tabular-nums">
+                <Star className="h-4 w-4 text-amberwarm-500 fill-amberwarm-400" />
                 {user?.reviewCount > 0
                   ? Number(user.averageRating).toFixed(1)
                   : "—"}
@@ -147,29 +145,29 @@ function Profile() {
 
         {/* Profile Completion Card */}
         {!user?.profileCompleted && (
-          <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
+          <section className="rounded-2xl border border-amberwarm-200 dark:border-amberwarm-800/80 bg-amberwarm-50 dark:bg-amberwarm-950/35 p-5 shadow-card">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-sm font-semibold text-amber-900">
+                  <h3 className="font-display text-sm font-bold text-ink">
                     Profile Completion: {completion.percentage}%
                   </h3>
                 </div>
-                <div className="h-2 w-full rounded-full bg-amber-200 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-amberwarm-200 dark:bg-amberwarm-900/60 overflow-hidden">
                   <div
-                    className="h-full bg-amber-600 rounded-full transition-all"
+                    className="h-full bg-amberwarm-600 dark:bg-amberwarm-400 rounded-full transition-all"
                     style={{ width: `${completion.percentage}%` }}
                   />
                 </div>
                 {completion.missingSteps?.length > 0 && (
-                  <p className="mt-2 text-xs text-amber-800">
+                  <p className="mt-2 text-xs text-ink-secondary">
                     Next steps: {completion.missingSteps.join(" · ")}
                   </p>
                 )}
               </div>
               <Link
                 to="/onboarding"
-                className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700 shrink-0 text-center transition"
+                className="rounded-xl bg-amberwarm-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amberwarm-800 shrink-0 text-center shadow-xs transition"
               >
                 Complete Setup
               </Link>
@@ -178,17 +176,17 @@ function Profile() {
         )}
 
         {/* Skills Offered */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-line bg-surface p-6 shadow-card">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Award className="h-5 w-5 text-indigo-600" />
-              <h3 className="text-lg font-semibold text-slate-900">
+              <Award className="h-5 w-5 text-cobalt-700 dark:text-cobalt-300" />
+              <h3 className="font-display text-lg font-bold text-ink">
                 Skills I Can Teach ({offered.length})
               </h3>
             </div>
             <Link
               to="/profile/edit"
-              className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+              className="text-sm font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
             >
               Manage
             </Link>
@@ -205,24 +203,24 @@ function Profile() {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-ink-secondary">
               You haven&apos;t added any skills to teach yet.
             </p>
           )}
         </section>
 
         {/* Skills Wanted */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-line bg-surface p-6 shadow-card">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-teal-600" />
-              <h3 className="text-lg font-semibold text-slate-900">
+              <BookOpen className="h-5 w-5 text-botanical-700 dark:text-botanical-300" />
+              <h3 className="font-display text-lg font-bold text-ink">
                 Skills I Want to Learn ({wanted.length})
               </h3>
             </div>
             <Link
               to="/profile/edit"
-              className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+              className="text-sm font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
             >
               Manage
             </Link>
@@ -239,7 +237,7 @@ function Profile() {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-ink-secondary">
               You haven&apos;t added any skills you want to learn yet.
             </p>
           )}
@@ -248,7 +246,7 @@ function Profile() {
         <ReviewList
           reviews={reviews}
           stats={reviewStats}
-          emptyMessage="Complete a learning session to start receiving peer reviews."
+          emptyMessage="You haven't received any peer reviews yet. Complete learning sessions to collect feedback."
         />
       </div>
     </AppLayout>

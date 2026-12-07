@@ -2,15 +2,18 @@ import { Pencil, Trash2 } from "lucide-react";
 
 const TONE_STYLES = {
   offered: {
-    container: "border-cobalt-200 bg-cobalt-50/75",
-    levelBadge: "bg-cobalt-100 text-cobalt-900 border border-cobalt-200/80",
-    categoryText: "text-cobalt-700",
+    container:
+      "border-cobalt-200 bg-cobalt-50/75 dark:border-cobalt-800/80 dark:bg-cobalt-950/50",
+    levelBadge:
+      "bg-cobalt-100 text-cobalt-900 border border-cobalt-200/80 dark:bg-cobalt-900/70 dark:text-cobalt-200 dark:border-cobalt-700/70",
+    categoryText: "text-cobalt-700 dark:text-cobalt-300",
   },
   wanted: {
-    container: "border-botanical-200 bg-botanical-50/75",
+    container:
+      "border-botanical-200 bg-botanical-50/75 dark:border-botanical-800/80 dark:bg-botanical-950/45",
     levelBadge:
-      "bg-botanical-100 text-botanical-900 border border-botanical-200/80",
-    categoryText: "text-botanical-700",
+      "bg-botanical-100 text-botanical-900 border border-botanical-200/80 dark:bg-botanical-900/70 dark:text-botanical-200 dark:border-botanical-700/70",
+    categoryText: "text-botanical-700 dark:text-botanical-300",
   },
 };
 
@@ -58,7 +61,7 @@ function SkillBadge({
                 disabled={disabled}
                 onClick={() => onEdit(skill)}
                 aria-label={`Edit ${skill.name}`}
-                className="rounded-lg p-1.5 text-ink-secondary hover:bg-surface hover:text-cobalt-700 disabled:opacity-50 transition"
+                className="rounded-lg p-1.5 text-ink-secondary hover:bg-surface hover:text-cobalt-700 dark:hover:text-cobalt-300 disabled:opacity-50 transition"
               >
                 <Pencil className="h-4 w-4" />
               </button>
@@ -69,7 +72,7 @@ function SkillBadge({
                 disabled={disabled}
                 onClick={() => onDelete(skill)}
                 aria-label={`Remove ${skill.name}`}
-                className="rounded-lg p-1.5 text-ink-secondary hover:bg-surface hover:text-semantic-error disabled:opacity-50 transition"
+                className="rounded-lg p-1.5 text-ink-secondary hover:bg-surface hover:text-semantic-error dark:hover:text-red-400 disabled:opacity-50 transition"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

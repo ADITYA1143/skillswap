@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import BrandLogo from "./BrandLogo";
+import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {
   const { user } = useAuth();
@@ -10,7 +11,9 @@ function Navbar() {
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
-      isActive ? "text-cobalt-700 font-semibold" : "text-ink-secondary hover:text-ink"
+      isActive
+        ? "text-cobalt-700 dark:text-cobalt-300 font-semibold"
+        : "text-ink-secondary hover:text-ink"
     }`;
 
   return (
@@ -34,10 +37,11 @@ function Navbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-2.5">
+          <ThemeToggle />
           {user ? (
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt-700 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-cobalt-800 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-cobalt-800 dark:hover:bg-cobalt-600 transition"
             >
               Open Workspace
               <ArrowRight className="h-4 w-4" />
@@ -52,7 +56,7 @@ function Navbar() {
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt-700 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-cobalt-800 transition"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-cobalt-800 dark:hover:bg-cobalt-600 transition"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />
@@ -61,21 +65,24 @@ function Navbar() {
           )}
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={open}
-          className="md:hidden rounded-xl p-2 text-ink-secondary hover:bg-surface-muted hover:text-ink transition"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Actions */}
+        <div className="md:hidden flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            className="rounded-xl p-2 text-ink-secondary hover:bg-surface-muted hover:text-ink transition"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Glass Menu */}
       {open && (
-        <div className="md:hidden border-t border-line bg-surface px-4 py-4 space-y-4 shadow-card">
+        <div className="glass-popover md:hidden border-t border-line px-4 py-4 space-y-4">
           <div className="flex flex-col space-y-2.5">
             <NavLink
               to="/"
@@ -106,7 +113,7 @@ function Navbar() {
               <Link
                 to="/dashboard"
                 onClick={() => setOpen(false)}
-                className="rounded-xl bg-cobalt-700 px-4 py-2.5 text-center text-sm font-semibold text-white"
+                className="rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-4 py-2.5 text-center text-sm font-semibold text-white"
               >
                 Open Workspace
               </Link>
@@ -122,7 +129,7 @@ function Navbar() {
                 <Link
                   to="/register"
                   onClick={() => setOpen(false)}
-                  className="rounded-xl bg-cobalt-700 px-4 py-2.5 text-center text-sm font-semibold text-white"
+                  className="rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-4 py-2.5 text-center text-sm font-semibold text-white"
                 >
                   Get Started Free
                 </Link>

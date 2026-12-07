@@ -1,28 +1,34 @@
 import { Star } from "lucide-react";
 import Avatar from "./Avatar";
+import Badge from "./Badge";
 
 function ReviewList({ reviews = [], stats = null, emptyMessage = "No reviews yet." }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
+    <section className="rounded-2xl border border-line bg-surface p-6 shadow-card space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Star className="h-5 w-5 text-amber-500 fill-amber-400" />
-          <h3 className="text-lg font-semibold text-slate-900">
+          <Star className="h-5 w-5 text-amberwarm-500 fill-amberwarm-400" />
+          <h3 className="font-display text-lg font-semibold text-ink">
             Reviews &amp; Ratings ({stats?.reviewCount ?? reviews.length})
           </h3>
         </div>
 
         {stats && stats.reviewCount > 0 && (
-          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-            <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 font-semibold text-amber-800">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-ink-secondary">
+            <Badge variant="amber" size="md" className="font-mono tabular-nums">
               Overall: {Number(stats.averageRating).toFixed(1)} / 5
+            </Badge>
+            <span className="font-mono tabular-nums">
+              Teaching:{" "}
+              <strong className="text-ink">
+                {Number(stats.avgTeachingQuality).toFixed(1)}
+              </strong>
             </span>
-            <span>
-              Teaching: <strong>{Number(stats.avgTeachingQuality).toFixed(1)}</strong>
-            </span>
-            <span>
+            <span className="font-mono tabular-nums">
               Communication:{" "}
-              <strong>{Number(stats.avgCommunication).toFixed(1)}</strong>
+              <strong className="text-ink">
+                {Number(stats.avgCommunication).toFixed(1)}
+              </strong>
             </span>
           </div>
         )}
@@ -43,7 +49,7 @@ function ReviewList({ reviews = [], stats = null, emptyMessage = "No reviews yet
             return (
               <article
                 key={review.id}
-                className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 space-y-2.5"
+                className="rounded-xl border border-line bg-canvas p-4 space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -53,28 +59,28 @@ function ReviewList({ reviews = [], stats = null, emptyMessage = "No reviews yet
                       size="sm"
                     />
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">
+                      <p className="font-display text-sm font-semibold text-ink">
                         {reviewer?.name}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-ink-secondary">
                         {[review.skill, dateText].filter(Boolean).join(" · ")}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1 text-xs font-semibold text-amber-700">
-                    <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                  <div className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-amberwarm-700 dark:text-amberwarm-400 tabular-nums">
+                    <Star className="h-4 w-4 fill-amberwarm-400 text-amberwarm-400" />
                     <span>{review.rating}/5</span>
                   </div>
                 </div>
 
                 {review.comment && (
-                  <p className="text-sm text-slate-700 leading-relaxed">
+                  <p className="text-sm text-ink-secondary leading-relaxed">
                     {review.comment}
                   </p>
                 )}
 
-                <div className="flex flex-wrap gap-4 text-[11px] text-slate-500">
+                <div className="flex flex-wrap gap-4 font-mono text-[11px] text-ink-muted tabular-nums">
                   <span>Teaching Quality: {review.teachingQuality}/5</span>
                   <span>Communication: {review.communication}/5</span>
                 </div>
@@ -83,7 +89,7 @@ function ReviewList({ reviews = [], stats = null, emptyMessage = "No reviews yet
           })}
         </div>
       ) : (
-        <p className="text-sm text-slate-500">{emptyMessage}</p>
+        <p className="text-sm text-ink-secondary">{emptyMessage}</p>
       )}
     </section>
   );

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default {
+  darkMode: "class",
   content: [
     resolve(__dirname, "index.html").replace(/\\/g, "/"),
     resolve(__dirname, "src/**/*.{js,ts,jsx,tsx}").replace(/\\/g, "/"),
@@ -11,20 +12,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: "#FAFAF9",
+        canvas: "rgb(var(--ss-canvas) / <alpha-value>)",
         surface: {
-          DEFAULT: "#FFFFFF",
-          muted: "#F4F4F5",
-          subtle: "#F9FAFB",
+          DEFAULT: "rgb(var(--ss-surface) / <alpha-value>)",
+          muted: "rgb(var(--ss-surface-muted) / <alpha-value>)",
+          elevated: "rgb(var(--ss-surface-elevated) / <alpha-value>)",
+          subtle: "rgb(var(--ss-surface-subtle) / <alpha-value>)",
         },
         line: {
-          DEFAULT: "#E4E4E7",
-          strong: "#D4D4D8",
+          DEFAULT: "rgb(var(--ss-border) / <alpha-value>)",
+          strong: "rgb(var(--ss-border-strong) / <alpha-value>)",
         },
         ink: {
-          DEFAULT: "#18181B",
-          secondary: "#52525B",
-          muted: "#71717A",
+          DEFAULT: "rgb(var(--ss-ink) / <alpha-value>)",
+          secondary: "rgb(var(--ss-ink-secondary) / <alpha-value>)",
+          muted: "rgb(var(--ss-ink-muted) / <alpha-value>)",
         },
         cobalt: {
           50: "#EEF2FF",
@@ -57,11 +59,13 @@ export default {
           100: "#FEF3C7",
           200: "#FDE68A",
           300: "#FCD34D",
+          400: "#FBBF24",
           500: "#F59E0B",
           600: "#D97706",
           700: "#B45309",
           800: "#92400E",
           900: "#78350F",
+          950: "#451A03",
         },
         semantic: {
           success: "#15803D",
@@ -76,12 +80,10 @@ export default {
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgba(24, 24, 27, 0.05)",
-        card: "0 1px 3px 0 rgba(24, 24, 27, 0.05), 0 1px 2px -1px rgba(24, 24, 27, 0.03)",
-        "card-hover":
-          "0 10px 24px -4px rgba(24, 24, 27, 0.08), 0 4px 8px -2px rgba(24, 24, 27, 0.04)",
-        popover:
-          "0 18px 40px -8px rgba(24, 24, 27, 0.16), 0 6px 14px -4px rgba(24, 24, 27, 0.06)",
+        xs: "0 1px 2px 0 rgba(0, 0, 0, 0.06)",
+        card: "var(--ss-shadow-card)",
+        "card-hover": "var(--ss-shadow-card-hover)",
+        popover: "var(--ss-shadow-popover)",
       },
       keyframes: {
         "fade-up": {

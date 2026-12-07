@@ -58,18 +58,21 @@ function SendRequestModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+      className="glass-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="send-request-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose?.();
+      }}
     >
-      <div className="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div className="w-full max-w-lg rounded-2xl bg-surface border border-line shadow-popover overflow-hidden animate-scale-in">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <ArrowLeftRight className="h-5 w-5 text-indigo-600" />
+            <ArrowLeftRight className="h-5 w-5 text-cobalt-700 dark:text-cobalt-400" />
             <h2
               id="send-request-title"
-              className="text-lg font-bold text-slate-900"
+              className="font-display text-lg font-bold text-ink"
             >
               Send Skill Exchange Request
             </h2>
@@ -78,20 +81,20 @@ function SendRequestModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-ink-secondary hover:text-ink hover:bg-surface-muted transition"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="p-6 space-y-5">
-          <div className="flex items-center gap-3 rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div className="flex items-center gap-3 rounded-xl bg-canvas border border-line p-3.5">
             <Avatar name={targetUser.name} src={targetUser.avatar} size="md" />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-slate-900 truncate">
+              <p className="font-display text-sm font-semibold text-ink truncate">
                 {targetUser.name}
               </p>
-              <p className="text-xs text-slate-500 truncate">
+              <p className="text-xs text-ink-secondary truncate">
                 {[targetUser.education, targetUser.institution]
                   .filter(Boolean)
                   .join(" · ") || targetUser.experienceLevel}
@@ -100,7 +103,7 @@ function SendRequestModal({
           </div>
 
           {!canSend ? (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-2 text-sm text-amber-900">
+            <div className="rounded-xl border border-amberwarm-200 dark:border-amberwarm-800 bg-amberwarm-50 dark:bg-amberwarm-950/50 p-4 space-y-2 text-sm text-amberwarm-900 dark:text-amberwarm-200">
               {myOffered.length === 0 ? (
                 <>
                   <p>
@@ -111,7 +114,7 @@ function SendRequestModal({
                   <Link
                     to="/profile/edit"
                     onClick={onClose}
-                    className="inline-block font-semibold text-indigo-700 hover:underline"
+                    className="inline-block font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
                   >
                     Add an offered skill →
                   </Link>
@@ -127,20 +130,20 @@ function SendRequestModal({
               {error && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700"
+                  className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/60 px-4 py-2.5 text-sm text-semantic-error dark:text-red-300"
                 >
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1.5">
                   Skill you want to learn from {targetUser.name.split(" ")[0]}
                 </label>
                 <select
                   value={requestedSkillName}
                   onChange={(e) => setRequestedSkillName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+                  className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/20"
                 >
                   {theirOffered.map((skill) => (
                     <option key={skill._id || skill.name} value={skill.name}>
@@ -151,13 +154,13 @@ function SendRequestModal({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1.5">
                   Skill you are offering to teach
                 </label>
                 <select
                   value={offeredSkillName}
                   onChange={(e) => setOfferedSkillName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+                  className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/20"
                 >
                   {myOffered.map((skill) => (
                     <option key={skill._id || skill.name} value={skill.name}>
@@ -168,11 +171,11 @@ function SendRequestModal({
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-semibold text-ink">
                     Personalized message (optional)
                   </label>
-                  <span className="text-xs text-slate-400">
+                  <span className="font-mono text-xs text-ink-muted tabular-nums">
                     {message.length}/500
                   </span>
                 </div>
@@ -182,7 +185,7 @@ function SendRequestModal({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={`Hi ${targetUser.name.split(" ")[0]}, I'd love to learn ${requestedSkillName} from you and help you with ${offeredSkillName}!`}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+                  className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/20"
                 />
               </div>
 
@@ -190,14 +193,14 @@ function SendRequestModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-5 py-2 text-sm font-semibold text-white hover:bg-cobalt-800 dark:hover:bg-cobalt-600 disabled:opacity-60 shadow-xs transition"
                 >
                   <Send className="h-4 w-4" />
                   {submitting ? "Sending..." : "Send Request"}

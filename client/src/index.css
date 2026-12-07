@@ -3,25 +3,60 @@
 @tailwind utilities;
 
 :root {
-  --ss-canvas: #fafaf9;
-  --ss-surface: #ffffff;
-  --ss-surface-muted: #f4f4f5;
-  --ss-border: #e4e4e7;
-  --ss-ink: #18181b;
-  --ss-ink-secondary: #52525b;
-  --ss-ink-muted: #71717a;
-  --ss-primary: #3730a3;
-  --ss-primary-hover: #312e81;
-  --ss-secondary: #0f766e;
-  --ss-secondary-hover: #115e59;
-  --ss-accent: #d97706;
+  --ss-canvas: 250 250 249;
+  --ss-surface: 255 255 255;
+  --ss-surface-muted: 244 244 245;
+  --ss-surface-elevated: 255 255 255;
+  --ss-surface-subtle: 249 250 251;
+  --ss-border: 228 228 231;
+  --ss-border-strong: 212 212 216;
+  --ss-ink: 24 24 27;
+  --ss-ink-secondary: 82 82 91;
+  --ss-ink-muted: 113 113 122;
+  --ss-grid-line: rgba(24, 24, 27, 0.04);
+  --ss-shadow-card: 0 1px 3px 0 rgba(24, 24, 27, 0.05),
+    0 1px 2px -1px rgba(24, 24, 27, 0.03);
+  --ss-shadow-card-hover: 0 10px 24px -4px rgba(24, 24, 27, 0.08),
+    0 4px 8px -2px rgba(24, 24, 27, 0.04);
+  --ss-shadow-popover: 0 18px 40px -8px rgba(24, 24, 27, 0.16),
+    0 6px 14px -4px rgba(24, 24, 27, 0.06);
+  --ss-glass-solid: #ffffff;
+  --ss-glass-bg: rgba(255, 255, 255, 0.94);
+  --ss-glass-border: rgba(228, 228, 231, 0.9);
+  --ss-backdrop-solid: rgba(24, 24, 27, 0.56);
+  --ss-backdrop-glass: rgba(24, 24, 27, 0.44);
+}
+
+.dark {
+  --ss-canvas: 17 17 24;
+  --ss-surface: 30 30 42;
+  --ss-surface-muted: 25 25 35;
+  --ss-surface-elevated: 39 39 53;
+  --ss-surface-subtle: 25 25 35;
+  --ss-border: 52 52 66;
+  --ss-border-strong: 71 71 89;
+  --ss-ink: 244 244 245;
+  --ss-ink-secondary: 161 161 170;
+  --ss-ink-muted: 158 158 172;
+  --ss-grid-line: rgba(244, 244, 245, 0.045);
+  --ss-shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.28),
+    0 1px 2px -1px rgba(0, 0, 0, 0.2);
+  --ss-shadow-card-hover: 0 12px 28px -4px rgba(0, 0, 0, 0.42),
+    0 4px 10px -2px rgba(0, 0, 0, 0.26);
+  --ss-shadow-popover: 0 22px 48px -8px rgba(0, 0, 0, 0.6),
+    0 8px 18px -4px rgba(0, 0, 0, 0.38);
+  --ss-glass-solid: #1e1e2a;
+  --ss-glass-bg: rgba(30, 30, 42, 0.93);
+  --ss-glass-border: rgba(255, 255, 255, 0.11);
+  --ss-backdrop-solid: rgba(7, 7, 12, 0.78);
+  --ss-backdrop-glass: rgba(7, 7, 12, 0.62);
 }
 
 @layer base {
   html {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    color: var(--ss-ink);
-    background-color: var(--ss-canvas);
+    color: rgb(var(--ss-ink));
+    background-color: rgb(var(--ss-canvas));
     scroll-behavior: smooth;
   }
 
@@ -34,25 +69,34 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #4338ca;
+    outline: 2px solid #818cf8;
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* High-opacity frosted glass popover with solid opaque fallback */
+  /* Theme-aware glassmorphism for floating popovers, dropdowns & toast cards */
   .glass-popover {
-    background-color: #ffffff;
-    border: 1px solid #e4e4e7;
-    box-shadow: 0 18px 40px -8px rgba(24, 24, 27, 0.16),
-      0 6px 14px -4px rgba(24, 24, 27, 0.06);
+    background-color: var(--ss-glass-solid);
+    border: 1px solid var(--ss-glass-border);
+    box-shadow: var(--ss-shadow-popover);
   }
 
-  @supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .glass-backdrop {
+    background-color: var(--ss-backdrop-solid);
+  }
+
+  @supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
     .glass-popover {
-      background-color: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      background-color: var(--ss-glass-bg);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+    }
+
+    .glass-backdrop {
+      background-color: var(--ss-backdrop-glass);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
   }
 }
@@ -65,10 +109,10 @@
   .bg-grid-subtle {
     background-image: linear-gradient(
         to right,
-        rgba(24, 24, 27, 0.04) 1px,
+        var(--ss-grid-line) 1px,
         transparent 1px
       ),
-      linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+      linear-gradient(to bottom, var(--ss-grid-line) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 }

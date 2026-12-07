@@ -14,7 +14,7 @@ function EditProfile() {
         <div>
           <Link
             to="/profile"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-secondary hover:text-cobalt-700 dark:hover:text-cobalt-300 transition"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to My Profile

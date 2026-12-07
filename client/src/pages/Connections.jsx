@@ -9,13 +9,18 @@ import {
 } from "lucide-react";
 import API from "../services/api";
 import { useSocket } from "../hooks/useSocket";
+import { useToast } from "../hooks/useToast";
 import AppLayout from "../components/AppLayout";
 import Avatar from "../components/Avatar";
 import ConfirmationDialog from "../components/ConfirmationDialog";
+import EmptyState from "../components/EmptyState";
+import ErrorState from "../components/ErrorState";
 import ScheduleSessionModal from "../components/ScheduleSessionModal";
+import SkeletonLoader from "../components/SkeletonLoader";
 
 function Connections() {
   const { onlineUserIds } = useSocket();
+  const { showToast } = useToast();
   const navigate = useNavigate();
 
   const [connections, setConnections] = useState([]);
@@ -71,7 +76,9 @@ function Connections() {
     try {
       await API.patch(`/connections/${endingTarget.id}/end`);
       setConnections((prev) => prev.filter((c) => c.id !== endingTarget.id));
-      setFeedback(`Ended connection with ${endingTarget.peer?.name}.`);
+      const msg = `Ended connection with ${endingTarget.peer?.name}.`;
+      setFeedback(msg);
+      showToast(msg, { type: "info" });
       setEndingTarget(null);
     } catch (err) {
       setError(
@@ -91,64 +98,55 @@ function Connections() {
         {feedback && (
           <div
             role="status"
-            className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800 flex items-center justify-between"
+            className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-3 text-sm font-medium text-semantic-success dark:text-emerald-300 flex items-center justify-between gap-3"
           >
             <span>{feedback}</span>
             <button
               type="button"
               onClick={() => setFeedback("")}
-              className="text-xs font-semibold hover:underline"
+              className="text-xs font-semibold hover:underline shrink-0"
             >
               Dismiss
             </button>
           </div>
         )}
 
-        {error && (
-          <div
-            role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-          >
-            {error}
-          </div>
-        )}
+        {error && <ErrorState message={error} />}
 
         {loading && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 flex flex-col items-center justify-center gap-3">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
-            <p className="text-sm text-slate-500">Loading connections...</p>
-          </div>
+          <SkeletonLoader count={2} columns="grid-cols-1 lg:grid-cols-2" />
         )}
 
         {!loading && connections.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
-            <Users className="h-8 w-8 text-slate-400 mx-auto" />
-            <h2 className="text-lg font-semibold text-slate-900">
-              No active learning connections yet
-            </h2>
-            <p className="text-sm text-slate-600 max-w-md mx-auto">
-              Send a skill exchange request or accept an incoming request to
-              start messaging and scheduling sessions.
-            </p>
-            <div className="pt-1 flex justify-center gap-3">
-              <Link
-                to="/matches"
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-              >
-                Find Matches
-              </Link>
-              <Link
-                to="/requests"
-                className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Check Requests
-              </Link>
-            </div>
-          </div>
+          <EmptyState
+            icon={Users}
+            title="No active learning connections yet"
+            description="Send a skill exchange request or accept an incoming request to start messaging and scheduling sessions."
+            action={
+              <>
+                <Link
+                  to="/matches"
+                  className="rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-800 dark:hover:bg-cobalt-600 transition"
+                >
+                  Find Matches
+                </Link>
+                <Link
+                  to="/requests"
+                  className="rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted transition"
+                >
+                  Check Requests
+                </Link>
+              </>
+            }
+          />
         )}
 
         {!loading && connections.length > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div
+            className={`grid grid-cols-1 gap-5 ${
+              connections.length === 1 ? "" : "lg:grid-cols-2"
+            }`}
+          >
             {connections.map((conn) => {
               const peer = conn.peer;
               const peerId = peer?.id || peer?._id;
@@ -164,7 +162,7 @@ function Connections() {
               return (
                 <article
                   key={conn.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4"
+                  className="rounded-2xl border border-line bg-surface p-5 sm:p-6 shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-4">
                     <div className="flex items-start justify-between gap-3">
@@ -177,22 +175,24 @@ function Connections() {
                           />
                           <span
                             title={isOnline ? "Online" : "Offline"}
-                            className={`absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-white ${
-                              isOnline ? "bg-green-500" : "bg-slate-300"
+                            className={`absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-surface ${
+                              isOnline
+                                ? "bg-emerald-500"
+                                : "bg-line-strong"
                             }`}
                           />
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-lg font-bold text-slate-900 truncate">
+                          <h3 className="font-display text-lg font-bold text-ink truncate">
                             {peer?.name}
                           </h3>
-                          <p className="text-xs text-slate-500 truncate">
+                          <p className="text-xs text-ink-secondary truncate">
                             {[peer?.education, peer?.institution]
                               .filter(Boolean)
                               .join(" · ") || peer?.experienceLevel}
                           </p>
                           {connectedDate && (
-                            <p className="mt-1 text-xs text-slate-400">
+                            <p className="mt-1 font-mono text-xs text-ink-muted tabular-nums">
                               Connected {connectedDate}
                             </p>
                           )}
@@ -204,31 +204,31 @@ function Connections() {
                         onClick={() => setEndingTarget(conn)}
                         title="End connection"
                         aria-label={`End connection with ${peer?.name}`}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 transition"
+                        className="rounded-lg p-1.5 text-ink-muted hover:bg-red-50 hover:text-semantic-error dark:hover:bg-red-950/60 dark:hover:text-red-300 transition"
                       >
                         <UserMinus className="h-4 w-4" />
                       </button>
                     </div>
 
                     {peer?.bio && (
-                      <p className="text-sm text-slate-600 line-clamp-2">
+                      <p className="text-sm text-ink-secondary line-clamp-2 leading-relaxed">
                         {peer.bio}
                       </p>
                     )}
 
                     {/* Exchanged Skills */}
-                    <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5 space-y-2 text-xs">
-                      <p className="font-semibold text-slate-500 uppercase tracking-wide">
+                    <div className="rounded-xl bg-canvas border border-line p-3.5 space-y-2 text-xs">
+                      <p className="font-mono font-semibold text-ink-muted uppercase tracking-wider">
                         Exchanged Skills
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {conn.exchangedSkills?.map((entry, idx) => (
                           <span
                             key={`${entry.skillName}-${idx}`}
-                            className={`rounded-full px-3 py-1 font-medium ${
+                            className={`rounded-full px-3 py-1 font-semibold border ${
                               entry.roleForMe === "teaching"
-                                ? "bg-indigo-100 text-indigo-800"
-                                : "bg-teal-100 text-teal-800"
+                                ? "bg-cobalt-50 border-cobalt-200 text-cobalt-800 dark:bg-cobalt-950/60 dark:border-cobalt-800 dark:text-cobalt-200"
+                                : "bg-botanical-50 border-botanical-200 text-botanical-800 dark:bg-botanical-950/60 dark:border-botanical-800 dark:text-botanical-200"
                             }`}
                           >
                             {entry.roleForMe === "teaching"
@@ -241,11 +241,11 @@ function Connections() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-2">
+                  <div className="pt-3 border-t border-line flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => handleOpenChat(conn)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-cobalt-800 dark:hover:bg-cobalt-600 shadow-xs transition"
                     >
                       <MessageSquare className="h-3.5 w-3.5" />
                       Message
@@ -254,7 +254,7 @@ function Connections() {
                     <button
                       type="button"
                       onClick={() => setScheduleConnection(conn)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-surface-muted transition"
                     >
                       <Calendar className="h-3.5 w-3.5" />
                       Schedule
@@ -262,7 +262,7 @@ function Connections() {
 
                     <Link
                       to={`/users/${peerId}`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-surface-muted transition"
                     >
                       <UserIcon className="h-3.5 w-3.5" />
                       Profile
@@ -290,9 +290,11 @@ function Connections() {
           connections={connections}
           initialConnection={scheduleConnection}
           onClose={() => setScheduleConnection(null)}
-          onSuccess={(_sess, msg) =>
-            setFeedback(msg || "Session proposed! View it on My Sessions.")
-          }
+          onSuccess={(_sess, msg) => {
+            const notice = msg || "Session proposed! View it on My Sessions.";
+            setFeedback(notice);
+            showToast(notice, { type: "success" });
+          }}
         />
       )}
     </AppLayout>

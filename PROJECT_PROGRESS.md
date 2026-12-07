@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-07  
 **Current Branch:** `dev` (synced with `origin/dev`, `main` untouched)  
-**Current Phase:** Phase 11.4.1 Complete — Visual Bug Fixes, Design System Hardening & Glassmorphic Popovers Verified
+**Current Phase:** Phases 11.5–11.8 Complete — Application-Wide Dark Mode, Glassmorphism & Full UI/UX Enhancement Verified (Pending Final User Review)
 
 ---
 
@@ -24,6 +24,10 @@
 - **Phase 11.3 – Landing, Public & Authentication Pages:** Created original SVG skill-exchange illustrations (`SkillSwapIllustrations.jsx`), redesigned `Navbar`, `Footer`, `Home` (asymmetric editorial hero + mutual matching & MatchCard preview + 4-step workflow + category mosaic), `About`, `HowItWorks`, and split-screen `Login` and `Register` pages.
 - **Phase 11.4 – Workspace Navigation, MatchCard & Dashboard Redesign:** Implemented grouped sidebar sections and account menu popover in `AppLayout`, circular SVG compatibility ring + directional exchange layout in `MatchCard`, and asymmetric 2-column workspace layout in `Dashboard`.
 - **Phase 11.4.1 – Visual Bug Fixes & Design System Correction:** Fixed stale Vite/PostCSS Tailwind config caching (`postcss.config.js` explicit resolved config path, `tailwind.config.js` normalized ESM paths + full 50–950 color scales + `shadow-xs`, and `vite.config.js` auto-restart watcher on Tailwind/PostCSS config changes); added high-opacity frosted `.glass-popover` (`rgba(255,255,255,0.95)` + `backdrop-filter: blur(16px)` + `#ffffff` opaque fallback) for Notification and User Account dropdowns; upgraded `Dashboard` welcome banner, metric accents, single-match full-width grid handling, `SkillBadge` cobalt/botanical distinction, `NotificationItem` tokens, `NotFound` tokens, and `SessionCard` WCAG AA review button contrast; restarted and verified live `localhost:5173` dev server.
+- **Phases 11.5–11.8 – Full UI/UX Enhancement, Dark Mode & Glassmorphism:**
+  - **Theme Architecture:** Added synchronous anti-FOUC initialization in `client/index.html`, `darkMode: "class"` + RGB CSS variable token mapping in `client/tailwind.config.js` and `client/src/index.css` (`#111118` canvas, `#191923` sidebar/header chrome, `#1E1E2A` card surfaces, `#272735` elevated, `#343442` borders, `#F4F4F5` / `#A1A1AA` text), `ThemeContext`/`useTheme` (`localStorage` + OS `prefers-color-scheme`), and accessible Sun/Moon `ThemeToggle` in `AppLayout`, `Navbar`, `Login`, `Register`, and `Settings`.
+  - **Glassmorphism:** Dual-mode `.glass-popover` and `.glass-backdrop` applied across notification & account dropdowns, toast stack (`ToastContext`), mobile drawer, and modal overlays (`Modal`, `SendRequestModal`, `ScheduleSessionModal`, `ReviewModal`, `ConfirmationDialog`) with solid opaque fallbacks.
+  - **Phase 11.5 & 11.6 Pages:** Upgraded `Profile`, `EditProfile`, `Onboarding`, `PublicProfile`, `Explore`, `Matches`, `Requests`, `Connections`, `Messages`, `Sessions`, `Notifications`, `Settings`, `ProfileDetailsForm`, `SkillManager`, `UserCard`, `RequestCard`, `ReviewList`, `ChatWindow`, `SessionCard`, `ProtectedRoute`, and `App` route fallback to full dual-theme Warm Editorial + Precision SaaS components.
 
 ---
 
@@ -31,11 +35,11 @@
 
 - **Automated Backend Tests (`cd server; npm test`):** **34/34 passed** (`0` failures, `0` skipped) across 6 test files (live MongoDB Atlas persistence untested in offline sandbox).
 - **Frontend Lint (`cd client; npm run lint`):** **Passed** (`0` errors, `0` warnings).
-- **Frontend Production Build (`cd client; npm run build`):** **Passed** (`dist/` built cleanly with route-level code splitting and all custom tokens).
-- **Live Dev Server Visual Check (`http://localhost:5173`):** Verified compiled CSS utility rules (`.bg-cobalt-700`, `.bg-cobalt-950`, `.bg-botanical-700`, `.bg-amberwarm-700`, `.bg-surface`, `.bg-canvas`, `.text-ink`, `.glass-popover`) and desktop/mobile screenshots across `/`, `/how-it-works`, `/about`, `/login`, and `/register`.
+- **Frontend Production Build (`cd client; npm run build`):** **Passed** (`dist/` built cleanly with `.dark` selectors, `--ss-canvas: 17 17 24`, and route-level code splitting).
+- **Live Dev Server Dual-Theme Visual Check (`http://localhost:5173`):** Verified Light and Dark modes (`1280x800`, `768x1024`, `390x844`), zero horizontal overflow, reload persistence, mobile glass-popover drawer readability, and `.dark` CSS selector compilation across `/`, `/how-it-works`, `/login`, and `/register`.
 
 ---
 
 ## Next Action
 
-- Awaiting final visual approval of Phase 11.4.1 before proceeding with Phases 11.5–11.8 (internal pages redesign, responsive polish, WCAG contrast audit). Keep `main` untouched on `dev`.
+- Awaiting final manual user review (including authenticated workspace pages) before approving any merge from `dev` to `main`. Keep `main` untouched and do not initiate production deployment.

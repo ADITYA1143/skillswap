@@ -5,7 +5,7 @@ import API from "../services/api";
 function StarPicker({ label, value, onChange }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <span className="text-sm font-medium text-slate-700">{label}</span>
+      <span className="text-sm font-medium text-ink">{label}</span>
       <div className="flex items-center gap-1">
         {[1, 2, 3, 4, 5].map((star) => (
           <button
@@ -18,8 +18,8 @@ function StarPicker({ label, value, onChange }) {
             <Star
               className={`h-5 w-5 ${
                 star <= value
-                  ? "fill-amber-400 text-amber-400"
-                  : "text-slate-300"
+                  ? "fill-amberwarm-400 text-amberwarm-400"
+                  : "text-line-strong"
               }`}
             />
           </button>
@@ -67,21 +67,27 @@ function ReviewModal({ session, onClose, onSuccess }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+      className="glass-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="review-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose?.();
+      }}
     >
-      <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h2 id="review-modal-title" className="text-lg font-bold text-slate-900">
+      <div className="w-full max-w-md rounded-2xl bg-surface border border-line shadow-popover overflow-hidden animate-scale-in">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between">
+          <h2
+            id="review-modal-title"
+            className="font-display text-lg font-bold text-ink"
+          >
             Review Session with {peer?.name}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-ink-secondary hover:text-ink hover:bg-surface-muted transition"
           >
             <X className="h-5 w-5" />
           </button>
@@ -91,15 +97,15 @@ function ReviewModal({ session, onClose, onSuccess }) {
           {error && (
             <div
               role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700"
+              className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/60 px-4 py-2.5 text-sm text-semantic-error dark:text-red-300"
             >
               {error}
             </div>
           )}
 
-          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 text-xs text-slate-600">
-            Session: <strong className="text-slate-900">{session.title}</strong>{" "}
-            ({session.skill})
+          <div className="rounded-xl bg-canvas border border-line p-3 text-xs text-ink-secondary">
+            Session: <strong className="text-ink">{session.title}</strong> (
+            {session.skill})
           </div>
 
           <div className="space-y-3">
@@ -121,11 +127,11 @@ function ReviewModal({ session, onClose, onSuccess }) {
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-semibold text-slate-700">
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block text-xs font-semibold text-ink">
                 Written feedback (optional)
               </label>
-              <span className="text-xs text-slate-400">
+              <span className="font-mono text-xs text-ink-muted tabular-nums">
                 {comment.length}/600
               </span>
             </div>
@@ -135,7 +141,7 @@ function ReviewModal({ session, onClose, onSuccess }) {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder={`Share how your session with ${peer?.name?.split(" ")[0]} went...`}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+              className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/20"
             />
           </div>
 
@@ -143,14 +149,14 @@ function ReviewModal({ session, onClose, onSuccess }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition"
+              className="rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-5 py-2 text-sm font-semibold text-white hover:bg-cobalt-800 dark:hover:bg-cobalt-600 disabled:opacity-60 shadow-xs transition"
             >
               {submitting ? "Submitting..." : "Submit Review"}
             </button>

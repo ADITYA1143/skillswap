@@ -1,13 +1,20 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Compass, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Compass } from "lucide-react";
 import API from "../services/api";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
+import { useToast } from "../hooks/useToast";
 import AppLayout from "../components/AppLayout";
-import UserCard from "../components/UserCard";
+import Button from "../components/Button";
+import EmptyState from "../components/EmptyState";
+import ErrorState from "../components/ErrorState";
+import FilterPanel from "../components/FilterPanel";
 import SendRequestModal from "../components/SendRequestModal";
+import SkeletonLoader from "../components/SkeletonLoader";
+import UserCard from "../components/UserCard";
 import { PROFICIENCY_LEVELS, SKILL_CATEGORIES } from "../constants/skillCatalog";
 
 function Explore() {
+  const { showToast } = useToast();
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebouncedValue(search, 300);
   const [category, setCategory] = useState("");
@@ -91,7 +98,9 @@ function Explore() {
           : item
       )
     );
-    setFeedback("Skill exchange request sent! Track it on the Requests page.");
+    const msg = "Skill exchange request sent! Track it on the Requests page.";
+    setFeedback(msg);
+    showToast(msg, { type: "success" });
   };
 
   const hasFilters = Boolean(
@@ -107,154 +116,102 @@ function Explore() {
         {feedback && (
           <div
             role="status"
-            className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800 flex items-center justify-between"
+            className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-3 text-sm font-medium text-semantic-success dark:text-emerald-300 flex items-center justify-between gap-3"
           >
             <span>{feedback}</span>
             <button
               type="button"
               onClick={() => setFeedback("")}
-              className="text-xs font-semibold hover:underline"
+              className="text-xs font-semibold hover:underline shrink-0"
             >
               Dismiss
             </button>
           </div>
         )}
 
-        {/* Search & Filter Controls */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm space-y-4">
-          <div className="flex flex-col md:flex-row gap-3">
-            <div className="relative flex-1">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => handleFilterChange(setSearch)(e.target.value)}
-                placeholder="Search by peer name or skill (e.g., React, Python, Guitar)..."
-                className="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
-              />
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <select
-                value={category}
-                onChange={(e) =>
-                  handleFilterChange(setCategory)(e.target.value)
-                }
-                aria-label="Category"
-                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-600 focus:outline-none"
-              >
-                <option value="">All Categories</option>
-                {SKILL_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={proficiency}
-                onChange={(e) =>
-                  handleFilterChange(setProficiency)(e.target.value)
-                }
-                aria-label="Proficiency level"
-                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-600 focus:outline-none"
-              >
-                <option value="">All Proficiency</option>
-                {PROFICIENCY_LEVELS.map((lvl) => (
-                  <option key={lvl} value={lvl}>
-                    {lvl}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={matchType}
-                onChange={(e) =>
-                  handleFilterChange(setMatchType)(e.target.value)
-                }
-                aria-label="Match filter"
-                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-600 focus:outline-none"
-              >
-                <option value="all">All Peers</option>
-                <option value="mutual">Mutual Matches</option>
-                <option value="mentorship">Mentorship Opportunities</option>
-              </select>
-
-              <select
-                value={sortBy}
-                onChange={(e) => handleFilterChange(setSortBy)(e.target.value)}
-                aria-label="Sort peers"
-                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-600 focus:outline-none"
-              >
-                <option value="compatibility">Sort: Compatibility</option>
-                <option value="rating">Sort: Highest Rated</option>
-                <option value="recent">Sort: Newest</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>
-              Showing <strong>{users.length}</strong> of{" "}
-              <strong>{pagination.total}</strong> peers
+        <FilterPanel
+          search={search}
+          onSearchChange={handleFilterChange(setSearch)}
+          searchPlaceholder="Search by peer name or skill (e.g., React, Python, Guitar)..."
+          filters={[
+            {
+              label: "Category",
+              value: category,
+              onChange: handleFilterChange(setCategory),
+              options: [
+                { value: "", label: "All Categories" },
+                ...SKILL_CATEGORIES.map((c) => ({ value: c, label: c })),
+              ],
+            },
+            {
+              label: "Proficiency level",
+              value: proficiency,
+              onChange: handleFilterChange(setProficiency),
+              options: [
+                { value: "", label: "All Proficiency" },
+                ...PROFICIENCY_LEVELS.map((l) => ({ value: l, label: l })),
+              ],
+            },
+            {
+              label: "Match filter",
+              value: matchType,
+              onChange: handleFilterChange(setMatchType),
+              options: [
+                { value: "all", label: "All Peers" },
+                { value: "mutual", label: "Mutual Matches" },
+                { value: "mentorship", label: "Mentorship Opportunities" },
+              ],
+            },
+            {
+              label: "Sort peers",
+              value: sortBy,
+              onChange: handleFilterChange(setSortBy),
+              options: [
+                { value: "compatibility", label: "Sort: Compatibility" },
+                { value: "rating", label: "Sort: Highest Rated" },
+                { value: "recent", label: "Sort: Newest" },
+              ],
+            },
+          ]}
+          summaryText={
+            <span className="font-mono tabular-nums">
+              Showing <strong className="text-ink">{users.length}</strong> of{" "}
+              <strong className="text-ink">{pagination.total}</strong> peers
             </span>
-            {hasFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="font-semibold text-indigo-600 hover:underline"
-              >
-                Clear filters
-              </button>
-            )}
-          </div>
-        </section>
+          }
+          hasActiveFilters={hasFilters}
+          onReset={resetFilters}
+        />
 
-        {/* States */}
         {loading && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 flex flex-col items-center justify-center gap-3">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
-            <p className="text-sm text-slate-500">Discovering peers...</p>
-          </div>
+          <SkeletonLoader count={6} columns="grid-cols-1 md:grid-cols-2 xl:grid-cols-3" />
         )}
 
         {!loading && error && (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center space-y-3">
-            <p className="text-sm font-medium text-red-700">{error}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setLoading(true);
-                setRetryKey((k) => k + 1);
-              }}
-              className="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700"
-            >
-              Try Again
-            </button>
-          </div>
+          <ErrorState
+            message={error}
+            onRetry={() => {
+              setLoading(true);
+              setRetryKey((k) => k + 1);
+            }}
+          />
         )}
 
         {!loading && !error && users.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
-            <Compass className="h-8 w-8 text-slate-400 mx-auto" />
-            <h2 className="text-lg font-semibold text-slate-900">
-              No peers match your criteria
-            </h2>
-            <p className="text-sm text-slate-600 max-w-md mx-auto">
-              {hasFilters
+          <EmptyState
+            icon={Compass}
+            title="No peers match your criteria"
+            description={
+              hasFilters
                 ? "Try adjusting your search query, category, or proficiency filter."
-                : "No other users have registered yet. Invite classmates or register a second test account to try swapping skills!"}
-            </p>
-            {hasFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-              >
-                Reset Filters
-              </button>
-            )}
-          </div>
+                : "No other users have registered yet. Invite classmates or register a second test account to try swapping skills!"
+            }
+            action={
+              hasFilters && (
+                <Button onClick={resetFilters}>Reset Filters</Button>
+              )
+            }
+          />
         )}
 
         {!loading && !error && users.length > 0 && (
@@ -271,33 +228,33 @@ function Explore() {
 
             {pagination.totalPages > 1 && (
               <div className="flex items-center justify-center gap-3 pt-2">
-                <button
-                  type="button"
+                <Button
+                  variant="outline"
+                  size="sm"
                   disabled={!pagination.hasPrev}
                   onClick={() => {
                     setLoading(true);
                     setPage((p) => Math.max(1, p - 1));
                   }}
-                  className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Previous
-                </button>
-                <span className="text-xs font-medium text-slate-600">
+                </Button>
+                <span className="font-mono text-xs font-medium text-ink-secondary tabular-nums">
                   Page {pagination.page} of {pagination.totalPages}
                 </span>
-                <button
-                  type="button"
+                <Button
+                  variant="outline"
+                  size="sm"
                   disabled={!pagination.hasNext}
                   onClick={() => {
                     setLoading(true);
                     setPage((p) => p + 1);
                   }}
-                  className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
                 >
                   Next
                   <ChevronRight className="h-4 w-4" />
-                </button>
+                </Button>
               </div>
             )}
           </>

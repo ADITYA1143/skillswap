@@ -52,7 +52,16 @@ function BrandLogo({ size = "md", showWordmark = true, light = false, variant = 
             isLight ? "text-white" : "text-ink"
           }`}
         >
-          Skill<span className={isLight ? "text-botanical-200" : "text-cobalt-700"}>Swap</span>
+          Skill
+          <span
+            className={
+              isLight
+                ? "text-botanical-300"
+                : "text-cobalt-700 dark:text-cobalt-400"
+            }
+          >
+            Swap
+          </span>
         </span>
       )}
     </span>

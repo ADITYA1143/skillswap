@@ -7,7 +7,6 @@ import { ArrowLeftRight, Calendar, CheckCircle2, MessageSquare } from "lucide-re
 export function HeroSkillExchangeGraphic() {
   return (
     <div className="relative mx-auto w-full max-w-lg select-none">
-      {/* Subtle ambient background architectural frame */}
       <div className="relative rounded-3xl border border-line bg-surface p-5 sm:p-6 shadow-popover overflow-hidden">
         <div
           aria-hidden="true"
@@ -17,12 +16,12 @@ export function HeroSkillExchangeGraphic() {
         {/* Top header bar inside the product illustration */}
         <div className="relative flex items-center justify-between border-b border-line pb-3.5">
           <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-cobalt-600" />
+            <span className="h-2.5 w-2.5 rounded-full bg-cobalt-600 dark:bg-cobalt-400" />
             <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-ink-secondary">
               Mutual Exchange Engine
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-botanical-200 bg-botanical-50 px-2.5 py-0.5 text-[11px] font-semibold text-botanical-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-botanical-200 dark:border-botanical-700/70 bg-botanical-50 dark:bg-botanical-950/60 px-2.5 py-0.5 text-[11px] font-semibold text-botanical-700 dark:text-botanical-300">
             <ArrowLeftRight className="h-3 w-3" />
             Bidirectional Fit
           </span>
@@ -31,9 +30,9 @@ export function HeroSkillExchangeGraphic() {
         {/* SVG directional flow diagram + peer nodes */}
         <div className="relative mt-5 grid grid-cols-1 sm:grid-cols-11 gap-3 items-center">
           {/* Peer A Card */}
-          <div className="sm:col-span-4 rounded-2xl border border-cobalt-200 bg-cobalt-50/50 p-3.5 space-y-2.5">
+          <div className="sm:col-span-4 rounded-2xl border border-cobalt-200 dark:border-cobalt-800/80 bg-cobalt-50/50 dark:bg-cobalt-950/45 p-3.5 space-y-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-full bg-cobalt-700 text-white font-display text-xs font-bold flex items-center justify-center">
+              <div className="h-8 w-8 rounded-full bg-cobalt-700 dark:bg-cobalt-500 text-white font-display text-xs font-bold flex items-center justify-center">
                 A
               </div>
               <div className="min-w-0">
@@ -46,29 +45,29 @@ export function HeroSkillExchangeGraphic() {
               </div>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-cobalt-700">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-cobalt-700 dark:text-cobalt-300">
                 Offers
               </p>
               <div className="flex flex-wrap gap-1">
-                <span className="rounded-md bg-surface border border-cobalt-200 px-2 py-0.5 text-[11px] font-medium text-cobalt-800">
+                <span className="rounded-md bg-surface border border-cobalt-200 dark:border-cobalt-800 px-2 py-0.5 text-[11px] font-medium text-cobalt-800 dark:text-cobalt-200">
                   React
                 </span>
-                <span className="rounded-md bg-surface border border-cobalt-200 px-2 py-0.5 text-[11px] font-medium text-cobalt-800">
+                <span className="rounded-md bg-surface border border-cobalt-200 dark:border-cobalt-800 px-2 py-0.5 text-[11px] font-medium text-cobalt-800 dark:text-cobalt-200">
                   TypeScript
                 </span>
               </div>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-botanical-700">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-botanical-700 dark:text-botanical-300">
                 Learns
               </p>
-              <span className="inline-block rounded-md bg-botanical-50 border border-botanical-200 px-2 py-0.5 text-[11px] font-medium text-botanical-800">
+              <span className="inline-block rounded-md bg-botanical-50 dark:bg-botanical-950/70 border border-botanical-200 dark:border-botanical-800 px-2 py-0.5 text-[11px] font-medium text-botanical-800 dark:text-botanical-200">
                 Figma UI
               </span>
             </div>
           </div>
 
-          {/* Center SVG Compatibility Ring & Bi-Directional Arcs */}
+          {/* Center SVG Compatibility Ring */}
           <div className="sm:col-span-3 flex flex-col items-center justify-center py-2">
             <svg
               viewBox="0 0 120 120"
@@ -76,45 +75,40 @@ export function HeroSkillExchangeGraphic() {
               role="img"
               aria-label="Circular compatibility score diagram showing 94 percent match"
             >
-              {/* Outer subtle guide ring */}
               <circle
                 cx="60"
                 cy="60"
                 r="48"
                 fill="none"
-                stroke="#E4E4E7"
+                className="stroke-line"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
-              {/* Track circle */}
               <circle
                 cx="60"
                 cy="60"
                 r="38"
-                fill="#FFFFFF"
-                stroke="#F4F4F5"
+                className="fill-surface stroke-surface-muted"
                 strokeWidth="8"
               />
-              {/* Cobalt progress arc (~94%) */}
               <circle
                 cx="60"
                 cy="60"
                 r="38"
                 fill="none"
-                stroke="#3730A3"
+                className="stroke-cobalt-700 dark:stroke-cobalt-400"
                 strokeWidth="8"
                 strokeLinecap="round"
                 strokeDasharray="238.76"
                 strokeDashoffset="14.3"
                 transform="rotate(-90 60 60)"
               />
-              {/* Botanical inner accent arc */}
               <circle
                 cx="60"
                 cy="60"
                 r="28"
                 fill="none"
-                stroke="#0F766E"
+                className="stroke-botanical-700 dark:stroke-botanical-400"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeDasharray="175.9"
@@ -141,9 +135,9 @@ export function HeroSkillExchangeGraphic() {
           </div>
 
           {/* Peer B Card */}
-          <div className="sm:col-span-4 rounded-2xl border border-botanical-200 bg-botanical-50/50 p-3.5 space-y-2.5">
+          <div className="sm:col-span-4 rounded-2xl border border-botanical-200 dark:border-botanical-800/80 bg-botanical-50/50 dark:bg-botanical-950/45 p-3.5 space-y-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-full bg-botanical-700 text-white font-display text-xs font-bold flex items-center justify-center">
+              <div className="h-8 w-8 rounded-full bg-botanical-700 dark:bg-botanical-600 text-white font-display text-xs font-bold flex items-center justify-center">
                 B
               </div>
               <div className="min-w-0">
@@ -156,23 +150,23 @@ export function HeroSkillExchangeGraphic() {
               </div>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-botanical-700">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-botanical-700 dark:text-botanical-300">
                 Offers
               </p>
               <div className="flex flex-wrap gap-1">
-                <span className="rounded-md bg-surface border border-botanical-200 px-2 py-0.5 text-[11px] font-medium text-botanical-800">
+                <span className="rounded-md bg-surface border border-botanical-200 dark:border-botanical-800 px-2 py-0.5 text-[11px] font-medium text-botanical-800 dark:text-botanical-200">
                   Figma UI
                 </span>
-                <span className="rounded-md bg-surface border border-botanical-200 px-2 py-0.5 text-[11px] font-medium text-botanical-800">
+                <span className="rounded-md bg-surface border border-botanical-200 dark:border-botanical-800 px-2 py-0.5 text-[11px] font-medium text-botanical-800 dark:text-botanical-200">
                   UX Systems
                 </span>
               </div>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-cobalt-700">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-cobalt-700 dark:text-cobalt-300">
                 Learns
               </p>
-              <span className="inline-block rounded-md bg-cobalt-50 border border-cobalt-200 px-2 py-0.5 text-[11px] font-medium text-cobalt-800">
+              <span className="inline-block rounded-md bg-cobalt-50 dark:bg-cobalt-950/70 border border-cobalt-200 dark:border-cobalt-800 px-2 py-0.5 text-[11px] font-medium text-cobalt-800 dark:text-cobalt-200">
                 React
               </span>
             </div>
@@ -182,7 +176,7 @@ export function HeroSkillExchangeGraphic() {
         {/* Directional Exchange Footer Strip */}
         <div className="relative mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div className="rounded-xl border border-line bg-surface/95 px-3 py-2.5 flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-lg bg-cobalt-50 text-cobalt-700 flex items-center justify-center shrink-0">
+            <div className="h-7 w-7 rounded-lg bg-cobalt-50 dark:bg-cobalt-900/60 text-cobalt-700 dark:text-cobalt-300 flex items-center justify-center shrink-0">
               <MessageSquare className="h-3.5 w-3.5" />
             </div>
             <div className="min-w-0">
@@ -195,7 +189,7 @@ export function HeroSkillExchangeGraphic() {
             </div>
           </div>
           <div className="rounded-xl border border-line bg-surface/95 px-3 py-2.5 flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-lg bg-botanical-50 text-botanical-700 flex items-center justify-center shrink-0">
+            <div className="h-7 w-7 rounded-lg bg-botanical-50 dark:bg-botanical-900/60 text-botanical-700 dark:text-botanical-300 flex items-center justify-center shrink-0">
               <Calendar className="h-3.5 w-3.5" />
             </div>
             <div className="min-w-0">
@@ -212,7 +206,7 @@ export function HeroSkillExchangeGraphic() {
         {/* Example disclaimer strip */}
         <div className="relative mt-3 flex items-center justify-between text-[11px] text-ink-muted">
           <span className="inline-flex items-center gap-1">
-            <CheckCircle2 className="h-3.5 w-3.5 text-botanical-700" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-botanical-700 dark:text-botanical-400" />
             Illustrative matching example
           </span>
           <span className="font-mono">2-way swap</span>
@@ -245,11 +239,9 @@ export function AuthBrandIllustration() {
         </linearGradient>
       </defs>
 
-      {/* Subtle architectural orbital rings */}
       <circle cx="210" cy="130" r="108" stroke="rgba(255,255,255,0.10)" strokeDasharray="4 6" />
       <circle cx="210" cy="130" r="74" stroke="rgba(255,255,255,0.14)" />
 
-      {/* Bidirectional swap bezier paths */}
       <path
         d="M95 106 C155 46, 265 46, 325 106"
         stroke="url(#authArcCobalt)"
@@ -264,7 +256,6 @@ export function AuthBrandIllustration() {
         strokeOpacity="0.85"
       />
 
-      {/* Left Peer Node (Teach) */}
       <rect
         x="32"
         y="86"
@@ -281,7 +272,6 @@ export function AuthBrandIllustration() {
       <rect x="48" y="138" width="76" height="20" rx="10" fill="rgba(99,102,241,0.22)" stroke="rgba(165,180,252,0.35)" />
       <rect x="60" y="145.5" width="52" height="5" rx="2.5" fill="#C7D2FE" />
 
-      {/* Center Exchange Badge */}
       <circle cx="210" cy="130" r="24" fill="#0F766E" stroke="#99F6E4" strokeWidth="2" />
       <path
         d="M201 125H219M219 125L214 120M219 125L214 130M219 135H201M201 135L206 130M201 135L206 140"
@@ -291,7 +281,6 @@ export function AuthBrandIllustration() {
         strokeLinejoin="round"
       />
 
-      {/* Right Peer Node (Learn) */}
       <rect
         x="280"
         y="86"

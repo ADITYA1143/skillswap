@@ -3,7 +3,7 @@ import BrandLogo from "./BrandLogo";
 
 function Footer() {
   return (
-    <footer className="bg-ink text-zinc-300 border-t border-zinc-800">
+    <footer className="bg-zinc-900 dark:bg-[#0D0D14] text-zinc-300 border-t border-zinc-800 dark:border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-6 space-y-4">

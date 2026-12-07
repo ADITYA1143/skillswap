@@ -17,22 +17,22 @@ import Badge from "./Badge";
 const MATCH_STYLE = {
   mutual: {
     badgeVariant: "botanical",
-    ringStroke: "#0F766E",
+    ringClass: "stroke-botanical-700 dark:stroke-botanical-400",
     label: "Mutual Swap",
   },
   mentorship_for_me: {
     badgeVariant: "cobalt",
-    ringStroke: "#3730A3",
+    ringClass: "stroke-cobalt-700 dark:stroke-cobalt-400",
     label: "Can Mentor You",
   },
   i_can_mentor: {
     badgeVariant: "amber",
-    ringStroke: "#B45309",
+    ringClass: "stroke-amberwarm-700 dark:stroke-amberwarm-400",
     label: "Needs Your Skill",
   },
 };
 
-function CompatibilityRing({ score = 0, strokeColor = "#0F766E" }) {
+function CompatibilityRing({ score = 0, ringClass = "stroke-botanical-700" }) {
   const safeScore = Math.max(0, Math.min(100, Number(score) || 0));
   const radius = 23;
   const circumference = 2 * Math.PI * radius;
@@ -50,8 +50,7 @@ function CompatibilityRing({ score = 0, strokeColor = "#0F766E" }) {
           cx="30"
           cy="30"
           r={radius}
-          fill="#FFFFFF"
-          stroke="#F4F4F5"
+          className="fill-surface stroke-surface-muted"
           strokeWidth="5"
         />
         <circle
@@ -59,7 +58,7 @@ function CompatibilityRing({ score = 0, strokeColor = "#0F766E" }) {
           cy="30"
           r={radius}
           fill="none"
-          stroke={strokeColor}
+          className={ringClass}
           strokeWidth="5"
           strokeLinecap="round"
           strokeDasharray={circumference}
@@ -68,7 +67,7 @@ function CompatibilityRing({ score = 0, strokeColor = "#0F766E" }) {
         />
         <text
           x="30"
-          y="33"
+          y="34"
           textAnchor="middle"
           className="fill-ink font-mono text-[13px] font-bold"
         >
@@ -98,7 +97,7 @@ function MatchCard({ match, onSendRequest }) {
   const renderAction = () => {
     if (connectionStatus === "connected") {
       return (
-        <span className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-sm font-semibold text-semantic-success">
+        <span className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3.5 py-2 text-sm font-semibold text-semantic-success dark:text-emerald-300">
           <CheckCircle2 className="h-4 w-4" />
           Connected
         </span>
@@ -107,7 +106,7 @@ function MatchCard({ match, onSendRequest }) {
 
     if (connectionStatus === "pending_sent") {
       return (
-        <span className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amberwarm-50 border border-amberwarm-200 px-3.5 py-2 text-sm font-semibold text-amberwarm-800">
+        <span className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amberwarm-50 dark:bg-amberwarm-950/60 border border-amberwarm-200 dark:border-amberwarm-800 px-3.5 py-2 text-sm font-semibold text-amberwarm-800 dark:text-amberwarm-300">
           <Clock className="h-4 w-4" />
           Request Sent
         </span>
@@ -118,7 +117,7 @@ function MatchCard({ match, onSendRequest }) {
       return (
         <Link
           to="/requests"
-          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-cobalt-50 border border-cobalt-200 px-3.5 py-2 text-sm font-semibold text-cobalt-700 hover:bg-cobalt-100 transition"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-cobalt-50 dark:bg-cobalt-900/50 border border-cobalt-200 dark:border-cobalt-700 px-3.5 py-2 text-sm font-semibold text-cobalt-700 dark:text-cobalt-300 hover:bg-cobalt-100 dark:hover:bg-cobalt-900 transition"
         >
           Respond to Request
         </Link>
@@ -129,7 +128,7 @@ function MatchCard({ match, onSendRequest }) {
       <button
         type="button"
         onClick={() => onSendRequest?.(match)}
-        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-cobalt-700 px-3.5 py-2 text-sm font-semibold text-white hover:bg-cobalt-800 transition shadow-xs"
+        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-3.5 py-2 text-sm font-semibold text-white hover:bg-cobalt-800 dark:hover:bg-cobalt-600 transition shadow-xs"
       >
         <Send className="h-4 w-4" />
         Send Request
@@ -170,8 +169,8 @@ function MatchCard({ match, onSendRequest }) {
                   </span>
                 )}
                 {user?.reviewCount > 0 && (
-                  <span className="inline-flex items-center gap-1 font-mono font-semibold text-amberwarm-700 tabular-nums">
-                    <Star className="h-3.5 w-3.5 fill-amberwarm-500 text-amberwarm-500" />
+                  <span className="inline-flex items-center gap-1 font-mono font-semibold text-amberwarm-700 dark:text-amberwarm-400 tabular-nums">
+                    <Star className="h-3.5 w-3.5 fill-amberwarm-500 text-amberwarm-500 dark:fill-amberwarm-400 dark:text-amberwarm-400" />
                     {Number(user.averageRating).toFixed(1)}
                   </span>
                 )}
@@ -181,7 +180,7 @@ function MatchCard({ match, onSendRequest }) {
 
           <CompatibilityRing
             score={compatibilityScore}
-            strokeColor={style.ringStroke}
+            ringClass={style.ringClass}
           />
         </div>
 
@@ -196,9 +195,9 @@ function MatchCard({ match, onSendRequest }) {
         <div className="rounded-xl border border-line bg-canvas p-3.5 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* They Teach You */}
-            <div className="rounded-lg border border-botanical-200/80 bg-surface p-3 space-y-2">
+            <div className="rounded-lg border border-botanical-200/80 dark:border-botanical-800/80 bg-surface p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-botanical-700">
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-botanical-700 dark:text-botanical-300">
                   <ArrowDownLeft className="h-3 w-3" />
                   They Teach You
                 </span>
@@ -206,9 +205,9 @@ function MatchCard({ match, onSendRequest }) {
                   {learningCompatibility}%
                 </span>
               </div>
-              <div className="h-1 rounded-full bg-surface-subtle overflow-hidden">
+              <div className="h-1 rounded-full bg-surface-muted overflow-hidden">
                 <div
-                  className="h-full bg-botanical-700 rounded-full"
+                  className="h-full bg-botanical-700 dark:bg-botanical-400 rounded-full"
                   style={{ width: `${learningCompatibility}%` }}
                 />
               </div>
@@ -217,7 +216,7 @@ function MatchCard({ match, onSendRequest }) {
                   skillsTheyCanTeachMe.map((skill) => (
                     <span
                       key={skill.normalizedName || skill.name}
-                      className="rounded-md bg-botanical-50 border border-botanical-200 px-2 py-0.5 text-xs font-medium text-botanical-800"
+                      className="rounded-md bg-botanical-50 dark:bg-botanical-950/60 border border-botanical-200 dark:border-botanical-800 px-2 py-0.5 text-xs font-medium text-botanical-800 dark:text-botanical-200"
                     >
                       {skill.name}
                     </span>
@@ -229,9 +228,9 @@ function MatchCard({ match, onSendRequest }) {
             </div>
 
             {/* You Teach Them */}
-            <div className="rounded-lg border border-cobalt-200/80 bg-surface p-3 space-y-2">
+            <div className="rounded-lg border border-cobalt-200/80 dark:border-cobalt-800/80 bg-surface p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-cobalt-700">
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-cobalt-700 dark:text-cobalt-300">
                   <ArrowUpRight className="h-3 w-3" />
                   You Teach Them
                 </span>
@@ -239,9 +238,9 @@ function MatchCard({ match, onSendRequest }) {
                   {teachingCompatibility}%
                 </span>
               </div>
-              <div className="h-1 rounded-full bg-surface-subtle overflow-hidden">
+              <div className="h-1 rounded-full bg-surface-muted overflow-hidden">
                 <div
-                  className="h-full bg-cobalt-700 rounded-full"
+                  className="h-full bg-cobalt-700 dark:bg-cobalt-400 rounded-full"
                   style={{ width: `${teachingCompatibility}%` }}
                 />
               </div>
@@ -250,7 +249,7 @@ function MatchCard({ match, onSendRequest }) {
                   skillsICanTeachThem.map((skill) => (
                     <span
                       key={skill.normalizedName || skill.name}
-                      className="rounded-md bg-cobalt-50 border border-cobalt-200 px-2 py-0.5 text-xs font-medium text-cobalt-800"
+                      className="rounded-md bg-cobalt-50 dark:bg-cobalt-950/60 border border-cobalt-200 dark:border-cobalt-800 px-2 py-0.5 text-xs font-medium text-cobalt-800 dark:text-cobalt-200"
                     >
                       {skill.name}
                     </span>

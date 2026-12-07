@@ -6,6 +6,7 @@ import { useAuth } from "../hooks/useAuth";
 import BrandLogo from "../components/BrandLogo";
 import Button from "../components/Button";
 import Input from "../components/Input";
+import ThemeToggle from "../components/ThemeToggle";
 import { AuthBrandIllustration } from "../components/landing/SkillSwapIllustrations";
 
 function Login() {
@@ -106,7 +107,7 @@ function Login() {
       {/* Right Split Form Panel */}
       <main className="lg:col-span-7 flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-md space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <Link
               to="/"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary hover:text-ink transition"
@@ -114,10 +115,13 @@ function Login() {
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to home
             </Link>
-            <div className="lg:hidden">
-              <Link to="/" aria-label="SkillSwap Home">
-                <BrandLogo size="sm" />
-              </Link>
+            <div className="flex items-center gap-2.5">
+              <div className="lg:hidden">
+                <Link to="/" aria-label="SkillSwap Home">
+                  <BrandLogo size="sm" />
+                </Link>
+              </div>
+              <ThemeToggle />
             </div>
           </div>
 
@@ -134,7 +138,7 @@ function Login() {
             {registrationSuccess && !error && (
               <div
                 role="status"
-                className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-semantic-success"
+                className="mb-5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-3 text-sm font-medium text-semantic-success dark:text-emerald-300"
               >
                 Account created successfully. Please sign in to continue.
               </div>
@@ -143,7 +147,7 @@ function Login() {
             {error && (
               <div
                 role="alert"
-                className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-semantic-error"
+                className="mb-5 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/60 px-4 py-3 text-sm font-medium text-semantic-error dark:text-red-300"
               >
                 {error}
               </div>
@@ -186,7 +190,7 @@ function Login() {
               Don&apos;t have an account?{" "}
               <Link
                 to="/register"
-                className="font-semibold text-cobalt-700 hover:text-cobalt-800 hover:underline"
+                className="font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
               >
                 Create one free
               </Link>

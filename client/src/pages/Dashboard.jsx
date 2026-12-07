@@ -100,8 +100,8 @@ function Dashboard() {
       value: matchSummary.totalMatches,
       sub: `${matchSummary.mutualCount} mutual · ${matchSummary.mentorshipCount} mentorship`,
       icon: ArrowLeftRight,
-      tone: "text-cobalt-700 bg-cobalt-50 border-cobalt-200",
-      borderAccent: "hover:border-cobalt-300",
+      tone: "text-cobalt-700 bg-cobalt-50 border-cobalt-200 dark:text-cobalt-300 dark:bg-cobalt-950/60 dark:border-cobalt-800",
+      borderAccent: "hover:border-cobalt-300 dark:hover:border-cobalt-600",
       to: "/matches",
     },
     {
@@ -109,8 +109,8 @@ function Dashboard() {
       value: connections.length,
       sub: "Accepted learning partners",
       icon: Users,
-      tone: "text-botanical-700 bg-botanical-50 border-botanical-200",
-      borderAccent: "hover:border-botanical-300",
+      tone: "text-botanical-700 bg-botanical-50 border-botanical-200 dark:text-botanical-300 dark:bg-botanical-950/60 dark:border-botanical-800",
+      borderAccent: "hover:border-botanical-300 dark:hover:border-botanical-600",
       to: "/connections",
     },
     {
@@ -118,8 +118,8 @@ function Dashboard() {
       value: pendingRequestCount,
       sub: "Awaiting your response",
       icon: Inbox,
-      tone: "text-amberwarm-800 bg-amberwarm-50 border-amberwarm-200",
-      borderAccent: "hover:border-amberwarm-300",
+      tone: "text-amberwarm-800 bg-amberwarm-50 border-amberwarm-200 dark:text-amberwarm-300 dark:bg-amberwarm-950/60 dark:border-amberwarm-800",
+      borderAccent: "hover:border-amberwarm-300 dark:hover:border-amberwarm-600",
       to: "/requests",
     },
     {
@@ -127,8 +127,8 @@ function Dashboard() {
       value: upcomingSessions.length,
       sub: "Proposed & confirmed",
       icon: Calendar,
-      tone: "text-cobalt-700 bg-cobalt-50 border-cobalt-200",
-      borderAccent: "hover:border-cobalt-300",
+      tone: "text-cobalt-700 bg-cobalt-50 border-cobalt-200 dark:text-cobalt-300 dark:bg-cobalt-950/60 dark:border-cobalt-800",
+      borderAccent: "hover:border-cobalt-300 dark:hover:border-cobalt-600",
       to: "/sessions",
     },
     {
@@ -136,8 +136,8 @@ function Dashboard() {
       value: user?.completedSessions ?? 0,
       sub: "Total sessions finished",
       icon: CheckCircle2,
-      tone: "text-semantic-success bg-emerald-50 border-emerald-200",
-      borderAccent: "hover:border-emerald-300",
+      tone: "text-semantic-success bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/60 dark:border-emerald-800",
+      borderAccent: "hover:border-emerald-300 dark:hover:border-emerald-600",
       to: "/sessions",
     },
   ];
@@ -212,20 +212,20 @@ function Dashboard() {
 
         {/* Profile Completion Guidance */}
         {!user?.profileCompleted && (
-          <section className="rounded-2xl border border-amberwarm-200 bg-amberwarm-50 p-5 sm:p-6 shadow-card">
+          <section className="rounded-2xl border border-amberwarm-200 dark:border-amberwarm-800/80 bg-amberwarm-50 dark:bg-amberwarm-950/35 p-5 sm:p-6 shadow-card">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-display text-sm font-bold text-ink">
                     Profile Setup Progress
                   </h3>
-                  <span className="font-mono text-xs font-bold text-amberwarm-800 tabular-nums">
+                  <span className="font-mono text-xs font-bold text-amberwarm-800 dark:text-amberwarm-300 tabular-nums">
                     {completion.percentage}%
                   </span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-amberwarm-200 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-amberwarm-200 dark:bg-amberwarm-900/60 overflow-hidden">
                   <div
-                    className="h-full bg-amberwarm-600 rounded-full transition-all"
+                    className="h-full bg-amberwarm-600 dark:bg-amberwarm-400 rounded-full transition-all"
                     style={{ width: `${completion.percentage}%` }}
                   />
                 </div>
@@ -233,7 +233,7 @@ function Dashboard() {
                   <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-ink-secondary">
                     {completion.missingSteps.map((stepText) => (
                       <li key={stepText} className="flex items-center gap-1.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-amberwarm-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-amberwarm-600 dark:bg-amberwarm-400 shrink-0" />
                         <span>{stepText}</span>
                       </li>
                     ))}
@@ -297,7 +297,7 @@ function Dashboard() {
                 </div>
                 <Link
                   to="/matches"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-cobalt-700 hover:text-cobalt-800"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
                 >
                   See all
                   <ArrowRight className="h-4 w-4" />
@@ -307,7 +307,7 @@ function Dashboard() {
               {requestNotice && (
                 <div
                   role="status"
-                  className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-semantic-success flex items-center justify-between"
+                  className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-2.5 text-sm font-medium text-semantic-success dark:text-emerald-300 flex items-center justify-between"
                 >
                   <span>{requestNotice}</span>
                   <button
@@ -340,7 +340,7 @@ function Dashboard() {
                   action={
                     <Link
                       to="/profile/edit"
-                      className="rounded-xl bg-cobalt-700 px-4 py-2 text-xs font-semibold text-white hover:bg-cobalt-800 transition"
+                      className="rounded-xl bg-cobalt-700 dark:bg-cobalt-500 px-4 py-2 text-xs font-semibold text-white hover:bg-cobalt-800 dark:hover:bg-cobalt-600 transition"
                     >
                       Manage My Skills
                     </Link>
@@ -362,7 +362,7 @@ function Dashboard() {
                 </div>
                 <Link
                   to="/profile/edit"
-                  className="text-xs font-semibold text-cobalt-700 hover:underline"
+                  className="text-xs font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
                 >
                   Manage Skills
                 </Link>
@@ -370,7 +370,7 @@ function Dashboard() {
 
               <div className="space-y-4">
                 <div>
-                  <p className="font-mono text-[11px] font-semibold text-cobalt-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                  <p className="font-mono text-[11px] font-semibold text-cobalt-700 dark:text-cobalt-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
                     <Award className="h-3.5 w-3.5" />
                     Teaching ({offered.length})
                   </p>
@@ -392,7 +392,7 @@ function Dashboard() {
                 </div>
 
                 <div>
-                  <p className="font-mono text-[11px] font-semibold text-botanical-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                  <p className="font-mono text-[11px] font-semibold text-botanical-700 dark:text-botanical-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
                     <BookOpen className="h-3.5 w-3.5" />
                     Learning ({wanted.length})
                   </p>
@@ -422,12 +422,12 @@ function Dashboard() {
             <section className="rounded-2xl border border-line bg-surface p-5 shadow-card space-y-3.5">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-sm font-bold text-ink flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-cobalt-700" />
+                  <Calendar className="h-4 w-4 text-cobalt-700 dark:text-cobalt-300" />
                   Upcoming Sessions
                 </h3>
                 <Link
                   to="/sessions"
-                  className="text-xs font-semibold text-cobalt-700 hover:underline"
+                  className="text-xs font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
                 >
                   Manage
                 </Link>
@@ -439,7 +439,7 @@ function Dashboard() {
                     <Link
                       key={sess.id}
                       to="/sessions"
-                      className="block rounded-xl border border-line bg-canvas p-3 hover:border-cobalt-200 transition"
+                      className="block rounded-xl border border-line bg-canvas p-3 hover:border-cobalt-200 dark:hover:border-cobalt-700 transition"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-xs font-semibold text-ink truncate">
@@ -472,12 +472,12 @@ function Dashboard() {
             <section className="rounded-2xl border border-line bg-surface p-5 shadow-card space-y-3.5">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-sm font-bold text-ink flex items-center gap-2">
-                  <Inbox className="h-4 w-4 text-amberwarm-700" />
+                  <Inbox className="h-4 w-4 text-amberwarm-700 dark:text-amberwarm-400" />
                   Incoming Requests
                 </h3>
                 <Link
                   to="/requests"
-                  className="text-xs font-semibold text-cobalt-700 hover:underline"
+                  className="text-xs font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
                 >
                   View all
                 </Link>
@@ -489,7 +489,7 @@ function Dashboard() {
                     <Link
                       key={req.id}
                       to="/requests"
-                      className="flex items-center gap-3 rounded-xl border border-line bg-canvas p-3 hover:border-cobalt-200 transition"
+                      className="flex items-center gap-3 rounded-xl border border-line bg-canvas p-3 hover:border-cobalt-200 dark:hover:border-cobalt-700 transition"
                     >
                       <Avatar
                         name={req.sender?.name}
@@ -519,12 +519,12 @@ function Dashboard() {
             <section className="rounded-2xl border border-line bg-surface p-5 shadow-card space-y-3.5">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-sm font-bold text-ink flex items-center gap-2">
-                  <Users className="h-4 w-4 text-botanical-700" />
+                  <Users className="h-4 w-4 text-botanical-700 dark:text-botanical-300" />
                   Recent Connections
                 </h3>
                 <Link
                   to="/connections"
-                  className="text-xs font-semibold text-cobalt-700 hover:underline"
+                  className="text-xs font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
                 >
                   View all
                 </Link>
@@ -564,7 +564,7 @@ function Dashboard() {
                             : "/connections"
                         }
                         aria-label={`Message ${conn.peer?.name}`}
-                        className="rounded-lg p-1.5 text-cobalt-700 hover:bg-cobalt-50 shrink-0 transition"
+                        className="rounded-lg p-1.5 text-cobalt-700 dark:text-cobalt-300 hover:bg-cobalt-50 dark:hover:bg-cobalt-900/50 shrink-0 transition"
                       >
                         <MessageSquare className="h-4 w-4" />
                       </Link>
@@ -582,12 +582,12 @@ function Dashboard() {
             <section className="rounded-2xl border border-line bg-surface p-5 shadow-card space-y-3.5">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-sm font-bold text-ink flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-cobalt-700" />
+                  <Bell className="h-4 w-4 text-cobalt-700 dark:text-cobalt-300" />
                   Recent Activity
                 </h3>
                 <Link
                   to="/notifications"
-                  className="text-xs font-semibold text-cobalt-700 hover:underline"
+                  className="text-xs font-semibold text-cobalt-700 dark:text-cobalt-300 hover:underline"
                 >
                   All
                 </Link>

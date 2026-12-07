@@ -8,10 +8,10 @@ const SIZE_CLASSES = {
 };
 
 const TONES = [
-  "bg-cobalt-700 text-white",
-  "bg-botanical-700 text-white",
-  "bg-cobalt-900 text-white",
-  "bg-amberwarm-700 text-white",
+  "bg-cobalt-700 dark:bg-cobalt-500 text-white",
+  "bg-botanical-700 dark:bg-botanical-600 text-white",
+  "bg-cobalt-600 dark:bg-cobalt-600 text-white",
+  "bg-amberwarm-700 dark:bg-amberwarm-700 text-white",
 ];
 
 const getInitials = (name = "") => {

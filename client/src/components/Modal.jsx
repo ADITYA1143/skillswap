@@ -17,7 +17,7 @@ function Modal({ open, title, onClose, maxWidth = "max-w-lg", children }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-[2px] overflow-y-auto"
+      className="glass-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={title}

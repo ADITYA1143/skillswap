@@ -24,10 +24,10 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function RouteFallback() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
+    <div className="min-h-screen flex items-center justify-center bg-canvas">
       <div className="flex flex-col items-center gap-3">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
-        <p className="text-xs font-medium text-slate-500">Loading page...</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-cobalt-100 dark:border-cobalt-900 border-t-cobalt-700 dark:border-t-cobalt-400" />
+        <p className="text-xs font-medium text-ink-secondary">Loading page...</p>
       </div>
     </div>
   );

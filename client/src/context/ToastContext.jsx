@@ -4,19 +4,19 @@ import { ToastContext } from "./toastContextObject";
 
 const TOAST_STYLES = {
   success: {
-    box: "border-botanical-200 bg-white text-ink",
+    ring: "border-l-4 border-l-botanical-600 dark:border-l-botanical-400",
     icon: CheckCircle2,
-    iconColor: "text-semantic-success",
+    iconColor: "text-semantic-success dark:text-botanical-400",
   },
   error: {
-    box: "border-red-200 bg-white text-ink",
+    ring: "border-l-4 border-l-semantic-error dark:border-l-red-400",
     icon: AlertCircle,
-    iconColor: "text-semantic-error",
+    iconColor: "text-semantic-error dark:text-red-400",
   },
   info: {
-    box: "border-cobalt-200 bg-white text-ink",
+    ring: "border-l-4 border-l-cobalt-600 dark:border-l-cobalt-400",
     icon: Info,
-    iconColor: "text-cobalt-700",
+    iconColor: "text-cobalt-700 dark:text-cobalt-400",
   },
 };
 
@@ -46,7 +46,7 @@ export const ToastProvider = ({ children }) => {
     <ToastContext.Provider value={{ showToast, dismissToast }}>
       {children}
 
-      {/* Floating Toast Stack */}
+      {/* Glassmorphic Floating Toast Stack */}
       <div
         aria-live="polite"
         className="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"
@@ -58,7 +58,7 @@ export const ToastProvider = ({ children }) => {
             <div
               key={toast.id}
               role="status"
-              className={`pointer-events-auto animate-fade-up flex items-start gap-3 rounded-xl border p-3.5 shadow-popover ${style.box}`}
+              className={`glass-popover pointer-events-auto animate-fade-up flex items-start gap-3 rounded-xl p-3.5 text-ink ${style.ring}`}
             >
               <Icon className={`h-4 w-4 mt-0.5 shrink-0 ${style.iconColor}`} />
               <p className="text-sm font-medium flex-1 leading-snug">
@@ -68,7 +68,7 @@ export const ToastProvider = ({ children }) => {
                 type="button"
                 onClick={() => dismissToast(toast.id)}
                 aria-label="Dismiss notification"
-                className="rounded-md p-1 text-ink-muted hover:bg-surface-muted hover:text-ink"
+                className="rounded-md p-1 text-ink-muted hover:bg-surface-muted hover:text-ink transition"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

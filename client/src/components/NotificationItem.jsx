@@ -13,31 +13,31 @@ import {
 const TYPE_META = {
   request_received: {
     icon: ArrowLeftRight,
-    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70",
+    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70 dark:bg-cobalt-950/60 dark:text-cobalt-300 dark:border-cobalt-800",
   },
   request_accepted: {
     icon: CheckCircle2,
-    bg: "bg-emerald-50 text-semantic-success border border-emerald-200/70",
+    bg: "bg-emerald-50 text-semantic-success border border-emerald-200/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
   },
   request_rejected: {
     icon: XCircle,
-    bg: "bg-red-50 text-semantic-error border border-red-200/70",
+    bg: "bg-red-50 text-semantic-error border border-red-200/70 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800",
   },
   new_message: {
     icon: MessageSquare,
-    bg: "bg-botanical-50 text-botanical-700 border border-botanical-200/70",
+    bg: "bg-botanical-50 text-botanical-700 border border-botanical-200/70 dark:bg-botanical-950/60 dark:text-botanical-300 dark:border-botanical-800",
   },
   session_proposed: {
     icon: Calendar,
-    bg: "bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-200/70",
+    bg: "bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-200/70 dark:bg-amberwarm-950/60 dark:text-amberwarm-300 dark:border-amberwarm-800",
   },
   session_confirmed: {
     icon: CheckCircle2,
-    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70",
+    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70 dark:bg-cobalt-950/60 dark:text-cobalt-300 dark:border-cobalt-800",
   },
   session_completed: {
     icon: CheckCircle2,
-    bg: "bg-emerald-50 text-semantic-success border border-emerald-200/70",
+    bg: "bg-emerald-50 text-semantic-success border border-emerald-200/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
   },
   session_cancelled: {
     icon: XCircle,
@@ -45,11 +45,11 @@ const TYPE_META = {
   },
   session_reminder: {
     icon: Calendar,
-    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70",
+    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70 dark:bg-cobalt-950/60 dark:text-cobalt-300 dark:border-cobalt-800",
   },
   review_received: {
     icon: Star,
-    bg: "bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-200/70",
+    bg: "bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-200/70 dark:bg-amberwarm-950/60 dark:text-amberwarm-300 dark:border-amberwarm-800",
   },
 };
 
@@ -95,8 +95,8 @@ function NotificationItem({
             ? "bg-transparent hover:bg-surface-muted/80"
             : "bg-surface border-line"
           : compact
-          ? "bg-cobalt-50/75 hover:bg-cobalt-50"
-          : "bg-cobalt-50/50 border-cobalt-200"
+          ? "bg-cobalt-50/75 hover:bg-cobalt-50 dark:bg-cobalt-950/50 dark:hover:bg-cobalt-950/80"
+          : "bg-cobalt-50/50 border-cobalt-200 dark:bg-cobalt-950/45 dark:border-cobalt-800"
       }`}
     >
       <div
@@ -112,13 +112,13 @@ function NotificationItem({
           className="text-left w-full group"
         >
           <div className="flex items-center gap-2">
-            <p className="font-display text-sm font-semibold text-ink group-hover:text-cobalt-700 truncate">
+            <p className="font-display text-sm font-semibold text-ink group-hover:text-cobalt-700 dark:group-hover:text-cobalt-300 truncate">
               {notification.title}
             </p>
             {!notification.read && (
               <span
                 aria-label="Unread notification"
-                className="h-2 w-2 rounded-full bg-cobalt-700 shrink-0"
+                className="h-2 w-2 rounded-full bg-cobalt-700 dark:bg-cobalt-400 shrink-0"
               />
             )}
           </div>
@@ -139,7 +139,7 @@ function NotificationItem({
           onClick={() => onMarkRead?.(notification.id)}
           title="Mark as read"
           aria-label="Mark notification as read"
-          className="rounded-lg p-1.5 text-ink-muted hover:bg-surface hover:text-cobalt-700 shrink-0 transition"
+          className="rounded-lg p-1.5 text-ink-muted hover:bg-surface hover:text-cobalt-700 dark:hover:text-cobalt-300 shrink-0 transition"
         >
           <Check className="h-4 w-4" />
         </button>

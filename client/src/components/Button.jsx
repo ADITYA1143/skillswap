@@ -1,14 +1,14 @@
 const VARIANTS = {
   primary:
-    "bg-cobalt-700 text-white hover:bg-cobalt-800 active:bg-cobalt-900 focus-visible:ring-cobalt-600 shadow-xs",
+    "bg-cobalt-700 text-white hover:bg-cobalt-800 active:bg-cobalt-900 dark:bg-cobalt-500 dark:hover:bg-cobalt-600 focus-visible:ring-cobalt-500 shadow-xs",
   secondary:
-    "bg-botanical-700 text-white hover:bg-botanical-800 active:bg-botanical-900 focus-visible:ring-botanical-600 shadow-xs",
+    "bg-botanical-700 text-white hover:bg-botanical-800 active:bg-botanical-900 dark:bg-botanical-700 dark:hover:bg-botanical-600 focus-visible:ring-botanical-500 shadow-xs",
   outline:
-    "border border-line bg-surface text-ink hover:bg-surface-muted hover:border-line-strong focus-visible:ring-cobalt-600 shadow-xs",
+    "border border-line bg-surface text-ink hover:bg-surface-muted hover:border-line-strong focus-visible:ring-cobalt-500 shadow-xs",
   danger:
-    "bg-semantic-error text-white hover:bg-red-800 focus-visible:ring-semantic-error shadow-xs",
+    "bg-semantic-error text-white hover:bg-red-800 dark:bg-red-700 dark:hover:bg-red-600 focus-visible:ring-semantic-error shadow-xs",
   ghost:
-    "text-ink-secondary hover:text-ink hover:bg-surface-muted focus-visible:ring-cobalt-600",
+    "text-ink-secondary hover:text-ink hover:bg-surface-muted focus-visible:ring-cobalt-500",
 };
 
 const SIZES = {
@@ -31,7 +31,7 @@ function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-55 disabled:cursor-not-allowed ${
+      className={`inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-55 disabled:cursor-not-allowed ${
         VARIANTS[variant] || VARIANTS.primary
       } ${SIZES[size] || SIZES.md} ${className}`}
       {...rest}

@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { Plus, Search, X } from "lucide-react";
 import API from "../services/api";
 import { useAuth } from "../hooks/useAuth";
+import { useToast } from "../hooks/useToast";
+import Button from "./Button";
 import SkillBadge from "./SkillBadge";
 import {
   COMMON_SKILLS,
@@ -40,9 +42,13 @@ const MODE_CONFIG = {
   },
 };
 
+const FIELD_CLASS =
+  "w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted hover:border-line-strong focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/20 transition-colors";
+
 function SkillManager({ mode = "offered" }) {
   const cfg = MODE_CONFIG[mode] || MODE_CONFIG.offered;
   const { user, updateUser } = useAuth();
+  const { showToast } = useToast();
   const skills = useMemo(
     () =>
       mode === "offered" ? user?.skillsOffered || [] : user?.skillsWanted || [],
@@ -126,11 +132,11 @@ function SkillManager({ mode = "offered" }) {
         : await API.post(cfg.endpoint, payload);
 
       updateUser(res.data.user);
-      setSuccess(
-        editingSkillId
-          ? `Updated "${trimmedName}".`
-          : `Added "${trimmedName}" to your profile.`
-      );
+      const msg = editingSkillId
+        ? `Updated "${trimmedName}".`
+        : `Added "${trimmedName}" to your profile.`;
+      setSuccess(msg);
+      showToast(msg, { type: "success" });
       resetForm();
     } catch (err) {
       setError(
@@ -151,7 +157,9 @@ function SkillManager({ mode = "offered" }) {
       if (editingSkillId === skill._id) {
         resetForm();
       }
-      setSuccess(`Removed "${skill.name}".`);
+      const msg = `Removed "${skill.name}".`;
+      setSuccess(msg);
+      showToast(msg, { type: "info" });
     } catch (err) {
       setError(
         err.response?.data?.message || "Could not remove skill. Please try again."
@@ -162,27 +170,27 @@ function SkillManager({ mode = "offered" }) {
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-2xl border border-line bg-surface p-6 shadow-card">
       <div className="mb-5">
-        <h3 className="text-lg font-semibold text-slate-900">{cfg.title}</h3>
-        <p className="mt-1 text-sm text-slate-600">{cfg.subtitle}</p>
+        <h3 className="font-display text-lg font-bold text-ink">{cfg.title}</h3>
+        <p className="mt-1 text-sm text-ink-secondary">{cfg.subtitle}</p>
       </div>
 
       {/* Quick-select common skills */}
       {!editingSkillId && (
-        <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <div className="mb-5 rounded-xl border border-line bg-canvas p-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
               Quick-select popular skills
             </span>
             <div className="relative sm:w-60">
-              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="h-3.5 w-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={catalogSearch}
                 onChange={(e) => setCatalogSearch(e.target.value)}
                 placeholder="Filter skills..."
-                className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border border-line bg-surface pl-8 pr-3 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-cobalt-600 focus:outline-none"
               />
             </div>
           </div>
@@ -194,14 +202,14 @@ function SkillManager({ mode = "offered" }) {
                   key={item.name}
                   type="button"
                   onClick={() => handleQuickPick(item)}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-600 transition"
+                  className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary hover:border-cobalt-400 hover:text-cobalt-700 dark:hover:text-cobalt-300 transition"
                 >
                   <Plus className="h-3 w-3" />
                   {item.name}
                 </button>
               ))
             ) : (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 No matching preset skills left—type any custom skill below.
               </p>
             )}
@@ -212,7 +220,7 @@ function SkillManager({ mode = "offered" }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700"
+          className="mb-4 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/60 px-4 py-2.5 text-sm text-semantic-error dark:text-red-300"
         >
           {error}
         </div>
@@ -221,7 +229,7 @@ function SkillManager({ mode = "offered" }) {
       {success && (
         <div
           role="status"
-          className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-2.5 text-sm text-green-700"
+          className="mb-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-2.5 text-sm text-semantic-success dark:text-emerald-300"
         >
           {success}
         </div>
@@ -231,7 +239,7 @@ function SkillManager({ mode = "offered" }) {
       <form onSubmit={handleSubmit} className="space-y-4 mb-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-ink mb-1.5">
               Skill name
             </label>
             <input
@@ -241,18 +249,18 @@ function SkillManager({ mode = "offered" }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., React, Python, Guitar"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+              className={FIELD_CLASS}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-ink mb-1.5">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+              className={FIELD_CLASS}
             >
               {SKILL_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -263,13 +271,13 @@ function SkillManager({ mode = "offered" }) {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-ink mb-1.5">
               {cfg.levelLabel}
             </label>
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+              className={FIELD_CLASS}
             >
               {cfg.levels.map((lvl) => (
                 <option key={lvl} value={lvl}>
@@ -281,7 +289,7 @@ function SkillManager({ mode = "offered" }) {
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-ink mb-1.5">
             {cfg.noteLabel}
           </label>
           <input
@@ -290,15 +298,15 @@ function SkillManager({ mode = "offered" }) {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={cfg.notePlaceholder}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className={FIELD_CLASS}
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
+          <Button
             type="submit"
-            disabled={submitting}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition"
+            variant={mode === "wanted" ? "secondary" : "primary"}
+            loading={submitting}
           >
             <Plus className="h-4 w-4" />
             {submitting
@@ -306,17 +314,13 @@ function SkillManager({ mode = "offered" }) {
               : editingSkillId
               ? "Update Skill"
               : "Add Skill"}
-          </button>
+          </Button>
 
           {editingSkillId && (
-            <button
-              type="button"
-              onClick={resetForm}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
-            >
+            <Button type="button" variant="outline" onClick={resetForm}>
               <X className="h-4 w-4" />
               Cancel edit
-            </button>
+            </Button>
           )}
         </div>
       </form>
@@ -336,7 +340,7 @@ function SkillManager({ mode = "offered" }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+        <div className="rounded-xl border border-dashed border-line-strong bg-canvas p-6 text-center text-sm text-ink-secondary">
           {cfg.emptyText}
         </div>
       )}
