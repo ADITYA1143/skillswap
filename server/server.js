@@ -1,25 +1,26 @@
-import express from "express";
+import http from "node:http";
 import mongoose from "mongoose";
-import cors from "cors";
-import dotenv from "dotenv";
-import authRoutes from "./routes/authRoutes.js";
+import app from "./app.js";
+import { config, validateEnv } from "./config/env.js";
+import { initializeSocketServer } from "./socket/socketHandler.js";
 
-dotenv.config();
-
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-
-app.use("/api/auth", authRoutes);
-
-app.get("/", (req, res) => {
-  res.send("API Running...");
-});
-
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
+const startServer = async () => {
+  try {
+    validateEnv();
+    await mongoose.connect(process.env.MONGO_URI);
     console.log("MongoDB Connected");
-    app.listen(5000, () => console.log("Server running on port 5000"));
-  })
-  .catch((err) => console.log(err));
+
+    const httpServer = http.createServer(app);
+    const io = initializeSocketServer(httpServer);
+    app.set("io", io);
+
+    httpServer.listen(config.port, () => {
+      console.log(`Server running on port ${config.port}`);
+    });
+  } catch (err) {
+    console.error("Failed to start server:", err.message);
+    process.exit(1);
+  }
+};
+
+startServer();
