@@ -123,21 +123,31 @@ function AppLayout({ title, subtitle, children }) {
               end={Boolean(end)}
               onClick={onNavigate}
               className={({ isActive }) =>
-                `flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                `group relative flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm transition-all duration-150 ${
                   isActive
-                    ? "bg-cobalt-50 text-cobalt-700 font-semibold border border-cobalt-200/70"
-                    : "text-ink-secondary hover:bg-surface-muted hover:text-ink border border-transparent"
+                    ? "bg-cobalt-50 text-cobalt-800 font-semibold border border-cobalt-200/90 shadow-xs"
+                    : "text-ink-secondary font-medium hover:bg-surface-muted hover:text-ink border border-transparent"
                 }`
               }
             >
-              <span className="flex items-center gap-2.5 min-w-0">
-                <Icon className="h-4 w-4 shrink-0" />
-                <span className="truncate">{label}</span>
-              </span>
-              {showBadge && unreadCount > 0 && (
-                <span className="rounded-full bg-cobalt-700 px-2 py-0.5 font-mono text-[11px] font-bold text-white tabular-nums shrink-0">
-                  {unreadCount > 99 ? "99+" : unreadCount}
-                </span>
+              {({ isActive }) => (
+                <>
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Icon
+                      className={`h-4 w-4 shrink-0 transition-colors ${
+                        isActive
+                          ? "text-cobalt-700"
+                          : "text-ink-muted group-hover:text-ink"
+                      }`}
+                    />
+                    <span className="truncate">{label}</span>
+                  </span>
+                  {showBadge && unreadCount > 0 && (
+                    <span className="rounded-full bg-cobalt-700 px-2 py-0.5 font-mono text-[11px] font-bold text-white tabular-nums shrink-0 shadow-xs">
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  )}
+                </>
               )}
             </NavLink>
           ))}
@@ -149,7 +159,7 @@ function AppLayout({ title, subtitle, children }) {
   return (
     <div className="min-h-screen bg-canvas flex text-ink">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-surface border-r border-line">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-surface border-r border-line z-30">
         <div className="h-16 px-5 flex items-center border-b border-line">
           <Link to="/dashboard" aria-label="SkillSwap Dashboard">
             <BrandLogo size="sm" />
@@ -174,7 +184,7 @@ function AppLayout({ title, subtitle, children }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-ink/45 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-ink/45 backdrop-blur-[2px]"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-10 w-72 max-w-[82vw] bg-surface h-full flex flex-col shadow-popover border-r border-line">
@@ -214,7 +224,7 @@ function AppLayout({ title, subtitle, children }) {
 
       {/* Main Content Shell */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <header className="h-16 bg-surface/95 backdrop-blur-md border-b border-line px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 bg-surface/95 backdrop-blur-md border-b border-line px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -247,7 +257,7 @@ function AppLayout({ title, subtitle, children }) {
               </Link>
             )}
 
-            {/* Notification Bell Popover */}
+            {/* Glassmorphic Notification Bell Popover */}
             <div className="relative" ref={bellRef}>
               <button
                 type="button"
@@ -257,22 +267,38 @@ function AppLayout({ title, subtitle, children }) {
                 }}
                 aria-label="Notifications"
                 aria-expanded={bellOpen}
-                className="relative rounded-xl p-2 text-ink-secondary hover:text-ink hover:bg-surface-muted transition"
+                aria-haspopup="true"
+                className={`relative rounded-xl p-2 transition ${
+                  bellOpen
+                    ? "bg-cobalt-50 text-cobalt-700"
+                    : "text-ink-secondary hover:text-ink hover:bg-surface-muted"
+                }`}
               >
                 <Bell className="h-5 w-5" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-cobalt-700 font-mono text-[10px] font-bold text-white flex items-center justify-center tabular-nums ring-2 ring-surface">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-cobalt-700 font-mono text-[10px] font-bold text-white flex items-center justify-center tabular-nums ring-2 ring-surface shadow-xs">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
               </button>
 
               {bellOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-line bg-surface shadow-popover overflow-hidden z-40 animate-scale-in">
-                  <div className="px-4 py-3 border-b border-line flex items-center justify-between">
-                    <span className="font-display text-sm font-bold text-ink">
-                      Notifications
-                    </span>
+                <div
+                  role="region"
+                  aria-label="Recent notifications"
+                  className="glass-popover fixed inset-x-4 top-[4.25rem] sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-96 rounded-2xl overflow-hidden z-50 animate-scale-in"
+                >
+                  <div className="px-4 py-3 border-b border-line/80 flex items-center justify-between bg-surface/60">
+                    <div className="flex items-center gap-2">
+                      <span className="font-display text-sm font-bold text-ink">
+                        Notifications
+                      </span>
+                      {unreadCount > 0 && (
+                        <span className="rounded-full bg-cobalt-100 px-2 py-0.5 font-mono text-[11px] font-bold text-cobalt-800 tabular-nums">
+                          {unreadCount} new
+                        </span>
+                      )}
+                    </div>
                     {unreadCount > 0 && (
                       <button
                         type="button"
@@ -284,9 +310,9 @@ function AppLayout({ title, subtitle, children }) {
                     )}
                   </div>
 
-                  <div className="max-h-80 overflow-y-auto divide-y divide-line">
+                  <div className="max-h-80 overflow-y-auto divide-y divide-line/80">
                     {notifications.length > 0 ? (
-                      notifications.slice(0, 5).map((item) => (
+                      notifications.slice(0, 6).map((item) => (
                         <NotificationItem
                           key={item.id}
                           notification={item}
@@ -296,16 +322,19 @@ function AppLayout({ title, subtitle, children }) {
                         />
                       ))
                     ) : (
-                      <p className="p-6 text-center text-xs text-ink-secondary">
-                        No notifications yet.
-                      </p>
+                      <div className="px-6 py-8 text-center space-y-1.5">
+                        <Bell className="h-5 w-5 text-ink-muted mx-auto" />
+                        <p className="text-xs font-medium text-ink-secondary">
+                          You&apos;re all caught up.
+                        </p>
+                      </div>
                     )}
                   </div>
 
                   <Link
                     to="/notifications"
                     onClick={() => setBellOpen(false)}
-                    className="block border-t border-line px-4 py-2.5 text-center text-xs font-semibold text-cobalt-700 hover:bg-surface-muted transition"
+                    className="block border-t border-line/80 bg-surface-muted/70 px-4 py-2.5 text-center text-xs font-semibold text-cobalt-700 hover:bg-cobalt-50 transition"
                   >
                     View all notifications
                   </Link>
@@ -313,7 +342,7 @@ function AppLayout({ title, subtitle, children }) {
               )}
             </div>
 
-            {/* User Account Dropdown */}
+            {/* Glassmorphic User Account Dropdown */}
             <div className="relative" ref={userMenuRef}>
               <button
                 type="button"
@@ -323,7 +352,12 @@ function AppLayout({ title, subtitle, children }) {
                 }}
                 aria-label="Account menu"
                 aria-expanded={userMenuOpen}
-                className="flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-2.5 hover:bg-surface-muted transition"
+                aria-haspopup="menu"
+                className={`flex items-center gap-2 rounded-full border py-1 pl-1 pr-2.5 transition ${
+                  userMenuOpen
+                    ? "border-cobalt-200 bg-cobalt-50/70"
+                    : "border-line bg-surface hover:bg-surface-muted"
+                }`}
               >
                 <Avatar name={user?.name} src={user?.avatar} size="sm" />
                 <span className="hidden sm:block text-sm font-medium text-ink max-w-[130px] truncate">
@@ -333,8 +367,11 @@ function AppLayout({ title, subtitle, children }) {
               </button>
 
               {userMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-surface shadow-popover overflow-hidden z-40 animate-scale-in">
-                  <div className="px-4 py-3 border-b border-line">
+                <div
+                  role="menu"
+                  className="glass-popover absolute right-0 mt-2 w-60 rounded-2xl overflow-hidden z-50 animate-scale-in"
+                >
+                  <div className="px-4 py-3 border-b border-line/80 bg-surface/60">
                     <p className="font-display text-sm font-bold text-ink truncate">
                       {user?.name}
                     </p>
@@ -344,35 +381,39 @@ function AppLayout({ title, subtitle, children }) {
                   </div>
                   <div className="p-1.5 space-y-0.5">
                     <Link
+                      role="menuitem"
                       to="/profile"
                       onClick={() => setUserMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-ink-secondary hover:bg-surface-muted hover:text-ink transition"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-cobalt-50 hover:text-cobalt-800 transition"
                     >
                       <User className="h-4 w-4" />
                       <span>My Profile</span>
                     </Link>
                     <Link
+                      role="menuitem"
                       to="/profile/edit"
                       onClick={() => setUserMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-ink-secondary hover:bg-surface-muted hover:text-ink transition"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-cobalt-50 hover:text-cobalt-800 transition"
                     >
                       <UserCog className="h-4 w-4" />
                       <span>Edit Skills</span>
                     </Link>
                     <Link
+                      role="menuitem"
                       to="/settings"
                       onClick={() => setUserMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-ink-secondary hover:bg-surface-muted hover:text-ink transition"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-cobalt-50 hover:text-cobalt-800 transition"
                     >
                       <SettingsIcon className="h-4 w-4" />
                       <span>Settings</span>
                     </Link>
                   </div>
-                  <div className="p-1.5 border-t border-line">
+                  <div className="p-1.5 border-t border-line/80">
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={handleLogout}
-                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-semantic-error hover:bg-red-50 transition"
+                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-semantic-error hover:bg-red-50 transition"
                     >
                       <LogOut className="h-4 w-4" />
                       <span>Sign out</span>

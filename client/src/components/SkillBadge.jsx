@@ -2,12 +2,15 @@ import { Pencil, Trash2 } from "lucide-react";
 
 const TONE_STYLES = {
   offered: {
-    container: "border-cobalt-200/80 bg-cobalt-50/40",
-    levelBadge: "bg-cobalt-100 text-cobalt-800",
+    container: "border-cobalt-200 bg-cobalt-50/75",
+    levelBadge: "bg-cobalt-100 text-cobalt-900 border border-cobalt-200/80",
+    categoryText: "text-cobalt-700",
   },
   wanted: {
-    container: "border-botanical-200/80 bg-botanical-50/40",
-    levelBadge: "bg-botanical-100 text-botanical-800",
+    container: "border-botanical-200 bg-botanical-50/75",
+    levelBadge:
+      "bg-botanical-100 text-botanical-900 border border-botanical-200/80",
+    categoryText: "text-botanical-700",
   },
 };
 
@@ -36,13 +39,13 @@ function SkillBadge({
             </h4>
             {level && (
               <span
-                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${style.levelBadge}`}
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.levelBadge}`}
               >
                 {level}
               </span>
             )}
           </div>
-          <p className="mt-1 text-xs font-medium text-ink-secondary">
+          <p className={`mt-1 text-xs font-medium ${style.categoryText}`}>
             {skill.category || "Other"}
           </p>
         </div>

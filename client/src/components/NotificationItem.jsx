@@ -13,43 +13,43 @@ import {
 const TYPE_META = {
   request_received: {
     icon: ArrowLeftRight,
-    bg: "bg-indigo-50 text-indigo-600",
+    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70",
   },
   request_accepted: {
     icon: CheckCircle2,
-    bg: "bg-green-50 text-green-600",
+    bg: "bg-emerald-50 text-semantic-success border border-emerald-200/70",
   },
   request_rejected: {
     icon: XCircle,
-    bg: "bg-red-50 text-red-600",
+    bg: "bg-red-50 text-semantic-error border border-red-200/70",
   },
   new_message: {
     icon: MessageSquare,
-    bg: "bg-teal-50 text-teal-600",
+    bg: "bg-botanical-50 text-botanical-700 border border-botanical-200/70",
   },
   session_proposed: {
     icon: Calendar,
-    bg: "bg-amber-50 text-amber-600",
+    bg: "bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-200/70",
   },
   session_confirmed: {
     icon: CheckCircle2,
-    bg: "bg-indigo-50 text-indigo-600",
+    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70",
   },
   session_completed: {
     icon: CheckCircle2,
-    bg: "bg-green-50 text-green-600",
+    bg: "bg-emerald-50 text-semantic-success border border-emerald-200/70",
   },
   session_cancelled: {
     icon: XCircle,
-    bg: "bg-slate-100 text-slate-600",
+    bg: "bg-surface-muted text-ink-secondary border border-line",
   },
   session_reminder: {
     icon: Calendar,
-    bg: "bg-violet-50 text-violet-600",
+    bg: "bg-cobalt-50 text-cobalt-700 border border-cobalt-200/70",
   },
   review_received: {
     icon: Star,
-    bg: "bg-amber-50 text-amber-600",
+    bg: "bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-200/70",
   },
 };
 
@@ -62,7 +62,7 @@ function NotificationItem({
   const navigate = useNavigate();
   const meta = TYPE_META[notification.type] || {
     icon: Bell,
-    bg: "bg-slate-100 text-slate-600",
+    bg: "bg-surface-muted text-ink-secondary border border-line",
   };
   const Icon = meta.icon;
 
@@ -87,16 +87,16 @@ function NotificationItem({
 
   return (
     <div
-      className={`flex items-start gap-3 transition ${
-        compact ? "p-3" : "p-4 sm:p-5 rounded-2xl border"
+      className={`flex items-start gap-3 transition-colors ${
+        compact ? "p-3.5" : "p-4 sm:p-5 rounded-2xl border shadow-card"
       } ${
         notification.read
           ? compact
-            ? "bg-white hover:bg-slate-50"
-            : "bg-white border-slate-200"
+            ? "bg-transparent hover:bg-surface-muted/80"
+            : "bg-surface border-line"
           : compact
-          ? "bg-indigo-50/50 hover:bg-indigo-50"
-          : "bg-indigo-50/40 border-indigo-200"
+          ? "bg-cobalt-50/75 hover:bg-cobalt-50"
+          : "bg-cobalt-50/50 border-cobalt-200"
       }`}
     >
       <div
@@ -112,17 +112,24 @@ function NotificationItem({
           className="text-left w-full group"
         >
           <div className="flex items-center gap-2">
-            <p className="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 truncate">
+            <p className="font-display text-sm font-semibold text-ink group-hover:text-cobalt-700 truncate">
               {notification.title}
             </p>
             {!notification.read && (
-              <span className="h-2 w-2 rounded-full bg-indigo-600 shrink-0" />
+              <span
+                aria-label="Unread notification"
+                className="h-2 w-2 rounded-full bg-cobalt-700 shrink-0"
+              />
             )}
           </div>
-          <p className="mt-0.5 text-xs sm:text-sm text-slate-600 line-clamp-2">
+          <p className="mt-0.5 text-xs sm:text-sm text-ink-secondary line-clamp-2 leading-relaxed">
             {notification.message}
           </p>
-          <p className="mt-1 text-[11px] text-slate-400">{dateText}</p>
+          {dateText && (
+            <p className="mt-1 font-mono text-[11px] text-ink-muted tabular-nums">
+              {dateText}
+            </p>
+          )}
         </button>
       </div>
 
@@ -132,7 +139,7 @@ function NotificationItem({
           onClick={() => onMarkRead?.(notification.id)}
           title="Mark as read"
           aria-label="Mark notification as read"
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-white hover:text-indigo-600 shrink-0"
+          className="rounded-lg p-1.5 text-ink-muted hover:bg-surface hover:text-cobalt-700 shrink-0 transition"
         >
           <Check className="h-4 w-4" />
         </button>

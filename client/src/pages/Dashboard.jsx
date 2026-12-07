@@ -100,7 +100,8 @@ function Dashboard() {
       value: matchSummary.totalMatches,
       sub: `${matchSummary.mutualCount} mutual · ${matchSummary.mentorshipCount} mentorship`,
       icon: ArrowLeftRight,
-      tone: "text-cobalt-700 bg-cobalt-50 border-cobalt-200/70",
+      tone: "text-cobalt-700 bg-cobalt-50 border-cobalt-200",
+      borderAccent: "hover:border-cobalt-300",
       to: "/matches",
     },
     {
@@ -108,7 +109,8 @@ function Dashboard() {
       value: connections.length,
       sub: "Accepted learning partners",
       icon: Users,
-      tone: "text-botanical-700 bg-botanical-50 border-botanical-200/70",
+      tone: "text-botanical-700 bg-botanical-50 border-botanical-200",
+      borderAccent: "hover:border-botanical-300",
       to: "/connections",
     },
     {
@@ -116,7 +118,8 @@ function Dashboard() {
       value: pendingRequestCount,
       sub: "Awaiting your response",
       icon: Inbox,
-      tone: "text-amberwarm-700 bg-amberwarm-50 border-amberwarm-200/70",
+      tone: "text-amberwarm-800 bg-amberwarm-50 border-amberwarm-200",
+      borderAccent: "hover:border-amberwarm-300",
       to: "/requests",
     },
     {
@@ -124,7 +127,8 @@ function Dashboard() {
       value: upcomingSessions.length,
       sub: "Proposed & confirmed",
       icon: Calendar,
-      tone: "text-cobalt-700 bg-cobalt-50 border-cobalt-200/70",
+      tone: "text-cobalt-700 bg-cobalt-50 border-cobalt-200",
+      borderAccent: "hover:border-cobalt-300",
       to: "/sessions",
     },
     {
@@ -132,10 +136,16 @@ function Dashboard() {
       value: user?.completedSessions ?? 0,
       sub: "Total sessions finished",
       icon: CheckCircle2,
-      tone: "text-semantic-success bg-emerald-50 border-emerald-200/70",
+      tone: "text-semantic-success bg-emerald-50 border-emerald-200",
+      borderAccent: "hover:border-emerald-300",
       to: "/sessions",
     },
   ];
+
+  const matchGridClass =
+    recommendations.length === 1
+      ? "grid grid-cols-1 gap-5"
+      : "grid grid-cols-1 xl:grid-cols-2 gap-5";
 
   return (
     <AppLayout
@@ -143,22 +153,27 @@ function Dashboard() {
       subtitle="Your personalized learning exchanges, sessions, and active collaborations"
     >
       <div className="space-y-6">
-        {/* Precision Workspace Welcome Bar */}
-        <section className="rounded-2xl border border-line bg-surface p-6 sm:p-7 shadow-card">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="cobalt" size="sm">
+        {/* Signature Cobalt-Botanical Editorial Workspace Header */}
+        <section className="relative overflow-hidden rounded-2xl border border-cobalt-800 bg-gradient-to-br from-cobalt-900 via-cobalt-800 to-botanical-800 p-6 sm:p-8 text-white shadow-card">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-grid-subtle opacity-15 pointer-events-none"
+          />
+          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-0.5 text-xs font-semibold text-white">
+                  <Sparkles className="h-3.5 w-3.5 text-botanical-200" />
                   Learning Workspace
-                </Badge>
-                <span className="font-mono text-xs text-ink-muted tabular-nums">
+                </span>
+                <span className="font-mono text-xs text-cobalt-100 tabular-nums">
                   Profile {completion.percentage}% complete
                 </span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 Welcome back, {user?.name}
               </h2>
-              <p className="text-sm text-ink-secondary max-w-2xl leading-relaxed">
+              <p className="text-sm text-indigo-100 max-w-2xl leading-relaxed">
                 {user?.profileCompleted
                   ? `You currently have ${matchSummary.mutualCount} mutual skill ${
                       matchSummary.mutualCount === 1 ? "match" : "matches"
@@ -172,23 +187,23 @@ function Dashboard() {
             <div className="flex flex-wrap gap-2.5 shrink-0">
               <Link
                 to="/matches"
-                className="inline-flex items-center gap-2 rounded-xl bg-cobalt-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cobalt-800 shadow-xs transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-cobalt-900 hover:bg-cobalt-50 shadow-xs transition"
               >
-                <ArrowLeftRight className="h-4 w-4" />
+                <ArrowLeftRight className="h-4 w-4 text-cobalt-700" />
                 View Matches
               </Link>
               <Link
                 to="/explore"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-surface-muted transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/25 transition"
               >
-                <Compass className="h-4 w-4 text-cobalt-700" />
+                <Compass className="h-4 w-4 text-botanical-200" />
                 Explore Peers
               </Link>
               <Link
                 to={user?.profileCompleted ? "/profile/edit" : "/onboarding"}
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-surface-muted transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/25 transition"
               >
-                <Sparkles className="h-4 w-4 text-botanical-700" />
+                <Sparkles className="h-4 w-4 text-amberwarm-300" />
                 {user?.profileCompleted ? "Edit Skills" : "Complete Setup"}
               </Link>
             </div>
@@ -197,7 +212,7 @@ function Dashboard() {
 
         {/* Profile Completion Guidance */}
         {!user?.profileCompleted && (
-          <section className="rounded-2xl border border-amberwarm-200 bg-amberwarm-50/70 p-5 sm:p-6">
+          <section className="rounded-2xl border border-amberwarm-200 bg-amberwarm-50 p-5 sm:p-6 shadow-card">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-2">
@@ -208,7 +223,7 @@ function Dashboard() {
                     {completion.percentage}%
                   </span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-amberwarm-200/70 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-amberwarm-200 overflow-hidden">
                   <div
                     className="h-full bg-amberwarm-600 rounded-full transition-all"
                     style={{ width: `${completion.percentage}%` }}
@@ -228,7 +243,7 @@ function Dashboard() {
 
               <Link
                 to="/onboarding"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amberwarm-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amberwarm-800 shrink-0 transition"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amberwarm-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amberwarm-800 shrink-0 shadow-xs transition"
               >
                 Finish Onboarding
                 <ArrowRight className="h-4 w-4" />
@@ -239,28 +254,30 @@ function Dashboard() {
 
         {/* Workspace Metrics Strip */}
         <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {statCards.map(({ label, value, sub, icon: Icon, tone, to }) => (
-            <Link
-              key={label}
-              to={to}
-              className="rounded-2xl border border-line bg-surface p-4 sm:p-5 shadow-card hover:border-cobalt-200 hover:shadow-card-hover transition-all"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-ink-secondary">
-                  {label}
-                </span>
-                <div
-                  className={`h-8 w-8 rounded-lg border flex items-center justify-center shrink-0 ${tone}`}
-                >
-                  <Icon className="h-4 w-4" />
+          {statCards.map(
+            ({ label, value, sub, icon: Icon, tone, borderAccent, to }) => (
+              <Link
+                key={label}
+                to={to}
+                className={`rounded-2xl border border-line bg-surface p-4 sm:p-5 shadow-card ${borderAccent} hover:shadow-card-hover transition-all`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-ink-secondary">
+                    {label}
+                  </span>
+                  <div
+                    className={`h-8 w-8 rounded-lg border flex items-center justify-center shrink-0 ${tone}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </div>
                 </div>
-              </div>
-              <p className="mt-3 font-mono text-2xl sm:text-3xl font-bold text-ink tabular-nums">
-                {value}
-              </p>
-              <p className="mt-1 text-[11px] text-ink-muted truncate">{sub}</p>
-            </Link>
-          ))}
+                <p className="mt-3 font-mono text-2xl sm:text-3xl font-bold text-ink tabular-nums">
+                  {value}
+                </p>
+                <p className="mt-1 text-[11px] text-ink-muted truncate">{sub}</p>
+              </Link>
+            )
+          )}
         </section>
 
         {/* Main Asymmetric 2-Column Workspace */}
@@ -306,7 +323,7 @@ function Dashboard() {
               {loading ? (
                 <SkeletonLoader count={2} columns="grid-cols-1 xl:grid-cols-2" />
               ) : recommendations.length > 0 ? (
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                <div className={matchGridClass}>
                   {recommendations.map((match) => (
                     <MatchCard
                       key={match.user.id || match.user._id}
