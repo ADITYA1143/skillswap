@@ -1,4 +1,5 @@
-function BrandLogo({ size = "md", showWordmark = true, light = false }) {
+function BrandLogo({ size = "md", showWordmark = true, light = false, variant = "dark" }) {
+  const isLight = light || variant === "light";
   const dim = size === "sm" ? "h-8 w-8" : size === "lg" ? "h-10 w-10" : "h-9 w-9";
   const textSize =
     size === "sm" ? "text-base" : size === "lg" ? "text-xl" : "text-lg";
@@ -48,10 +49,10 @@ function BrandLogo({ size = "md", showWordmark = true, light = false }) {
       {showWordmark && (
         <span
           className={`font-display font-bold tracking-tight ${textSize} ${
-            light ? "text-white" : "text-ink"
+            isLight ? "text-white" : "text-ink"
           }`}
         >
-          Skill<span className={light ? "text-botanical-200" : "text-cobalt-700"}>Swap</span>
+          Skill<span className={isLight ? "text-botanical-200" : "text-cobalt-700"}>Swap</span>
         </span>
       )}
     </span>
