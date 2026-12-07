@@ -8,6 +8,7 @@ import {
   formatReview,
   validateReviewCreation,
 } from "../services/reviewService.js";
+import { notifySafely } from "../services/notificationService.js";
 
 // POST /api/reviews
 export const submitReview = async (req, res, next) => {
@@ -66,6 +67,17 @@ export const submitReview = async (req, res, next) => {
     const populated = await Review.findById(created._id)
       .populate("reviewer", "-password -email")
       .lean();
+
+    await notifySafely({
+      recipientId: validated.reviewedUserId,
+      actorId: reviewerId,
+      type: "review_received",
+      title: "New Session Review",
+      message: `${req.user.name} left a ${validated.rating}/5 review for "${session.title}".`,
+      link: "/profile",
+      resourceId: created._id,
+      io: req.app.get("io"),
+    });
 
     return res.status(201).json({
       success: true,

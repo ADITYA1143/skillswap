@@ -9,6 +9,7 @@ import conversationRoutes from "./routes/conversationRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
 import sessionRoutes from "./routes/sessionRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
 import { getAllowedOrigins } from "./config/env.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 import AppError from "./utils/AppError.js";
@@ -61,6 +62,7 @@ export const createApp = () => {
   app.use("/api/messages", messageRoutes);
   app.use("/api/sessions", sessionRoutes);
   app.use("/api/reviews", reviewRoutes);
+  app.use("/api/notifications", notificationRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

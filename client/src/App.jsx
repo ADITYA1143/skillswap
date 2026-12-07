@@ -13,6 +13,7 @@ import Requests from "./pages/Requests";
 import Connections from "./pages/Connections";
 import Messages from "./pages/Messages";
 import Sessions from "./pages/Sessions";
+import Notifications from "./pages/Notifications";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -76,6 +77,14 @@ function App() {
         element={
           <ProtectedRoute>
             <Sessions />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/notifications"
+        element={
+          <ProtectedRoute>
+            <Notifications />
           </ProtectedRoute>
         }
       />

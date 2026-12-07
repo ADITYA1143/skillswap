@@ -9,6 +9,7 @@ import {
   formatSession,
   validateSessionProposal,
 } from "../services/sessionService.js";
+import { notifySafely } from "../services/notificationService.js";
 
 // POST /api/sessions
 export const proposeSession = async (req, res, next) => {
@@ -55,6 +56,20 @@ export const proposeSession = async (req, res, next) => {
       .populate("mentor", "-password -email")
       .populate("learner", "-password -email")
       .lean();
+
+    const peerId = validated.participants.find(
+      (id) => String(id) !== String(req.user._id)
+    );
+    await notifySafely({
+      recipientId: peerId,
+      actorId: req.user._id,
+      type: "session_proposed",
+      title: "New Session Invitation",
+      message: `${req.user.name} proposed "${validated.title}" (${validated.skill}).`,
+      link: "/sessions",
+      resourceId: created._id,
+      io: req.app.get("io"),
+    });
 
     return res.status(201).json({
       success: true,
@@ -136,6 +151,17 @@ export const acceptSession = async (req, res, next) => {
       .populate("learner", "-password -email")
       .lean();
 
+    await notifySafely({
+      recipientId: session.proposer,
+      actorId: req.user._id,
+      type: "session_confirmed",
+      title: "Session Confirmed",
+      message: `${req.user.name} confirmed "${session.title}".`,
+      link: "/sessions",
+      resourceId: session._id,
+      io: req.app.get("io"),
+    });
+
     return res.json({
       success: true,
       message: "Session confirmed!",
@@ -194,6 +220,20 @@ export const rescheduleSession = async (req, res, next) => {
       .populate("learner", "-password -email")
       .lean();
 
+    const peerId = (session.participants || []).find(
+      (p) => String(p) !== String(req.user._id)
+    );
+    await notifySafely({
+      recipientId: peerId,
+      actorId: req.user._id,
+      type: "session_proposed",
+      title: "Session Rescheduled",
+      message: `${req.user.name} proposed a new time for "${session.title}".`,
+      link: "/sessions",
+      resourceId: session._id,
+      io: req.app.get("io"),
+    });
+
     return res.json({
       success: true,
       message: "Session rescheduled and sent for confirmation.",
@@ -243,6 +283,20 @@ export const completeSession = async (req, res, next) => {
       .populate("learner", "-password -email")
       .lean();
 
+    const peerId = (updated.participants || []).find(
+      (p) => String(p) !== String(req.user._id)
+    );
+    await notifySafely({
+      recipientId: peerId,
+      actorId: req.user._id,
+      type: "session_completed",
+      title: "Session Completed",
+      message: `${req.user.name} marked "${updated.title}" as completed. Leave a review!`,
+      link: "/sessions",
+      resourceId: updated._id,
+      io: req.app.get("io"),
+    });
+
     return res.json({
       success: true,
       message: "Session marked as completed! You can now leave feedback.",
@@ -278,6 +332,20 @@ export const cancelSession = async (req, res, next) => {
       .populate("mentor", "-password -email")
       .populate("learner", "-password -email")
       .lean();
+
+    const peerId = (session.participants || []).find(
+      (p) => String(p) !== String(req.user._id)
+    );
+    await notifySafely({
+      recipientId: peerId,
+      actorId: req.user._id,
+      type: "session_cancelled",
+      title: "Session Cancelled",
+      message: `${req.user.name} cancelled "${session.title}".`,
+      link: "/sessions",
+      resourceId: session._id,
+      io: req.app.get("io"),
+    });
 
     return res.json({
       success: true,

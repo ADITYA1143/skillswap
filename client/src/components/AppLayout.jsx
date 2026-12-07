@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   ArrowLeftRight,
+  Bell,
   Calendar,
   Compass,
   Inbox,
@@ -16,7 +17,9 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
+import { useNotifications } from "../hooks/useNotifications";
 import Avatar from "./Avatar";
+import NotificationItem from "./NotificationItem";
 
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -26,6 +29,7 @@ const NAV_ITEMS = [
   { to: "/connections", label: "My Connections", icon: Users },
   { to: "/messages", label: "Messages", icon: MessageSquare },
   { to: "/sessions", label: "My Sessions", icon: Calendar },
+  { to: "/notifications", label: "Notifications", icon: Bell, showBadge: true },
   { to: "/profile", label: "My Profile", icon: User },
   { to: "/profile/edit", label: "Edit Profile & Skills", icon: UserCog },
   { to: "/onboarding", label: "Profile Setup", icon: Sparkles },
@@ -33,8 +37,27 @@ const NAV_ITEMS = [
 
 function AppLayout({ title, subtitle, children }) {
   const { user, logout } = useAuth();
+  const {
+    notifications,
+    unreadCount,
+    markAsRead,
+    markAllAsRead,
+  } = useNotifications();
   const navigate = useNavigate();
+
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [bellOpen, setBellOpen] = useState(false);
+  const bellRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (bellRef.current && !bellRef.current.contains(e.target)) {
+        setBellOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -42,23 +65,30 @@ function AppLayout({ title, subtitle, children }) {
   };
 
   const renderNavLinks = (onNavigate) => (
-    <nav className="flex-1 px-3 py-4 space-y-1">
-      {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+    <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      {NAV_ITEMS.map(({ to, label, icon: Icon, showBadge }) => (
         <NavLink
           key={to}
           to={to}
           end={to === "/profile"}
           onClick={onNavigate}
           className={({ isActive }) =>
-            `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+            `flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
               isActive
                 ? "bg-indigo-50 text-indigo-700"
                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             }`
           }
         >
-          <Icon className="h-4 w-4 shrink-0" />
-          <span>{label}</span>
+          <span className="flex items-center gap-3 min-w-0">
+            <Icon className="h-4 w-4 shrink-0" />
+            <span className="truncate">{label}</span>
+          </span>
+          {showBadge && unreadCount > 0 && (
+            <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-[11px] font-bold text-white shrink-0">
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          )}
         </NavLink>
       ))}
     </nav>
@@ -162,7 +192,7 @@ function AppLayout({ title, subtitle, children }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {!user?.profileCompleted && (
               <Link
                 to="/onboarding"
@@ -172,6 +202,68 @@ function AppLayout({ title, subtitle, children }) {
                 Complete Profile
               </Link>
             )}
+
+            {/* Notification Bell Dropdown */}
+            <div className="relative" ref={bellRef}>
+              <button
+                type="button"
+                onClick={() => setBellOpen((o) => !o)}
+                aria-label="Notifications"
+                className="relative rounded-full p-2 text-slate-600 hover:bg-slate-100 transition"
+              >
+                <Bell className="h-5 w-5" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-[10px] font-bold text-white flex items-center justify-center">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {bellOpen && (
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden z-40">
+                  <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                    <span className="text-sm font-bold text-slate-900">
+                      Notifications
+                    </span>
+                    {unreadCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={markAllAsRead}
+                        className="text-xs font-semibold text-indigo-600 hover:underline"
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                    {notifications.length > 0 ? (
+                      notifications.slice(0, 5).map((item) => (
+                        <NotificationItem
+                          key={item.id}
+                          notification={item}
+                          compact
+                          onMarkRead={markAsRead}
+                          onNavigate={() => setBellOpen(false)}
+                        />
+                      ))
+                    ) : (
+                      <p className="p-6 text-center text-xs text-slate-500">
+                        No notifications yet.
+                      </p>
+                    )}
+                  </div>
+
+                  <Link
+                    to="/notifications"
+                    onClick={() => setBellOpen(false)}
+                    className="block border-t border-slate-100 px-4 py-2.5 text-center text-xs font-semibold text-indigo-600 hover:bg-slate-50"
+                  >
+                    View all notifications
+                  </Link>
+                </div>
+              )}
+            </div>
 
             <Link
               to="/profile"

@@ -10,6 +10,7 @@ import {
   formatRequestDocument,
   validateRequestCreation,
 } from "../services/requestService.js";
+import { notifySafely } from "../services/notificationService.js";
 
 // POST /api/requests
 export const sendSkillRequest = async (req, res, next) => {
@@ -65,6 +66,17 @@ export const sendSkillRequest = async (req, res, next) => {
     const populated = await SkillExchangeRequest.findById(created._id)
       .populate("sender", "-password -email")
       .populate("receiver", "-password -email");
+
+    await notifySafely({
+      recipientId: receiver._id,
+      actorId: senderId,
+      type: "request_received",
+      title: "New Skill Exchange Request",
+      message: `${req.user.name} wants to learn ${validated.requestedSkill.name} and offered ${validated.offeredSkill.name}.`,
+      link: "/requests",
+      resourceId: created._id,
+      io: req.app.get("io"),
+    });
 
     return res.status(201).json({
       success: true,
@@ -200,6 +212,17 @@ export const acceptRequest = async (req, res, next) => {
       .populate("sender", "-password -email")
       .populate("receiver", "-password -email");
 
+    await notifySafely({
+      recipientId: updated.sender,
+      actorId: userId,
+      type: "request_accepted",
+      title: "Skill Request Accepted",
+      message: `${req.user.name} accepted your skill exchange request! You can now message and schedule sessions.`,
+      link: "/connections",
+      resourceId: connection._id,
+      io: req.app.get("io"),
+    });
+
     return res.json({
       success: true,
       message: "Request accepted! You are now connected.",
@@ -241,6 +264,17 @@ export const rejectRequest = async (req, res, next) => {
       .populate("sender", "-password -email")
       .populate("receiver", "-password -email");
 
+    await notifySafely({
+      recipientId: updated.sender,
+      actorId: userId,
+      type: "request_rejected",
+      title: "Skill Request Declined",
+      message: `${req.user.name} declined your skill exchange request for ${updated.requestedSkill?.name}.`,
+      link: "/requests",
+      resourceId: updated._id,
+      io: req.app.get("io"),
+    });
+
     return res.json({
       success: true,
       message: "Request rejected.",
@@ -280,6 +314,17 @@ export const cancelRequest = async (req, res, next) => {
     const populated = await SkillExchangeRequest.findById(updated._id)
       .populate("sender", "-password -email")
       .populate("receiver", "-password -email");
+
+    await notifySafely({
+      recipientId: updated.sender,
+      actorId: userId,
+      type: "request_accepted",
+      title: "Skill Request Accepted",
+      message: `${req.user.name} accepted your skill exchange request! You can now message and schedule sessions.`,
+      link: "/connections",
+      resourceId: connection._id,
+      io: req.app.get("io"),
+    });
 
     return res.json({
       success: true,

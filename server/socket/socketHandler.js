@@ -11,6 +11,10 @@ import {
   formatMessage,
   validateMessageContent,
 } from "../services/chatService.js";
+import {
+  notifySafely,
+  syncUpcomingSessionReminders,
+} from "../services/notificationService.js";
 
 const extractSocketToken = (socket) => {
   const authToken = socket.handshake.auth?.token;
@@ -76,6 +80,8 @@ export const initializeSocketServer = (httpServer) => {
     socket.join(`user:${userId}`);
     socket.emit("presence:list", { onlineUserIds: getOnlineUserIds() });
     socket.broadcast.emit("presence:update", { userId, online: true });
+
+    syncUpcomingSessionReminders({ userId, io }).catch(() => {});
 
     socket.on("conversation:join", async (conversationId, ack) => {
       try {
@@ -149,6 +155,17 @@ export const initializeSocketServer = (httpServer) => {
             lastMessage: formatted,
           });
         }
+
+        await notifySafely({
+          recipientId: peerId,
+          actorId: userId,
+          type: "new_message",
+          title: `New message from ${socket.user.name}`,
+          message: cleanContent.slice(0, 120),
+          link: `/messages?conversationId=${conversationId}`,
+          resourceId: created._id,
+          io,
+        });
 
         return ack?.({ ok: true, message: formatted });
       } catch (err) {

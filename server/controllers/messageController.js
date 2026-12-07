@@ -9,6 +9,7 @@ import {
   formatMessage,
   validateMessageContent,
 } from "../services/chatService.js";
+import { notifySafely } from "../services/notificationService.js";
 
 // GET /api/messages/:conversationId
 export const getMessages = async (req, res, next) => {
@@ -127,6 +128,17 @@ export const sendMessageRest = async (req, res, next) => {
         });
       }
     }
+
+    await notifySafely({
+      recipientId: otherParticipant,
+      actorId: userId,
+      type: "new_message",
+      title: `New message from ${req.user.name}`,
+      message: content.slice(0, 120),
+      link: `/messages?conversationId=${conversationId}`,
+      resourceId: created._id,
+      io,
+    });
 
     return res.status(201).json({
       success: true,

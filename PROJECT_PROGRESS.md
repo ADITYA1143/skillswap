@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-07  
 **Current Branch:** `dev` (synced with `origin/dev`, `main` untouched)  
-**Current Phase:** Phase 6 Complete → Ready for Phase 7 (In-App & Real-Time Notifications)
+**Current Phase:** Phase 7 Complete → Ready for Phase 8 (Complete SaaS UI/UX Redesign, Landing Page, Settings, About & How It Works)
 
 ---
 
@@ -30,22 +30,20 @@
 - Built `/api/connections` + `Connections.jsx`, `Conversation` & `Message` models, `/api/conversations` & `/api/messages`, and JWT-authenticated Socket.IO chat with presence, typing indicators, and read receipts.
 
 ### Phase 6 – Learning Session Management & Ratings/Reviews
-- **Sessions (`server/models/Session.js`, `server/services/sessionService.js`, `server/controllers/sessionController.js`, `server/routes/sessionRoutes.js`):**
-  - Propose, confirm, reschedule, complete (updating `User.completedSessions`), and cancel flows with participant/proposer authorization and timezone-aware UTC storage.
-- **Ratings & Reviews (`server/models/Review.js`, `server/services/reviewService.js`, `server/controllers/reviewController.js`, `server/routes/reviewRoutes.js`):**
-  - 1–5 star ratings for overall, teaching quality, and communication + written feedback; unique `{ session, reviewer }` index preventing duplicates; live recalculation of `User.averageRating` and `User.reviewCount`.
-- **Frontend Sessions & Reviews UI:**
-  - Built `ScheduleSessionModal.jsx`, `SessionCard.jsx`, `ReviewModal.jsx`, `ReviewList.jsx`, and `Sessions.jsx` (`/sessions`).
-  - Wired `ScheduleSessionModal` into `Connections.jsx`, live review history into `Profile.jsx` and `PublicProfile.jsx`, and upcoming sessions into `Dashboard.jsx` & `AppLayout.jsx`.
+- Built `Session` & `Review` models, `/api/sessions` (propose/confirm/reschedule/complete/cancel), `/api/reviews` (1–5 star ratings + averages), `ScheduleSessionModal`, `SessionCard`, `ReviewModal`, `ReviewList`, and `Sessions.jsx`.
+
+### Phase 7 – In-App & Real-Time Notifications
+- **Model & Service (`server/models/Notification.js`, `server/services/notificationService.js`):** Persistent MongoDB notifications for requests, messages, session proposals/confirmations/completions/cancellations, upcoming 24h session reminders (`syncUpcomingSessionReminders`), and reviews, paired with real-time Socket.IO `notification:new` delivery.
+- **Notifications API (`server/controllers/notificationController.js`, `server/routes/notificationRoutes.js`):** Protected `GET /api/notifications`, `PATCH /api/notifications/:id/read` (ownership-verified), and `PATCH /api/notifications/read-all`.
+- **Frontend Notification UI:** Built `NotificationContext.jsx`, `useNotifications.js`, `NotificationItem.jsx`, `Notifications.jsx` (`/notifications`), and integrated the live Notification Bell dropdown + unread badge into `AppLayout.jsx`.
 
 ---
 
 ## Pending Features
 
-- **Phase 7:** Persistent `Notification` model, real-time Socket.IO alerts, notification bell & history UI.
-- **Phase 8:** Full SaaS UI/UX redesign (Landing page, Dashboard, Settings, About/How It Works, reusable UI library).
-- **Phase 9:** End-to-end integration tests, security & responsive UI audit.
-- **Phase 10:** Comprehensive `README.md`, architecture/matching docs, deployment configuration.
+- **Phase 8:** Complete SaaS UI/UX redesign (Landing page, About, How It Works, Settings, Dashboard polish, reusable UI library: `Navbar`, `Footer`, `SearchBar`, `FilterPanel`, `Modal`, `Button`, `Input`, `LoadingSpinner`, `SkeletonLoader`, `EmptyState`, `ErrorState`).
+- **Phase 9:** End-to-end integration tests, security & responsive UI audit, performance optimization.
+- **Phase 10:** Comprehensive `README.md`, architecture & matching algorithm docs, deployment prep (Vercel/Render).
 
 ---
 
@@ -57,7 +55,7 @@
 
 ## Testing Results
 
-- **Automated Backend Tests (`cd server; npm test`):** **28/28 passed** (auth/security, profile/skills, matching, explore/requests, connections/chat/Socket.IO, and sessions/reviews).
+- **Automated Backend Tests (`cd server; npm test`):** **32/32 passed** (auth/security, profile/skills, matching, explore/requests, connections/chat/Socket.IO, sessions/reviews, and notifications/reminders).
 - **Frontend Lint (`cd client; npm run lint`):** Verified.
 - **Frontend Production Build (`cd client; npm run build`):** Verified.
 
@@ -65,4 +63,4 @@
 
 ## Next Development Milestone
 
-**Milestone 7 (Phase 7):** In-App & Real-Time Notifications (`Notification` model, persistent notification triggers for requests/messages/sessions/reviews, Socket.IO real-time delivery, notification bell with unread badge, mark read / mark all read, and `/notifications` page).
+**Milestone 8 (Phase 8):** Complete UI/UX Polish & Public/Settings Pages (polished Landing page with mutual-matching showcase, About & How It Works public pages, Settings page, Dashboard activity/progress enhancements, and reusable UI primitives).
