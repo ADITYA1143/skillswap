@@ -17,6 +17,7 @@ import API from "../services/api";
 import { useAuth } from "../hooks/useAuth";
 import AppLayout from "../components/AppLayout";
 import Avatar from "../components/Avatar";
+import ReviewList from "../components/ReviewList";
 import SendRequestModal from "../components/SendRequestModal";
 import SkillBadge from "../components/SkillBadge";
 
@@ -25,6 +26,8 @@ function PublicProfile() {
   const { user: currentUser } = useAuth();
   const [profile, setProfile] = useState(null);
   const [matchInfo, setMatchInfo] = useState(null);
+  const [reviews, setReviews] = useState([]);
+  const [reviewStats, setReviewStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [showRequestModal, setShowRequestModal] = useState(false);
@@ -39,13 +42,16 @@ function PublicProfile() {
 
     Promise.all([
       API.get(`/users/${id}`),
+      API.get(`/reviews/user/${id}`).catch(() => null),
       isOwnProfile
         ? Promise.resolve(null)
         : API.get(`/matches/${id}`).catch(() => null),
     ])
-      .then(([profileRes, matchRes]) => {
+      .then(([profileRes, reviewsRes, matchRes]) => {
         if (!isMounted) return;
         setProfile(profileRes.data?.user || null);
+        setReviews(reviewsRes?.data?.reviews || []);
+        setReviewStats(reviewsRes?.data?.stats || null);
         setMatchInfo(matchRes?.data?.match || null);
         setError("");
       })
@@ -280,6 +286,12 @@ function PublicProfile() {
                 </p>
               )}
             </section>
+
+            <ReviewList
+              reviews={reviews}
+              stats={reviewStats}
+              emptyMessage="This peer hasn't received any session reviews yet."
+            />
           </>
         )}
       </div>

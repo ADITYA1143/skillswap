@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Award,
@@ -8,8 +9,10 @@ import {
   Pencil,
   Star,
 } from "lucide-react";
+import API from "../services/api";
 import AppLayout from "../components/AppLayout";
 import Avatar from "../components/Avatar";
+import ReviewList from "../components/ReviewList";
 import SkillBadge from "../components/SkillBadge";
 import { useAuth } from "../hooks/useAuth";
 
@@ -18,6 +21,23 @@ function Profile() {
   const completion = user?.profileCompletion || { percentage: 0, missingSteps: [] };
   const offered = user?.skillsOffered || [];
   const wanted = user?.skillsWanted || [];
+  const [reviews, setReviews] = useState([]);
+  const [reviewStats, setReviewStats] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    API.get("/reviews/me")
+      .then((res) => {
+        if (!isMounted) return;
+        setReviews(res.data?.received || []);
+        setReviewStats(res.data?.stats || null);
+      })
+      .catch(() => {});
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <AppLayout
@@ -224,6 +244,12 @@ function Profile() {
             </p>
           )}
         </section>
+
+        <ReviewList
+          reviews={reviews}
+          stats={reviewStats}
+          emptyMessage="Complete a learning session to start receiving peer reviews."
+        />
       </div>
     </AppLayout>
   );

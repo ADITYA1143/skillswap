@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   ArrowLeftRight,
+  Calendar,
   Compass,
   Inbox,
   LayoutDashboard,
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { to: "/requests", label: "Requests", icon: Inbox },
   { to: "/connections", label: "My Connections", icon: Users },
   { to: "/messages", label: "Messages", icon: MessageSquare },
+  { to: "/sessions", label: "My Sessions", icon: Calendar },
   { to: "/profile", label: "My Profile", icon: User },
   { to: "/profile/edit", label: "Edit Profile & Skills", icon: UserCog },
   { to: "/onboarding", label: "Profile Setup", icon: Sparkles },

@@ -7,6 +7,8 @@ import requestRoutes from "./routes/requestRoutes.js";
 import connectionRoutes from "./routes/connectionRoutes.js";
 import conversationRoutes from "./routes/conversationRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
+import sessionRoutes from "./routes/sessionRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
 import { getAllowedOrigins } from "./config/env.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 import AppError from "./utils/AppError.js";
@@ -57,6 +59,8 @@ export const createApp = () => {
   app.use("/api/connections", connectionRoutes);
   app.use("/api/conversations", conversationRoutes);
   app.use("/api/messages", messageRoutes);
+  app.use("/api/sessions", sessionRoutes);
+  app.use("/api/reviews", reviewRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

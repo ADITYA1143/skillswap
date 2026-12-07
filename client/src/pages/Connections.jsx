@@ -12,6 +12,7 @@ import { useSocket } from "../hooks/useSocket";
 import AppLayout from "../components/AppLayout";
 import Avatar from "../components/Avatar";
 import ConfirmationDialog from "../components/ConfirmationDialog";
+import ScheduleSessionModal from "../components/ScheduleSessionModal";
 
 function Connections() {
   const { onlineUserIds } = useSocket();
@@ -23,6 +24,7 @@ function Connections() {
   const [feedback, setFeedback] = useState("");
   const [endingTarget, setEndingTarget] = useState(null);
   const [endingBusy, setEndingBusy] = useState(false);
+  const [scheduleConnection, setScheduleConnection] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -251,11 +253,7 @@ function Connections() {
 
                     <button
                       type="button"
-                      onClick={() =>
-                        setFeedback(
-                          `Session scheduling with ${peer?.name} will unlock in Phase 6 (Learning Session Management).`
-                        )
-                      }
+                      onClick={() => setScheduleConnection(conn)}
                       className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition"
                     >
                       <Calendar className="h-3.5 w-3.5" />
@@ -286,6 +284,17 @@ function Connections() {
         onConfirm={handleConfirmEnd}
         onCancel={() => setEndingTarget(null)}
       />
+
+      {scheduleConnection && (
+        <ScheduleSessionModal
+          connections={connections}
+          initialConnection={scheduleConnection}
+          onClose={() => setScheduleConnection(null)}
+          onSuccess={(_sess, msg) =>
+            setFeedback(msg || "Session proposed! View it on My Sessions.")
+          }
+        />
+      )}
     </AppLayout>
   );
 }

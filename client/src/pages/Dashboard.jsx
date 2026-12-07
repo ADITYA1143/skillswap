@@ -5,9 +5,9 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Calendar,
   CheckCircle2,
   Sparkles,
-  UserCog,
 } from "lucide-react";
 import API from "../services/api";
 import AppLayout from "../components/AppLayout";
@@ -34,6 +34,7 @@ function Dashboard() {
   });
   const [connectionCount, setConnectionCount] = useState(0);
   const [pendingRequestCount, setPendingRequestCount] = useState(0);
+  const [upcomingSessions, setUpcomingSessions] = useState([]);
   const [matchesLoading, setMatchesLoading] = useState(true);
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [requestNotice, setRequestNotice] = useState("");
@@ -47,8 +48,9 @@ function Dashboard() {
       API.get("/requests", { params: { box: "incoming", status: "Pending" } }).catch(
         () => null
       ),
+      API.get("/sessions", { params: { filter: "upcoming" } }).catch(() => null),
     ])
-      .then(([matchRes, connRes, reqRes]) => {
+      .then(([matchRes, connRes, reqRes, sessRes]) => {
         if (!isMounted) return;
         setRecommendations(matchRes.data?.recommendations || []);
         setMatchSummary(
@@ -60,6 +62,7 @@ function Dashboard() {
         );
         setConnectionCount(connRes?.data?.count || 0);
         setPendingRequestCount(reqRes?.data?.counts?.incomingPending || 0);
+        setUpcomingSessions(sessRes?.data?.sessions || []);
       })
       .catch(() => {
         if (!isMounted) return;
@@ -223,19 +226,62 @@ function Dashboard() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-slate-500">
-                Active Connections
+                Upcoming Sessions
               </span>
-              <UserCog className="h-5 w-5 text-violet-600" />
+              <Calendar className="h-5 w-5 text-violet-600" />
             </div>
             <p className="mt-2 text-3xl font-bold text-slate-900">
-              {connectionCount}
+              {upcomingSessions.length}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              {pendingRequestCount} incoming pending{" "}
-              {pendingRequestCount === 1 ? "request" : "requests"}
+              {user?.completedSessions ?? 0} completed · {connectionCount}{" "}
+              connections · {pendingRequestCount} requests
             </p>
           </div>
         </section>
+
+        {/* Upcoming Sessions Preview */}
+        {upcomingSessions.length > 0 && (
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-semibold text-slate-900">
+                Upcoming Learning Sessions
+              </h3>
+              <Link
+                to="/sessions"
+                className="text-xs font-semibold text-indigo-600 hover:underline"
+              >
+                Manage Sessions
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {upcomingSessions.slice(0, 2).map((sess) => (
+                <div
+                  key={sess.id}
+                  className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-slate-900 truncate">
+                      {sess.title}
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      {new Date(sess.scheduledAt).toLocaleString([], {
+                        month: "short",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}{" "}
+                      · {sess.skill}
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 shrink-0">
+                    {sess.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Recommended Matches */}
         <section className="space-y-4">
