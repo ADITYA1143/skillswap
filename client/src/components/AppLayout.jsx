@@ -10,6 +10,7 @@ import {
   LogOut,
   Menu,
   MessageSquare,
+  Settings as SettingsIcon,
   Sparkles,
   User,
   UserCog,
@@ -33,6 +34,7 @@ const NAV_ITEMS = [
   { to: "/profile", label: "My Profile", icon: User },
   { to: "/profile/edit", label: "Edit Profile & Skills", icon: UserCog },
   { to: "/onboarding", label: "Profile Setup", icon: Sparkles },
+  { to: "/settings", label: "Settings", icon: SettingsIcon },
 ];
 
 function AppLayout({ title, subtitle, children }) {

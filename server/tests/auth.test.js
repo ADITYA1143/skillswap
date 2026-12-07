@@ -206,6 +206,13 @@ test("app routes enforce auth, validation, CORS, and centralized 404/error respo
     });
     assert.equal(logoutRes.status, 401);
 
+    const passwordRes = await fetch(`${baseUrl}/api/auth/password`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ currentPassword: "Old1", newPassword: "NewPassword1" }),
+    });
+    assert.equal(passwordRes.status, 401);
+
     // Validation rejects weak registration payload before hitting DB
     const weakRegRes = await fetch(`${baseUrl}/api/auth/register`, {
       method: "POST",

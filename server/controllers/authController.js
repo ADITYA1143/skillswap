@@ -5,6 +5,7 @@ import AppError from "../utils/AppError.js";
 import { config } from "../config/env.js";
 import {
   validateLoginInput,
+  validatePasswordStrength,
   validateRegisterInput,
 } from "../utils/validators.js";
 import { formatPrivateUser } from "../utils/profileUtils.js";
@@ -131,4 +132,60 @@ export const logoutUser = async (req, res) => {
     success: true,
     message: "Logged out successfully",
   });
+};
+
+// PUT /api/auth/password
+export const changePassword = async (req, res, next) => {
+  try {
+    const { currentPassword, newPassword } = req.body || {};
+
+    if (typeof currentPassword !== "string" || !currentPassword) {
+      return next(
+        new AppError("Current password is required.", 400, {
+          code: "VALIDATION_ERROR",
+        })
+      );
+    }
+
+    const strengthError = validatePasswordStrength(newPassword);
+    if (strengthError) {
+      return next(
+        new AppError(strengthError, 400, { code: "VALIDATION_ERROR" })
+      );
+    }
+
+    const user = await User.findById(req.user._id).select("+password");
+    if (!user) {
+      return next(new AppError("User not found.", 404));
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+    if (!isMatch) {
+      return next(
+        new AppError("Current password is incorrect.", 401, {
+          code: "INVALID_CREDENTIALS",
+        })
+      );
+    }
+
+    if (currentPassword === newPassword) {
+      return next(
+        new AppError(
+          "New password must be different from your current password.",
+          400,
+          { code: "VALIDATION_ERROR" }
+        )
+      );
+    }
+
+    user.password = await bcrypt.hash(newPassword, 12);
+    await user.save();
+
+    return res.json({
+      success: true,
+      message: "Password updated successfully.",
+    });
+  } catch (err) {
+    return next(err);
+  }
 };
