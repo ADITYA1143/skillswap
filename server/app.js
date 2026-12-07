@@ -12,11 +12,24 @@ import reviewRoutes from "./routes/reviewRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import { getAllowedOrigins } from "./config/env.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
+import { apiRateLimiter } from "./middleware/rateLimitMiddleware.js";
 import AppError from "./utils/AppError.js";
 
 export const createApp = () => {
   const app = express();
   const allowedOrigins = getAllowedOrigins();
+
+  app.disable("x-powered-by");
+  app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader(
+      "Permissions-Policy",
+      "camera=(), microphone=(), geolocation=()"
+    );
+    next();
+  });
 
   app.use(
     cors({
@@ -38,6 +51,7 @@ export const createApp = () => {
   );
 
   app.use(express.json({ limit: "1mb" }));
+  app.use("/api", apiRateLimiter);
 
   app.get("/", (_req, res) => {
     res.json({

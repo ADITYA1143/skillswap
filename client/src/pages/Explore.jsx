@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Compass, Search } from "lucide-react";
 import API from "../services/api";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import AppLayout from "../components/AppLayout";
 import UserCard from "../components/UserCard";
 import SendRequestModal from "../components/SendRequestModal";
@@ -8,6 +9,7 @@ import { PROFICIENCY_LEVELS, SKILL_CATEGORIES } from "../constants/skillCatalog"
 
 function Explore() {
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
   const [category, setCategory] = useState("");
   const [proficiency, setProficiency] = useState("");
   const [matchType, setMatchType] = useState("all");
@@ -31,7 +33,7 @@ function Explore() {
   useEffect(() => {
     let isMounted = true;
     const params = { page, limit: 9, sortBy, matchType };
-    if (search.trim()) params.search = search.trim();
+    if (debouncedSearch.trim()) params.search = debouncedSearch.trim();
     if (category) params.category = category;
     if (proficiency) params.proficiency = proficiency;
 
@@ -63,7 +65,7 @@ function Explore() {
     return () => {
       isMounted = false;
     };
-  }, [search, category, proficiency, matchType, sortBy, page, retryKey]);
+  }, [debouncedSearch, category, proficiency, matchType, sortBy, page, retryKey]);
 
   const handleFilterChange = (setter) => (value) => {
     setLoading(true);

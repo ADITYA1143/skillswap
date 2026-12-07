@@ -61,3 +61,9 @@ export const authRateLimiter = createRateLimiter({
   max: 20,
   message: "Too many authentication attempts. Please try again in 15 minutes.",
 });
+
+export const apiRateLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 180,
+  message: "Too many API requests. Please slow down and try again shortly.",
+});

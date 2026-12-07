@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeftRight, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import API from "../services/api";
 import { useAuth } from "../hooks/useAuth";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import AppLayout from "../components/AppLayout";
 import MatchCard from "../components/MatchCard";
 import SendRequestModal from "../components/SendRequestModal";
@@ -11,6 +12,7 @@ import { EXPERIENCE_LEVELS, SKILL_CATEGORIES } from "../constants/skillCatalog";
 function Matches() {
   const { user } = useAuth();
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
   const [type, setType] = useState("all");
   const [category, setCategory] = useState("");
   const [experienceLevel, setExperienceLevel] = useState("");
@@ -31,7 +33,7 @@ function Matches() {
   useEffect(() => {
     let isMounted = true;
     const params = { sortBy, type };
-    if (search.trim()) params.search = search.trim();
+    if (debouncedSearch.trim()) params.search = debouncedSearch.trim();
     if (category) params.category = category;
     if (experienceLevel) params.experienceLevel = experienceLevel;
 
@@ -54,7 +56,7 @@ function Matches() {
     return () => {
       isMounted = false;
     };
-  }, [search, type, category, experienceLevel, sortBy, retryKey]);
+  }, [debouncedSearch, type, category, experienceLevel, sortBy, retryKey]);
 
   const handleRetry = () => {
     setLoading(true);
