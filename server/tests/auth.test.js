@@ -179,11 +179,14 @@ test("app routes enforce auth, validation, CORS, and centralized 404/error respo
   const { server, baseUrl } = await startTestServer(app);
 
   try {
-    // Health check with allowed origin
+    // Health check with allowed origin (reports 503 degraded when DB is disconnected)
     const healthRes = await fetch(`${baseUrl}/api/health`, {
       headers: { Origin: "http://localhost:5173" },
     });
-    assert.equal(healthRes.status, 200);
+    assert.equal(healthRes.status, 503);
+    const healthJson = await healthRes.json();
+    assert.equal(healthJson.status, "degraded");
+    assert.equal(healthJson.database, "disconnected");
     assert.equal(
       healthRes.headers.get("access-control-allow-origin"),
       "http://localhost:5173"

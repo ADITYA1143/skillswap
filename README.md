@@ -176,9 +176,8 @@ Copy the example environment files and populate your own values (never commit `.
   - `NODE_ENV` (`development` or `production`)
   - `MONGO_URI` (MongoDB connection string)
   - `JWT_SECRET` (strong random secret string)
-  - `JWT_EXPIRES_IN` (e.g., `7d`)
+  - `JWT_EXPIRES_IN` (default `1d`)
   - `CLIENT_URL` (comma-separated allowed frontend origin(s), e.g., `http://localhost:5173`)
-  - `BCRYPT_SALT_ROUNDS` (default `12`)
 - `client/.env` (from `client/.env.example`):
   - `VITE_API_URL` (e.g., `http://localhost:5000/api`)
   - `VITE_SOCKET_URL` (e.g., `http://localhost:5000`)

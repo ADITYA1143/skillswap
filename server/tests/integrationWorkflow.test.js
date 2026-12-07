@@ -48,7 +48,11 @@ test("Express app sets security headers, removes X-Powered-By, and attaches API 
 
   try {
     const res = await fetch(`${baseUrl}/api/health`);
-    assert.equal(res.status, 200);
+    assert.equal(res.status, 503);
+    const body = await res.json();
+    assert.equal(body.success, false);
+    assert.equal(body.status, "degraded");
+    assert.equal(body.database, "disconnected");
     assert.equal(res.headers.get("x-powered-by"), null);
     assert.equal(res.headers.get("x-content-type-options"), "nosniff");
     assert.equal(res.headers.get("x-frame-options"), "DENY");

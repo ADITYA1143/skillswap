@@ -63,11 +63,11 @@ export const createApp = () => {
   });
 
   app.get("/api/health", (_req, res) => {
-    res.json({
-      success: true,
-      status: "ok",
-      database:
-        mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+    const isDatabaseConnected = mongoose.connection.readyState === 1;
+    res.status(isDatabaseConnected ? 200 : 503).json({
+      success: isDatabaseConnected,
+      status: isDatabaseConnected ? "ok" : "degraded",
+      database: isDatabaseConnected ? "connected" : "disconnected",
       uptimeSeconds: Math.round(process.uptime()),
       timestamp: new Date().toISOString(),
     });
