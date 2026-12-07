@@ -1,8 +1,8 @@
 # SkillSwap – Project Progress
 
 **Last Updated:** 2026-12-07  
-**Current Branch:** `dev` (synced with `origin/dev`, `main` untouched)  
-**Current Phase:** Phase 13 Complete — Final Security Clearance Passed & `v1.0.0` Ready for Approval on `dev` (`main` Untouched)
+**Current Branch:** `dev` (synced with `origin/dev`; `main` merged at `3fa16c6` / tagged `v1.0.0`)  
+**Current Phase:** Phase 13.3 & 13.4 Complete — `v1.0.0` Released & Tagged on `main` (`3fa16c6`); Production Deployment Pending Approval (Phase 14)
 
 ---
 
@@ -38,6 +38,11 @@
   - Confirmed zero valid secrets tracked in `HEAD` or lingering from `7ea35ec7` (both `MONGO_URI` and `JWT_SECRET` rotated cleanly; `server/.env.example` & `client/.env.example` contain placeholders only) and prepared safe Git history cleanup plan.
   - Audited frontend advisory `GHSA-37g9-w4hg-h9qr` (`ws` via `engine.io-client` -> `socket.io-client@4.8.4`): verified Vite browser build resolves `engine.io-client/build/esm/transports/websocket.js` (native browser `WebSocket`, zero `ws` bundle reachability), while backend `ws@8.23.1` reports `0` production vulnerabilities.
   - Hardened `GET /api/health` in `server/app.js` to return HTTP `503` (`success: false`, `status: "degraded"`, `database: "disconnected"`) when Mongoose is disconnected, updated health assertions in `auth.test.js` & `integrationWorkflow.test.js`, and aligned `README.md` environment documentation.
+- **Phase 13.2 – Safe Git History Cleanup & Synchronization:**
+  - Created verified private mirror & `.env` backups (`C:\Users\Aditya\skillswap-cleanup-20261207`), ran `git filter-repo` in an isolated fresh clone to purge historical `server/.env` and `server/node_modules/` across all 16 commits (`ENV_HISTORY_HITS=0`, `NM_HISTORY_HITS=0`, `ANY_SECRET_STRING_IN_ACTIVE_REPO=False`), atomically synced rewritten `main` (`1096ac7`) & `dev` (`a9c0d1f`) with `--force-with-lease`, verified live local startup & full regression tests, and purged unreachable local objects via `git reflog expire` + `git gc --prune=now --aggressive`.
+- **Phase 13.3 & 13.4 – Release Merge & `v1.0.0` Tagging:**
+  - Verified identical `main` and `dev` trees and merged PR `#1` (`dev` → `main`) on GitHub via standard merge commit (`3fa16c6bb029f23d59e56347c86341127029f1e4`), preserving full cleaned history and both branches.
+  - Verified post-merge tests (`34/34`), ESLint (`0` errors/warnings), Vite build (`2377` modules), and backend prod audit (`0` vulnerabilities) directly on `main`, fast-forwarded `dev` to `3fa16c6`, created annotated release tag `v1.0.0` on `3fa16c6`, and prepared GitHub Release notes. Production hosting (Render, MongoDB Atlas, Vercel) and live deployment verification remain pending Phase 14 approval.
 
 ---
 
@@ -46,10 +51,10 @@
 - **Automated Backend Tests (`cd server; npm test`):** **34/34 passed** (`0` failures, `0` skipped) across 8 test suites (live MongoDB Atlas persistence requires production/live env verification).
 - **Frontend Lint (`cd client; npm run lint`):** **Passed** (`0` errors, `0` warnings).
 - **Frontend Production Build (`cd client; npm run build`):** **Passed** (`dist/` built cleanly with `.dark` selectors and route-level code splitting).
-- **Live Dev Server Smoke Verification (`http://localhost:5173`):** Verified Light and Dark modes, reload persistence, HTTP `200 OK`, zero console errors, and zero failed requests post-audit.
+- **Post-Merge Verification on `main` (`3fa16c6`):** Backend `npm test` **34/34 passed**, `cd client; npm run lint` **passed**, `cd client; npm run build` **passed** (`2377` modules, `15.35s`), and `cd server; npm audit --omit=dev` **0 vulnerabilities**. Live MongoDB Atlas startup & frontend Vite dev check also verified on cleaned history.
 
 ---
 
 ## Next Action
 
-- Awaiting explicit user approval to merge `dev` into `main` and proceed with `v1.0.0` production deployment on Render, MongoDB Atlas, and Vercel. Keep `main` untouched until approved.
+- Awaiting explicit user approval to begin **Phase 14 — Production Deployment** (MongoDB Atlas M0, Render Web Service, Vercel Hobby frontend) and live production smoke verification. Future feature development will continue on `dev`.
