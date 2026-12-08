@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-08  
 **Current Branch:** `dev` (synced with `origin/dev`; `main` merged at `3fa16c6` / tagged `v1.0.0`)  
-**Current Phase:** Phase 14.3 Complete — Vercel Frontend Live (`https://skillswap-orcin-omega.vercel.app`); Proceeding to Phase 14.4 Production Integration
+**Current Phase:** Phase 14 Complete — Production Deployment Verified Live (Atlas + Render + Vercel); Preparing Phase 15 Live Testing Checklist
 
 ---
 
@@ -51,6 +51,10 @@
 - **Phase 14.3 – Vercel Frontend Deployment:**
   - Deployed frontend SPA on Vercel Free Hobby plan (`main` branch, `client` root directory, Vite `npm run build` → `dist`) at `https://skillswap-orcin-omega.vercel.app`.
   - Verified HTTP `200` SPA responses across `/`, `/login`, `/how-it-works`, and `/matches` via `client/vercel.json` rewrites, confirmed `VITE_API_URL` points to `https://skillswap-api-8cnc.onrender.com/api`, and verified zero database URIs or backend secrets exist in the served production JS bundle.
+- **Phase 14.4 – Production Integration:**
+  - Updated Render `CLIENT_URL` to exact Vercel origin `https://skillswap-orcin-omega.vercel.app` (no trailing slash) and redeployed.
+  - Verified live CORS (`200` allow for Vercel origin, `204` preflight, `403 CORS_FORBIDDEN` for disallowed origins), HTTP `401` on unauthenticated `/api/auth/me`, HTTP `200` across Vercel SPA routes (`/`, `/login`, `/dashboard`, `/matches`, `/sessions`, `/settings`), and live Socket.IO polling/WSS handshake (`upgrades: ["websocket"]`, unauthenticated WSS rejected with `Authentication required`).
+  - Manual production integration checks completed by user: registration/login, JWT session persistence, `skillswap_prod` DB persistence & isolation from `test`, WSS `101` upgrade, and clean browser console/network.
 
 ---
 
@@ -62,9 +66,10 @@
 - **Post-Merge Verification on `main` (`3fa16c6`):** Backend `npm test` **34/34 passed**, `cd client; npm run lint` **passed**, `cd client; npm run build` **passed** (`2377` modules, `15.35s`), and `cd server; npm audit --omit=dev` **0 vulnerabilities**. Live MongoDB Atlas startup & frontend Vite dev check also verified on cleaned history.
 - **Live Render Health Check (`https://skillswap-api-8cnc.onrender.com`):** Confirmed HTTP `200` on `/api/health` (`{"success":true,"status":"ok","database":"connected"}`) and `/`.
 - **Live Vercel SPA & Bundle Check (`https://skillswap-orcin-omega.vercel.app`):** Confirmed HTTP `200` HTML responses on `/`, `/login`, `/how-it-works`, and `/matches`; confirmed `/assets/index-DRZWTQRc.js` contains `skillswap-api-8cnc.onrender.com/api` with zero leaked secrets.
+- **Live Phase 14.4 Production Integration Checks:** Verified Render `200` `/api/health` (`database: "connected"`), `204` OPTIONS preflight & exact `Access-Control-Allow-Origin` for `https://skillswap-orcin-omega.vercel.app`, `403 CORS_FORBIDDEN` on disallowed origin, `401` on unauthenticated `/api/auth/me`, `200` SPA fallback on `/dashboard`, `/matches`, `/sessions`, and `/settings`, and live Socket.IO `polling` + `wss://` handshake enforcement.
 
 ---
 
 ## Next Action
 
-- Complete **Phase 14.4 — Production Integration**: update Render `CLIENT_URL` to `https://skillswap-orcin-omega.vercel.app`, redeploy Render, and verify live CORS, JWT auth, Atlas persistence, Socket.IO WSS connectivity, and cold-start behavior before Phase 15. Future feature development continues on `dev`.
+- Execute **Phase 15 — Comprehensive Live Application Testing** manually on `https://skillswap-orcin-omega.vercel.app` using dedicated production test accounts (`User A` & `User B`) and report results before Phase 16. Future feature development continues on `dev`; `main` (`3fa16c6`) and `v1.0.0` remain unchanged.
