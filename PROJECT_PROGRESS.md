@@ -1,8 +1,8 @@
 # SkillSwap – Project Progress
 
-**Last Updated:** 2026-12-07  
+**Last Updated:** 2026-12-08  
 **Current Branch:** `dev` (synced with `origin/dev`; `main` merged at `3fa16c6` / tagged `v1.0.0`)  
-**Current Phase:** Phase 13.3 & 13.4 Complete — `v1.0.0` Released & Tagged on `main` (`3fa16c6`); Production Deployment Pending Approval (Phase 14)
+**Current Phase:** Phase 14.1 & 14.2 Complete — MongoDB Atlas (`skillswap_prod`) & Render API Live (`https://skillswap-api-8cnc.onrender.com`); Proceeding to Phase 14.3 (Vercel)
 
 ---
 
@@ -43,6 +43,11 @@
 - **Phase 13.3 & 13.4 – Release Merge & `v1.0.0` Tagging:**
   - Verified identical `main` and `dev` trees and merged PR `#1` (`dev` → `main`) on GitHub via standard merge commit (`3fa16c6bb029f23d59e56347c86341127029f1e4`), preserving full cleaned history and both branches.
   - Verified post-merge tests (`34/34`), ESLint (`0` errors/warnings), Vite build (`2377` modules), and backend prod audit (`0` vulnerabilities) directly on `main`, fast-forwarded `dev` to `3fa16c6`, created annotated release tag `v1.0.0` on `3fa16c6`, and prepared GitHub Release notes. Production hosting (Render, MongoDB Atlas, Vercel) and live deployment verification remain pending Phase 14 approval.
+- **Phase 14.1 – MongoDB Atlas Production Setup:**
+  - Configured isolated production database `skillswap_prod` and least-privilege user `skillswap_prod_app` (`readWrite@skillswap_prod`) on existing M0 `Cluster0` (AWS Mumbai `ap-south-1`), scoped dev user to `readWrite@test`, and preserved all dev data and `server/.env`.
+- **Phase 14.2 – Render Backend Deployment:**
+  - Deployed `SkillSwap API` on Render Free tier (Singapore, `main` branch, `rootDir: server`, `npm ci` / `npm start`) at `https://skillswap-api-8cnc.onrender.com`.
+  - Added Render Singapore outbound CIDR ranges to Atlas Network Access (no `0.0.0.0/0`), configured production `JWT_SECRET` and `MONGO_URI` securely, and verified `GET /api/health` returns HTTP `200` (`status: "ok"`, `database: "connected"`) and `GET /` returns HTTP `200`.
 
 ---
 
@@ -52,9 +57,10 @@
 - **Frontend Lint (`cd client; npm run lint`):** **Passed** (`0` errors, `0` warnings).
 - **Frontend Production Build (`cd client; npm run build`):** **Passed** (`dist/` built cleanly with `.dark` selectors and route-level code splitting).
 - **Post-Merge Verification on `main` (`3fa16c6`):** Backend `npm test` **34/34 passed**, `cd client; npm run lint` **passed**, `cd client; npm run build` **passed** (`2377` modules, `15.35s`), and `cd server; npm audit --omit=dev` **0 vulnerabilities**. Live MongoDB Atlas startup & frontend Vite dev check also verified on cleaned history.
+- **Live Render Health Check (`https://skillswap-api-8cnc.onrender.com`):** Confirmed HTTP `200` on `/api/health` (`{"success":true,"status":"ok","database":"connected"}`) and `/`.
 
 ---
 
 ## Next Action
 
-- Awaiting explicit user approval to begin **Phase 14 — Production Deployment** (MongoDB Atlas M0, Render Web Service, Vercel Hobby frontend) and live production smoke verification. Future feature development will continue on `dev`.
+- Deploying frontend on Vercel (**Phase 14.3**) with `VITE_API_URL` and `VITE_SOCKET_URL`, then updating Render `CLIENT_URL` and running full integration checks (**Phase 14.4**). Future feature development will continue on `dev`.
