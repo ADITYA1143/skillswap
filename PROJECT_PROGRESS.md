@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-08  
 **Current Branch:** `dev` (synced with `origin/dev`; `main` merged at `3fa16c6` / tagged `v1.0.0`)  
-**Current Phase:** Phase 15 Complete (30/30 Live Tests Passed) — Phase 16 Documentation & Portfolio Readiness on `dev` (`main` at `3fa16c6` / `v1.0.0`)
+**Current Phase:** Phase 16 Complete — Portfolio Documentation & 15 Verified Screenshots Ready on `dev` (`main` at `3fa16c6` / `v1.0.0`, Awaiting Final Docs PR Approval)
 
 ---
 
@@ -58,8 +58,8 @@
 - **Phase 15 – Comprehensive Live Application Testing:**
   - Completed all `30/30` manual production test cases (`TC-01` through `TC-30`, `100%` pass rate, `0` failures, `0` new bugs) on `https://skillswap-orcin-omega.vercel.app` and `https://skillswap-api-8cnc.onrender.com` across two dedicated production accounts.
   - Verified full end-to-end flows: auth & password change, profile & skill CRUD, mutual matching & explore filters, request & connection lifecycles, Socket.IO real-time messaging & typing indicators, session scheduling & completion, verified session reviews, real-time notifications, dashboard metrics, light/dark themes, mobile/tablet/desktop responsiveness, XSS/input validation, `skillswap_prod` vs `test` isolation, and Render cold-start Socket.IO reconnection.
-- **Phase 16 – Professional Presentation & Portfolio Readiness (In Progress on `dev`):**
-  - Upgraded `README.md` (`16.1`), authored `docs/ARCHITECTURE.md` with 9 verified Mermaid diagrams (`16.2`), authored `docs/TECHNICAL_DOCUMENTATION.md` (`16.4`), and prepared the Phase 16.3 screenshot capture plan awaiting real user-supplied screenshots.
+- **Phase 16 – Professional Presentation & Portfolio Readiness (Completed on `dev`):**
+  - Upgraded `README.md` (`16.1`), authored `docs/ARCHITECTURE.md` with 9 verified Mermaid diagrams (`16.2`), audited and integrated all `15` live production screenshots into `README.md` from `docs/screenshots/` (`16.3`), authored `docs/TECHNICAL_DOCUMENTATION.md` (`16.4`), and prepared portfolio showcase, ATS resume points, LinkedIn announcement draft, and project handover (`16.5–16.8`).
 
 ---
 
@@ -79,4 +79,4 @@
 
 ## Next Action
 
-- Complete **Phase 16.3** screenshot capture into `docs/screenshots/` and review Phase 16 documentation changes on `dev` (`README.md`, `docs/ARCHITECTURE.md`, `docs/TECHNICAL_DOCUMENTATION.md`, `PROJECT_PROGRESS.md`) before merging documentation updates into `main`. Preserve tag `v1.0.0` untouched.
+- Awaiting user approval to merge the Phase 14–16 documentation & screenshot showcase updates from `dev` into `main` (preserving `v1.0.0` tag untouched) and formally conclude the SkillSwap `v1.0.0` initial roadmap. Future feature iterations continue on `dev`.

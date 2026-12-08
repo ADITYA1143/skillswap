@@ -66,13 +66,109 @@ SkillSwap unifies the entire peer-exchange lifecycle inside one full-stack works
 
 ## Application Screenshots
 
-> Actual production screenshots are staged in `docs/screenshots/` (following the Phase 16.3 capture checklist so no synthetic mockups or sensitive account data are committed).
->
-> Planned visual showcase views:
-> - Landing Page (Light & Dark Mode) & Public Auth Screens (`/`, `/login`, `/register`)
-> - Personalized Workspace Dashboard & Mutual Match Compatibility Cards (`/dashboard`, `/matches`)
-> - Real-Time Messaging, Learning Sessions, Verified Reviews & Frosted Glass Notifications (`/messages`, `/sessions`, `/notifications`)
-> - Responsive Mobile Layouts (`390px`)
+All screenshots below were captured directly from the live production deployment ([skillswap-orcin-omega.vercel.app](https://skillswap-orcin-omega.vercel.app)).
+
+### Landing Experience — Light & Dark Theme Preview
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Landing%20page%20Ltheme.png" alt="SkillSwap public landing page in light theme showing hero typography and Mutual Exchange Engine preview" width="100%" />
+      <br /><sub><strong>Landing Page (Light Theme)</strong> — Editorial hero &amp; bidirectional exchange preview</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Landing%20page%20Dtheme.png" alt="SkillSwap public landing page in dark theme with cobalt and botanical accents" width="100%" />
+      <br /><sub><strong>Landing Page (Dark Theme)</strong> — High-contrast dark canvas &amp; theme switcher</sub>
+    </td>
+  </tr>
+</table>
+
+### Core Workspace Highlights
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Dashboard%20page.png" alt="Personalized SkillSwap dashboard displaying completion progress, live metrics, recommended matches, and activity" width="100%" />
+      <br /><sub><strong>Learning Workspace Dashboard</strong> — Live exchange stats, match spotlight &amp; recent activity</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Skill%20matching%20page.png" alt="Skill matching page showing a 100 percent mutual swap card with directional learning and teaching breakdowns" width="100%" />
+      <br /><sub><strong>Explainable Skill Matching</strong> — Bidirectional percentages &amp; directional skill breakdown</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Real-time%20messaging%20page.png" alt="Real-time messaging workspace with live Socket.IO status, online presence dot, chat bubbles, and read receipts" width="100%" />
+      <br /><sub><strong>Real-Time Messaging</strong> — Live Socket.IO delivery, presence &amp; read receipts</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Learning%20session%20page.png" alt="Learning sessions management screen showing a proposed session with confirm, reschedule, and cancel actions" width="100%" />
+      <br /><sub><strong>Learning Sessions</strong> — Scheduled session cards with confirm, reschedule &amp; cancel actions</sub>
+    </td>
+  </tr>
+</table>
+
+### Mobile Responsiveness (`390px` Viewport)
+<table>
+  <tr>
+    <td width="38%" align="center">
+      <img src="docs/screenshots/Mobile%20responsive%20page.png" alt="Responsive mobile layout of the SkillSwap dashboard at mobile width with drawer toggle and stacked KPI cards" width="260" />
+    </td>
+    <td width="62%">
+      <strong>Responsive Across Desktop, Tablet &amp; Mobile</strong>
+      <ul>
+        <li>Collapsible slide-out navigation drawer with top-bar quick actions (Theme toggle, Notification bell &amp; Account menu).</li>
+        <li>Clean single/two-column KPI card reflow without horizontal overflow.</li>
+        <li>Consistent dual-theme typography, touch-friendly action buttons, and accessible contrast across viewports.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>Explore Complete Feature Gallery (Authentication, Profile, Discovery, Requests, Confirmed Sessions, Reviews &amp; Notifications — 8 screenshots)</strong></summary>
+<br />
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Log-in%20page.png" alt="Split-screen SkillSwap login page in dark theme" width="100%" />
+      <br /><sub><strong>Sign In (<code>/login</code>)</strong> — Split-screen editorial workspace sign-in</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Sign-in%20page.png" alt="Split-screen SkillSwap account registration page showing password strength criteria" width="100%" />
+      <br /><sub><strong>Account Registration (<code>/register</code>)</strong> — Split-screen onboarding &amp; password rules</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Profile%20and%20skills%20page.png" alt="User profile and normalized offered and wanted skills management screen" width="100%" />
+      <br /><sub><strong>Profile &amp; Skills Manager</strong> — Offered (Cobalt) vs. Wanted (Botanical) skill lists</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Explore%20page.png" alt="Explore peers directory with search input, category, proficiency, peer type, and sort filters" width="100%" />
+      <br /><sub><strong>Explore Skills &amp; Peers</strong> — Debounced search, multi-filter toolbar &amp; compatibility badge</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Requests%20page.png" alt="Skill exchange requests inbox displaying an incoming pending exchange proposal" width="100%" />
+      <br /><sub><strong>Skill Exchange Requests</strong> — Incoming &amp; outgoing request tabs with accept/reject actions</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Learning%20session%20page%20%28Session%20confirmed%29.png" alt="Confirmed learning session showing green confirmation status banner and Mark Completed control" width="100%" />
+      <br /><sub><strong>Session Confirmation State</strong> — Live status banner &amp; <em>Mark Completed</em> workflow</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Ratings%20and%20review%20page.png" alt="Verified post-session ratings and feedback card displaying overall, teaching quality, and communication scores" width="100%" />
+      <br /><sub><strong>Verified Ratings &amp; Reviews</strong> — Session-linked 1–5 overall, teaching &amp; communication scores</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/Notification%20dropdown%20page.png" alt="Frosted glass notification popover open over the dashboard displaying real-time review and session alerts" width="100%" />
+      <br /><sub><strong>Frosted Glass Notification Popover</strong> — Live WebSocket alerts with unread controls</sub>
+    </td>
+  </tr>
+</table>
+</details>
 
 ---
 
