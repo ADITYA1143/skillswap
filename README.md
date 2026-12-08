@@ -1,52 +1,54 @@
 # SkillSwap
 
 **Learn by Teaching. Grow Together.**  
-A modern full-stack peer-to-peer skill exchange, intelligent matching, and collaborative mentorship platform (v1.0.0).
+*A full-stack peer-to-peer skill exchange, explainable mutual matching, and real-time mentorship platform.*
+
+![Version](https://img.shields.io/badge/release-v1.0.0-3730A3?style=flat-square)
+![React](https://img.shields.io/badge/React-19-0F766E?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-111118?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-Mongoose_9-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-4-010101?style=flat-square&logo=socketdotio&logoColor=white)
+
+- **Live Application:** [https://skillswap-orcin-omega.vercel.app](https://skillswap-orcin-omega.vercel.app)
+- **Backend Health Endpoint:** [https://skillswap-api-8cnc.onrender.com/api/health](https://skillswap-api-8cnc.onrender.com/api/health)
+- **Architecture & Diagrams:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **Technical Documentation:** [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md)
 
 ---
 
 ## Overview
 
-SkillSwap connects learners and practitioners who want to exchange knowledge reciprocally rather than relying purely on one-way paid courses or unstructured forums. Users list the skills they can **offer** and the skills they **want to learn**, discover explainable mutual matches, exchange structured requests, chat in real time over WebSockets, schedule dedicated learning sessions, and build verified peer reputation through session-linked ratings and reviews.
+SkillSwap helps learners and practitioners exchange skills reciprocally instead of relying strictly on paid one-way tutoring or unstructured chat forums. Users declare what they can **teach** and what they want to **learn**, discover peers ranked by an explainable bidirectional matching score, establish verified connections, communicate in real time over authenticated WebSockets, schedule dedicated learning sessions, and build reputation through post-session ratings and reviews.
 
 ---
 
-## Problem Statement
+## Problem Statement & Proposed Solution
 
-Most online learning experiences suffer from three common gaps:
-1. **Financial and engagement barriers:** Traditional courses and private tutoring require upfront payment and lack two-way peer interaction.
-2. **Unstructured community discovery:** General social platforms and forums make it hard to identify peers whose teaching strengths align cleanly with what you want to learn — and vice versa.
-3. **Lack of follow-through:** Even when learners meet, there is rarely an integrated workflow to move from discovery to connection, live messaging, scheduled sessions, and verifiable feedback.
+### The Problem
+1. **Cost & engagement barriers:** Conventional courses and 1-on-1 tutoring lock peer learning behind paywalls and discourage reciprocal knowledge sharing.
+2. **Poor discovery signals:** General community directories rarely match people whose teaching strengths align cleanly with another user's learning goals in both directions.
+3. **Fragmented follow-through:** Even after learners connect, switching across disconnected tools for chat, scheduling, reminders, and feedback causes exchanges to stall.
 
----
-
-## Proposed Solution
-
-SkillSwap solves these gaps with a focused, end-to-end collaborative learning workspace:
-- **Explainable Mutual Matching:** Scores potential partners transparently across both learning and teaching directions, separating true bidirectional swaps from one-way mentorship opportunities.
-- **Structured Exchange Lifecycle:** Guides users cleanly from profile and skill setup → discovery → skill exchange request → active connection → real-time chat → scheduled learning session → verified post-session review.
-- **Responsive Dual-Theme Interface:** Pairs an editorial public landing experience with a distraction-free, light/dark workspace tailored for daily peer learning.
+### The Solution
+SkillSwap unifies the entire peer-exchange lifecycle inside one full-stack workspace:
+- **Explainable Mutual Matching:** Computes transparent directional percentages (`Learning Compatibility` and `Teaching Compatibility`) using normalized, deduplicated skill maps, separating true mutual swaps from one-way mentorship opportunities.
+- **Governed Collaboration Pipeline:** Enforces strict lifecycle transitions across skill exchange requests, active connections, persistent Socket.IO chat, session scheduling/completion, session-locked 1–5 star reviews, and real-time notifications.
+- **Dual-Theme SaaS Experience:** Combines a *Warm Editorial* public landing showcase with a focused, responsive Light & Dark workspace.
 
 ---
 
-## Unique Selling Proposition (USP)
+## Key Features & Unique Selling Points
 
-- **Bidirectional Explainability (No Black-Box Matching):** Every match surfaces the exact percentage compatibility, *Skills You Learn*, and *Skills You Teach* with deduplicated skill normalization so duplicate tags can never inflate scores.
-- **Zero-Paywall Peer Reciprocity:** Built specifically around mutual knowledge exchange and transparent peer credibility grounded in completed learning sessions rather than unverified profile badges.
-- **Unified Collaboration Pipeline:** Combines matching, connection governance, persistent Socket.IO chat, session lifecycle management, and real-time notifications in a single full-stack application.
-
----
-
-## Core Features
-
-- **Authentication & Account Security:** JWT authentication, `bcryptjs` (cost factor 12) password hashing, server-side validation, rate limiting (`authRateLimiter` & `apiRateLimiter`), ReDoS-safe regex escaping, CORS origin allowlisting, HTTP security headers, and protected client/API routes.
-- **Profiles & Structured Skill Catalog:** Editable profile details, availability, bio, and normalized **Skills Offered** (with proficiency) and **Skills Wanted** (with target priority) backed by a shared skill catalog (`GET /api/users/skills/catalog`).
-- **Intelligent Mutual Skill Matching (`/matches`):** Automatic deduplicated matching with circular compatibility indicators, Mutual vs. Mentorship separation, category filtering, and sorting.
-- **User Exploration & Skill Exchange Requests (`/explore`, `/requests`):** Searchable, paginated user directory with outgoing/incoming skill exchange requests (`pending`, `accepted`, `rejected`, `cancelled`).
-- **Connections & Real-Time Chat (`/connections`, `/messages`):** Active exchange partnerships tied directly to persistent conversations, real-time Socket.IO messaging, live online presence, typing indicators, and unread/read synchronization.
-- **Learning Sessions & Ratings/Reviews (`/sessions`):** Propose, accept, reschedule, complete, or cancel scheduled sessions; submit 1–5 star ratings and written reviews after completed sessions, automatically recomputing peer averages.
-- **Persistent & Real-Time Notifications (`/notifications`):** In-app notification center and top-bar glassmorphic popover delivering instant Socket.IO alerts for requests, acceptances, messages, session updates, reviews, and upcoming session reminders.
-- **Warm Editorial + Precision SaaS UI & Dark Mode:** Custom SVG branding and illustrations, dual-theme light/dark palette (`#111118` dark canvas / `#FAF9F6` light canvas) with anti-FOUC initial load, OS preference detection, `localStorage` persistence, and accessible frosted glass popovers.
+- **Explainable Bidirectional Matching (USP):** No black-box ranking — every `MatchCard` displays a circular compatibility score, overlapping *Skills You Learn* and *Skills You Teach*, and a plain-language match explanation, while deduplicating normalized skill names so duplicate entries cannot inflate scores.
+- **Structured Profile & Normalized Skill Catalog:** Manage bio, availability, experience level, offered skills (proficiency + category), and wanted skills (current level + goal) backed by `/api/users/skills/catalog`.
+- **Explore Directory & Skill Exchange Requests:** Searchable, paginated discovery (`/explore`) paired with duplicate-guarded request workflows (`Pending` → `Accepted` / `Rejected` / `Cancelled`) in `/requests`.
+- **Connections & Authenticated Real-Time Chat:** Active partnerships (`/connections`) unlock persistent conversations (`/messages`) with live Socket.IO message delivery, multi-tab online presence, typing indicators, and read receipts.
+- **Learning Sessions & Verified Reviews:** Propose, confirm, reschedule, complete, or cancel sessions (`/sessions`), then unlock unique post-completion reviews (`1–5` overall, teaching quality, and communication ratings) that automatically recompute peer averages.
+- **Persistent & Real-Time Notifications:** In-app notification inbox (`/notifications`) and frosted glass header popover delivering instant Socket.IO alerts and automated 24-hour upcoming session reminders.
+- **Dual-Theme UI/UX (Light & Dark Mode):** Synchronous anti-FOUC initialization, OS preference detection, `localStorage` persistence, responsive mobile/tablet/desktop layouts, and WCAG-verified contrast.
 
 ---
 
@@ -55,10 +57,22 @@ SkillSwap solves these gaps with a focused, end-to-end collaborative learning wo
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | React 19, Vite 8, Tailwind CSS 3, React Router DOM 7, Axios, Socket.IO Client 4, Lucide React |
-| **Backend** | Node.js (>= 20), Express 5, Mongoose 9, Socket.IO 4, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, CORS, `dotenv` |
-| **Database** | MongoDB / MongoDB Atlas |
-| **Testing & Quality** | Node.js built-in test runner (`node --test`), ESLint 10, Vite production bundler, `npm audit` |
-| **Deployment Targets** | Vercel (Frontend SPA) · Render (Backend API + WebSockets) · MongoDB Atlas (Database) |
+| **Backend** | Node.js (>= 20.0.0), Express 5, Mongoose 9, Socket.IO 4, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, CORS, `dotenv` |
+| **Database** | MongoDB Atlas (M0 cluster, separate isolated `skillswap_prod` database) |
+| **Testing & Quality** | Node.js built-in test runner (`node --test`), ESLint 10, Vite bundler, `npm audit` |
+| **Hosting** | Vercel Hobby (Frontend SPA) · Render Free Singapore (Backend API + WSS) · MongoDB Atlas Mumbai (Database) |
+
+---
+
+## Application Screenshots
+
+> Actual production screenshots are staged in `docs/screenshots/` (following the Phase 16.3 capture checklist so no synthetic mockups or sensitive account data are committed).
+>
+> Planned visual showcase views:
+> - Landing Page (Light & Dark Mode) & Public Auth Screens (`/`, `/login`, `/register`)
+> - Personalized Workspace Dashboard & Mutual Match Compatibility Cards (`/dashboard`, `/matches`)
+> - Real-Time Messaging, Learning Sessions, Verified Reviews & Frosted Glass Notifications (`/messages`, `/sessions`, `/notifications`)
+> - Responsive Mobile Layouts (`390px`)
 
 ---
 
@@ -66,40 +80,40 @@ SkillSwap solves these gaps with a focused, end-to-end collaborative learning wo
 
 ```mermaid
 flowchart LR
-  Client["React 19 + Vite SPA (Vercel)"]
-  API["Express 5 REST API (/api/*) + Socket.IO (Render)"]
-  Services["Domain Services (Matching, Explore, Requests, Chat, Sessions, Reviews, Notifications)"]
-  DB["MongoDB Atlas (Mongoose 9 ODM)"]
+  User["Browser Client (Vercel SPA - HTTPS / WSS)"]
+  API["Express 5 REST API & Socket.IO Server (Render)"]
+  Services["Domain Services & Middleware (JWT, Rate Limit, CORS, Matching, Chat, Sessions)"]
+  DB[("MongoDB Atlas (skillswap_prod)")]
 
-  Client -- "HTTPS JSON + JWT Bearer" --> API
-  Client <-- "WSS Socket.IO + JWT Handshake" --> API
+  User -- "HTTPS JSON + JWT Bearer" --> API
+  User <-- "WSS Socket.IO + JWT Handshake" --> API
   API --> Services
   Services --> DB
 ```
 
-### Database Collections (`server/models/`)
-
-1. `User` — Identity, hashed credentials (`select: false`), bio, availability, ratings summary, and embedded offered/wanted skill subdocuments with `normalizedName` indexes.
-2. `SkillExchangeRequest` — Sender, recipient, offered/requested skill focus, note, and lifecycle status.
-3. `Connection` — Canonical sorted participant pair backing active peer exchanges.
-4. `Conversation` & `Message` — Participant pairs, last message metadata, text payloads, and read tracking.
-5. `Session` — Connection/participant references, scheduled timestamp, duration, meeting link/notes, and status (`proposed`, `accepted`, `completed`, `cancelled`).
-6. `Review` — Verified session-linked ratings (`1–5`), written feedback, and unique `{ session, reviewer }` constraint.
-7. `Notification` — Persistent user alerts linked to related entities and read states.
+For full entity relationships, auth/matching/messaging/session sequence diagrams, and deployment topology, see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
 ---
 
-## Intelligent Mutual Skill Matching Algorithm
+## Skill Matching Algorithm Overview
 
 Implemented in `server/services/matchingService.js`:
 
-1. **Skill Deduplication:** User skills are normalized by `normalizedName` into unique maps so duplicate entries never inflate compatibility.
-2. **Directional Overlap:**
-   - **Learning Compatibility** $= \text{round}\left(\frac{|\text{My Wanted} \cap \text{Their Offered}|}{|\text{My Wanted}|} \times 100\right)$
-   - **Teaching Compatibility** $= \text{round}\left(\frac{|\text{Their Wanted} \cap \text{My Offered}|}{|\text{Their Wanted}|} \times 100\right)$
+1. **Skill Deduplication:** User skills are keyed by `normalizedName` (trimmed, whitespace-collapsed, lowercased) so repeated entries never inflate scores.
+2. **Directional Compatibility:**
+   - $\text{Learning Compatibility} = \text{round}\left(\frac{|\text{My Wanted} \cap \text{Their Offered}|}{|\text{My Wanted}|} \times 100\right)$
+   - $\text{Teaching Compatibility} = \text{round}\left(\frac{|\text{Their Wanted} \cap \text{My Offered}|}{|\text{Their Wanted}|} \times 100\right)$
 3. **Classification:**
-   - **Mutual Match (`isMutual = true`):** Both directional overlaps have $\ge 1$ skill; `compatibilityScore = Math.round((learningCompatibility + teachingCompatibility) / 2)`.
-   - **One-Way Mentorship:** Ranked separately when overlap exists in only one direction so bidirectional swaps always take priority.
+   - **Mutual Match (`matchType = "mutual"`):** $\ge 1$ complementary skill in **both** directions → `compatibilityScore = round((learningCompatibility + teachingCompatibility) / 2)`.
+   - **Mentorship (`"mentorship_for_me"` / `"i_can_mentor"`):** One-directional overlap ranked separately beneath mutual matches.
+
+---
+
+## Security Implementation
+
+- **Password & Token Security:** Passwords hashed via `bcryptjs` (cost factor `12`) with `select: false` on `User.password`; stateless JWT verification in `protect` HTTP middleware and `io.use()` Socket.IO handshake.
+- **Abuse & Injection Defenses:** `authRateLimiter` (`20` req / `15` min) on login/register, `apiRateLimiter` (`180` req / `1` min) across `/api/*`, ReDoS-safe regex escaping on search filters, `1mb` JSON body limit, and Mongoose schema/validator enforcement.
+- **Browser & Transport Protection:** Exact-match `CLIENT_URL` CORS allowlist returning `403 CORS_FORBIDDEN` for unknown origins, `X-Powered-By` disabled, security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`), production error stack masking, and cleaned Git history with least-privilege Atlas database roles.
 
 ---
 
@@ -107,40 +121,29 @@ Implemented in `server/services/matchingService.js`:
 
 ```text
 skillswap/
-├── .gitignore
-├── PROJECT_PROGRESS.md
+├── PROJECT_PROGRESS.md              # Phase-by-phase build & verification log
 ├── README.md
-├── render.yaml                      # Render Web Service deployment spec
+├── render.yaml                      # Render Web Service config
+├── docs/
+│   ├── ARCHITECTURE.md              # 9 Mermaid technical & deployment diagrams
+│   └── TECHNICAL_DOCUMENTATION.md   # Requirements, modules, DB, API & security spec
 ├── client/
 │   ├── .env.example
-│   ├── index.html                   # Anti-FOUC theme bootstrap + fonts
-│   ├── package.json
-│   ├── postcss.config.js
+│   ├── index.html                   # Anti-FOUC theme init & fonts
 │   ├── tailwind.config.js           # Dual-theme RGB CSS token scales
-│   ├── vercel.json                  # SPA rewrite rules for Vercel
-│   ├── vite.config.js
-│   └── src/
-│       ├── App.jsx                  # Route definitions with React.lazy + Suspense
-│       ├── index.css                # CSS theme tokens & frosted glass utilities
-│       ├── components/              # UI primitives, modals, cards, AppLayout, BrandLogo, illustrations
-│       ├── constants/skillCatalog.js
-│       ├── context/                 # AuthContext, NotificationContext, SocketContext, ThemeContext, ToastContext
-│       ├── hooks/                   # useAuth, useDebouncedValue, useNotifications, useSocket, useTheme, useToast
-│       ├── pages/                   # 19 public & authenticated views (Home, Dashboard, Matches, Messages, Sessions, etc.)
-│       └── services/api.js          # Axios client + JWT interceptors
+│   ├── vercel.json                  # SPA rewrite rules
+│   └── src/                         # App, Contexts, Hooks, Services, Components & 19 Pages
 └── server/
     ├── .env.example
-    ├── app.js                       # Express 5 app, trust proxy, security headers, CORS, rate limiters, /api/health
-    ├── server.js                    # HTTP + Socket.IO server & graceful SIGTERM/SIGINT shutdown
-    ├── config/
-    │   ├── db.js                    # MongoDB connection
-    │   └── env.js                   # Env validation & production origin checks
+    ├── app.js                       # Express 5 app, trust proxy, CORS, headers, /api/health
+    ├── server.js                    # HTTP + Socket.IO boot & graceful SIGTERM/SIGINT shutdown
+    ├── config/env.js                # Environment validation & origin parsing
     ├── controllers/                 # Route handlers per resource
-    ├── middleware/                  # authMiddleware, errorMiddleware, rateLimitMiddleware
-    ├── models/                      # 8 Mongoose schemas
-    ├── routes/                      # 10 Express API route modules
-    ├── services/                    # Business logic layer
-    ├── socket/socketHandler.js      # Authenticated real-time events & presence
+    ├── middleware/                  # protect, errorHandler, rateLimitMiddleware
+    ├── models/                      # 8 Mongoose models with compound indexes
+    ├── routes/                      # 10 API route modules
+    ├── services/                    # Pure & DB business logic layer
+    ├── socket/socketHandler.js      # Authenticated WebSocket events & presence
     ├── tests/                       # 8 automated Node test suites
     └── utils/                       # AppError, profileUtils, skillCatalog, validators
 ```
@@ -150,107 +153,79 @@ skillswap/
 ## Local Installation & Setup
 
 ### Prerequisites
-- Node.js `>= 20.0.0`
-- npm `>= 10`
-- A MongoDB connection string (local MongoDB or MongoDB Atlas)
+- **Node.js** `>= 20.0.0` & **npm** `>= 10`
+- **MongoDB** (local instance or MongoDB Atlas URI)
 
-### 1. Clone & Install Dependencies
+### 1. Clone & Install
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/ADITYA1143/skillswap.git
 cd skillswap
 
-cd server
-npm install
-
-cd ../client
-npm install
+cd server && npm ci
+cd ../client && npm ci
 ```
 
-### 2. Configure Environment Variables
+### 2. Configure Environment Templates (Never Commit `.env`)
 
-Copy the example environment files and populate your own values (never commit `.env` files):
+Copy `server/.env.example` → `server/.env` and `client/.env.example` → `client/.env`:
 
-- `server/.env` (from `server/.env.example`):
-  - `PORT` (default `5000`)
-  - `NODE_ENV` (`development` or `production`)
-  - `MONGO_URI` (MongoDB connection string)
-  - `JWT_SECRET` (strong random secret string)
-  - `JWT_EXPIRES_IN` (default `1d`)
-  - `CLIENT_URL` (comma-separated allowed frontend origin(s), e.g., `http://localhost:5173`)
-- `client/.env` (from `client/.env.example`):
-  - `VITE_API_URL` (e.g., `http://localhost:5000/api`)
-  - `VITE_SOCKET_URL` (e.g., `http://localhost:5000`)
+- **`server/.env`:**
+  - `PORT=5000`
+  - `NODE_ENV=development`
+  - `MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/skillswap?retryWrites=true&w=majority`
+  - `JWT_SECRET=<strong_random_32+_char_secret>`
+  - `JWT_EXPIRES_IN=1d`
+  - `CLIENT_URL=http://localhost:5173`
+- **`client/.env`:**
+  - `VITE_API_URL=http://localhost:5000/api`
+  - `VITE_SOCKET_URL=http://localhost:5000`
 
-### 3. Run Locally
+### 3. Start Local Servers
 
 ```bash
 # Terminal 1 — Backend API & Socket.IO (http://localhost:5000)
-cd server
-npm run dev
+cd server && npm run dev
 
 # Terminal 2 — Frontend Vite Dev Server (http://localhost:5173)
-cd client
-npm run dev
+cd client && npm run dev
 ```
 
 ---
 
-## API Overview
+## Testing & Verification Results
 
-| Group | Base Path | Key Endpoints |
+- **Automated Backend Suite (`cd server && npm test`):** **34/34 passed** (`0` failed, `0` skipped) across 8 suites verifying auth/JWT/CORS/rate limiting, profile & normalized skill CRUD, mutual matching math, explore/request rules, active-connection chat & Socket.IO auth, session/review constraints, notification delivery, and end-to-end workflow logic.
+- **Automated Frontend Quality (`cd client && npm run lint && npm run build`):** ESLint `0` errors / `0` warnings; Vite production build (`2377` modules) passes cleanly.
+- **Backend Dependency Audit (`cd server && npm audit --omit=dev`):** **0 production vulnerabilities**.
+- **Live Production Verification (Phase 14 & Phase 15):**
+  - Automated live checks confirmed HTTP `200` on `/api/health` (`database: "connected"`), `204` CORS preflight, `403 CORS_FORBIDDEN` for disallowed origins, `401 NO_TOKEN` for unauthenticated API calls, `200` SPA routes on Vercel, zero leaked secrets in bundle, and WSS `Authentication required` rejection for unauthenticated sockets.
+  - Manual end-to-end production testing across two dedicated user accounts confirmed **`30/30` test cases passed** (`0` failures).
+
+---
+
+## Production Deployment Architecture
+
+| Service | Host & Tier | Deployment Details |
 | :--- | :--- | :--- |
-| **Health** | `/api/health` | `GET /` (status, database state, uptime, timestamp) |
-| **Auth** | `/api/auth` | `POST /register`, `POST /login`, `GET /me`, `POST /logout`, `PUT /password` |
-| **Users & Skills** | `/api/users` | `GET /skills/catalog`, `GET /explore`, `GET\|PUT /profile`, `GET /:id`, `POST\|PUT\|DELETE /skills/offered(/:skillId)`, `POST\|PUT\|DELETE /skills/wanted(/:skillId)` |
-| **Matches** | `/api/matches` | `GET /`, `GET /recommendations`, `GET /:userId` |
-| **Requests** | `/api/requests` | `GET /`, `POST /`, `PATCH /:id/accept`, `PATCH /:id/reject`, `PATCH /:id/cancel` |
-| **Connections** | `/api/connections` | `GET /`, `GET /:id`, `PATCH /:id/end` |
-| **Conversations** | `/api/conversations` | `GET /`, `POST /` |
-| **Messages** | `/api/messages` | `GET /:conversationId`, `POST /:conversationId` |
-| **Sessions** | `/api/sessions` | `GET /`, `POST /`, `PATCH /:id/accept`, `PATCH /:id/reschedule`, `PATCH /:id/complete`, `PATCH /:id/cancel` |
-| **Reviews** | `/api/reviews` | `POST /`, `GET /me`, `GET /user/:userId` |
-| **Notifications** | `/api/notifications` | `GET /`, `PATCH /read-all`, `PATCH /:id/read` |
-
-Real-time WebSocket communication runs via Socket.IO with JWT handshake verification for presence, conversation rooms, live chat messages, typing status, read receipts, and real-time notification push.
+| **Frontend** | **Vercel** (Hobby Free) | Deployed from `main` (`client/` root, `npm run build` → `dist`), SPA routing via `client/vercel.json`, connected to Render via `VITE_API_URL` & `VITE_SOCKET_URL` |
+| **Backend** | **Render** (Free, Singapore) | Deployed from `main` (`server/` root, `npm ci` / `npm start`), `healthCheckPath: /api/health` (returns `503` when DB disconnected), `app.set("trust proxy", 1)`, `CLIENT_URL=https://skillswap-orcin-omega.vercel.app` |
+| **Database** | **MongoDB Atlas** (M0 Free, AWS Mumbai `ap-south-1`) | Dedicated isolated `skillswap_prod` database, least-privilege `skillswap_prod_app` (`readWrite@skillswap_prod`), restricted to Render Singapore outbound CIDRs + admin IP |
 
 ---
 
-## Testing & Verification
+## Known Limitations
 
-```bash
-# Backend integration & unit suite (8 test files)
-cd server
-npm test
-
-# Frontend lint & production bundle check
-cd client
-npm run lint
-npm run build
-```
+- **Render Free Tier Cold Starts:** Instances spin down after ~15 minutes of inactivity (~30–50s wake-up delay on the next request and temporary disconnect of idle Socket.IO connections until automatic client reconnect).
+- **Atlas M0 Quotas & Shared Egress:** `512 MB` total shared storage and `500` concurrent connections per node; Atlas Network Access allows Render's shared regional Singapore outbound CIDRs rather than a paid dedicated static IP.
+- **Accepted Frontend Build-Time Advisory:** `npm audit` reports `GHSA-37g9-w4hg-h9qr` on transitive `ws@8.21.3` under `socket.io-client@4.8.4`; unreachable in browser Vite builds (which resolve `engine.io-client/build/esm/transports/websocket.js` using native `WebSocket`). Server runs patched `ws@8.23.1`.
 
 ---
 
-## Deployment Architecture (Vercel + Render + MongoDB Atlas)
+## Future Enhancements
 
-- **Frontend (Vercel):** Set Root Directory to `client`. `client/vercel.json` handles SPA client-side routing rewrites (`/(.*) -> /index.html`). Configure `VITE_API_URL` and `VITE_SOCKET_URL` to point to the Render backend URL (`https://<your-render-service>.onrender.com/api` and `https://<your-render-service>.onrender.com`).
-- **Backend (Render):** Defined via root `render.yaml` (`rootDir: server`, `npm install`, `npm start`, `healthCheckPath: /api/health`). Uses `app.set("trust proxy", 1)` for accurate rate-limiting behind Render's reverse proxy and handles `SIGTERM`/`SIGINT` for clean shutdowns. Configure `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, and `CLIENT_URL` (`https://<your-vercel-domain>`).
-- **Database (MongoDB Atlas):** Managed cloud cluster connected via TLS `mongodb+srv://` URI in `MONGO_URI`.
-
----
-
-## Interface Highlights (v1.0.0)
-
-- **Public Experience:** Asymmetric editorial landing page (`/`), About (`/about`), How It Works (`/how-it-works`), and split-screen authentication (`/login`, `/register`) featuring custom SVG skill-exchange visuals.
-- **Workspace Experience:** Grouped collapsible sidebar navigation, dual-theme Light & Dark mode toggle (`ThemeContext`), frosted glass notification & user popovers, circular SVG compatibility badges (`MatchCard`), tabbed request/session management, and split-pane live chat.
-
----
-
-## Future Scope (Post-v1.0.0 Roadmap)
-
-The following capabilities are planned for future iterations beyond v1.0.0:
-- Built-in WebRTC / video room integration for live remote sessions
-- External calendar sync (iCalendar / Google Calendar invites)
-- Skill verification challenges or portfolio artifact attachments
-- Email digest notifications and password-reset recovery emails
-- Automated GitHub Actions CI workflow for PR linting and test gating
+- Built-in WebRTC / live audio-video study rooms inside scheduled sessions
+- Two-way calendar sync (iCalendar / Google Calendar invites)
+- Portfolio evidence links & peer endorsement milestones
+- Email verification, password reset recovery emails & digest notifications
+- Automated GitHub Actions CI pipeline gating PRs on `npm test`, `npm run lint`, and `npm run build`

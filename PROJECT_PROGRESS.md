@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-08  
 **Current Branch:** `dev` (synced with `origin/dev`; `main` merged at `3fa16c6` / tagged `v1.0.0`)  
-**Current Phase:** Phase 14 Complete — Production Deployment Verified Live (Atlas + Render + Vercel); Preparing Phase 15 Live Testing Checklist
+**Current Phase:** Phase 15 Complete (30/30 Live Tests Passed) — Phase 16 Documentation & Portfolio Readiness on `dev` (`main` at `3fa16c6` / `v1.0.0`)
 
 ---
 
@@ -55,6 +55,11 @@
   - Updated Render `CLIENT_URL` to exact Vercel origin `https://skillswap-orcin-omega.vercel.app` (no trailing slash) and redeployed.
   - Verified live CORS (`200` allow for Vercel origin, `204` preflight, `403 CORS_FORBIDDEN` for disallowed origins), HTTP `401` on unauthenticated `/api/auth/me`, HTTP `200` across Vercel SPA routes (`/`, `/login`, `/dashboard`, `/matches`, `/sessions`, `/settings`), and live Socket.IO polling/WSS handshake (`upgrades: ["websocket"]`, unauthenticated WSS rejected with `Authentication required`).
   - Manual production integration checks completed by user: registration/login, JWT session persistence, `skillswap_prod` DB persistence & isolation from `test`, WSS `101` upgrade, and clean browser console/network.
+- **Phase 15 – Comprehensive Live Application Testing:**
+  - Completed all `30/30` manual production test cases (`TC-01` through `TC-30`, `100%` pass rate, `0` failures, `0` new bugs) on `https://skillswap-orcin-omega.vercel.app` and `https://skillswap-api-8cnc.onrender.com` across two dedicated production accounts.
+  - Verified full end-to-end flows: auth & password change, profile & skill CRUD, mutual matching & explore filters, request & connection lifecycles, Socket.IO real-time messaging & typing indicators, session scheduling & completion, verified session reviews, real-time notifications, dashboard metrics, light/dark themes, mobile/tablet/desktop responsiveness, XSS/input validation, `skillswap_prod` vs `test` isolation, and Render cold-start Socket.IO reconnection.
+- **Phase 16 – Professional Presentation & Portfolio Readiness (In Progress on `dev`):**
+  - Upgraded `README.md` (`16.1`), authored `docs/ARCHITECTURE.md` with 9 verified Mermaid diagrams (`16.2`), authored `docs/TECHNICAL_DOCUMENTATION.md` (`16.4`), and prepared the Phase 16.3 screenshot capture plan awaiting real user-supplied screenshots.
 
 ---
 
@@ -67,9 +72,11 @@
 - **Live Render Health Check (`https://skillswap-api-8cnc.onrender.com`):** Confirmed HTTP `200` on `/api/health` (`{"success":true,"status":"ok","database":"connected"}`) and `/`.
 - **Live Vercel SPA & Bundle Check (`https://skillswap-orcin-omega.vercel.app`):** Confirmed HTTP `200` HTML responses on `/`, `/login`, `/how-it-works`, and `/matches`; confirmed `/assets/index-DRZWTQRc.js` contains `skillswap-api-8cnc.onrender.com/api` with zero leaked secrets.
 - **Live Phase 14.4 Production Integration Checks:** Verified Render `200` `/api/health` (`database: "connected"`), `204` OPTIONS preflight & exact `Access-Control-Allow-Origin` for `https://skillswap-orcin-omega.vercel.app`, `403 CORS_FORBIDDEN` on disallowed origin, `401` on unauthenticated `/api/auth/me`, `200` SPA fallback on `/dashboard`, `/matches`, `/sessions`, and `/settings`, and live Socket.IO `polling` + `wss://` handshake enforcement.
+- **User-Reported Manual Production Testing (Phase 15):** **`30/30` passed** (`TC-01`–`TC-30`, `100%` pass rate, `0` bugs) on the live Vercel + Render + MongoDB Atlas `skillswap_prod` deployment.
+- **Accepted Limitations & Advisories:** Render Free tier ~15-minute idle spin-down (~30–50s cold starts), Atlas M0 `512 MB` / `500` concurrent connection limits, shared Render Singapore outbound CIDRs, and frontend build-time advisory `GHSA-37g9-w4hg-h9qr` (`ws@8.21.3` transitive under `socket.io-client@4.8.4`, verified unreachable in Vite browser bundle).
 
 ---
 
 ## Next Action
 
-- Execute **Phase 15 — Comprehensive Live Application Testing** manually on `https://skillswap-orcin-omega.vercel.app` using dedicated production test accounts (`User A` & `User B`) and report results before Phase 16. Future feature development continues on `dev`; `main` (`3fa16c6`) and `v1.0.0` remain unchanged.
+- Complete **Phase 16.3** screenshot capture into `docs/screenshots/` and review Phase 16 documentation changes on `dev` (`README.md`, `docs/ARCHITECTURE.md`, `docs/TECHNICAL_DOCUMENTATION.md`, `PROJECT_PROGRESS.md`) before merging documentation updates into `main`. Preserve tag `v1.0.0` untouched.
