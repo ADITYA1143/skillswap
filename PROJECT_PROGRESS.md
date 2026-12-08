@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-08  
 **Current Branch:** `dev` (synced with `origin/dev`; `main` merged at `3fa16c6` / tagged `v1.0.0`)  
-**Current Phase:** Phase 14.1 & 14.2 Complete — MongoDB Atlas (`skillswap_prod`) & Render API Live (`https://skillswap-api-8cnc.onrender.com`); Proceeding to Phase 14.3 (Vercel)
+**Current Phase:** Phase 14.3 Complete — Vercel Frontend Live (`https://skillswap-orcin-omega.vercel.app`); Proceeding to Phase 14.4 Production Integration
 
 ---
 
@@ -48,6 +48,9 @@
 - **Phase 14.2 – Render Backend Deployment:**
   - Deployed `SkillSwap API` on Render Free tier (Singapore, `main` branch, `rootDir: server`, `npm ci` / `npm start`) at `https://skillswap-api-8cnc.onrender.com`.
   - Added Render Singapore outbound CIDR ranges to Atlas Network Access (no `0.0.0.0/0`), configured production `JWT_SECRET` and `MONGO_URI` securely, and verified `GET /api/health` returns HTTP `200` (`status: "ok"`, `database: "connected"`) and `GET /` returns HTTP `200`.
+- **Phase 14.3 – Vercel Frontend Deployment:**
+  - Deployed frontend SPA on Vercel Free Hobby plan (`main` branch, `client` root directory, Vite `npm run build` → `dist`) at `https://skillswap-orcin-omega.vercel.app`.
+  - Verified HTTP `200` SPA responses across `/`, `/login`, `/how-it-works`, and `/matches` via `client/vercel.json` rewrites, confirmed `VITE_API_URL` points to `https://skillswap-api-8cnc.onrender.com/api`, and verified zero database URIs or backend secrets exist in the served production JS bundle.
 
 ---
 
@@ -58,9 +61,10 @@
 - **Frontend Production Build (`cd client; npm run build`):** **Passed** (`dist/` built cleanly with `.dark` selectors and route-level code splitting).
 - **Post-Merge Verification on `main` (`3fa16c6`):** Backend `npm test` **34/34 passed**, `cd client; npm run lint` **passed**, `cd client; npm run build` **passed** (`2377` modules, `15.35s`), and `cd server; npm audit --omit=dev` **0 vulnerabilities**. Live MongoDB Atlas startup & frontend Vite dev check also verified on cleaned history.
 - **Live Render Health Check (`https://skillswap-api-8cnc.onrender.com`):** Confirmed HTTP `200` on `/api/health` (`{"success":true,"status":"ok","database":"connected"}`) and `/`.
+- **Live Vercel SPA & Bundle Check (`https://skillswap-orcin-omega.vercel.app`):** Confirmed HTTP `200` HTML responses on `/`, `/login`, `/how-it-works`, and `/matches`; confirmed `/assets/index-DRZWTQRc.js` contains `skillswap-api-8cnc.onrender.com/api` with zero leaked secrets.
 
 ---
 
 ## Next Action
 
-- Deploying frontend on Vercel (**Phase 14.3**) with `VITE_API_URL` and `VITE_SOCKET_URL`, then updating Render `CLIENT_URL` and running full integration checks (**Phase 14.4**). Future feature development will continue on `dev`.
+- Complete **Phase 14.4 — Production Integration**: update Render `CLIENT_URL` to `https://skillswap-orcin-omega.vercel.app`, redeploy Render, and verify live CORS, JWT auth, Atlas persistence, Socket.IO WSS connectivity, and cold-start behavior before Phase 15. Future feature development continues on `dev`.
